@@ -25,16 +25,10 @@ __all__ = ("ModuleManager", "ModuleManagerUI")
 
 _TEMP_PATHS: List[Path] = []
 
-SYSTEM_MODULES = {
-    "admin",
-    "general",
-    "mod",
-    "modlog",
-    "mutes",
-    "warnings",
-}
+SYSTEM_MODULES = set()
 
 GUILD_MODULES = {
+    "admin",
     "alias",
     "aliases",
     "audio",
@@ -45,9 +39,13 @@ GUILD_MODULES = {
     "economy",
     "filter",
     "fun",
+    "general",
     "image",
     "linkquoter",
     "misc",
+    "mod",
+    "modlog",
+    "mutes",
     "permissions",
     "reacttocommand",
     "reminders",
@@ -60,9 +58,10 @@ GUILD_MODULES = {
     "translate",
     "trivia",
     "uptime",
+    "warnings",
 }
 
-MODULES_ENABLED_BY_DEFAULT = SYSTEM_MODULES | GUILD_MODULES
+MODULES_ENABLED_BY_DEFAULT = GUILD_MODULES
 
 
 class NoSuchModule(ImportError):

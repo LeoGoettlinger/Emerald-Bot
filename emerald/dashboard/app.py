@@ -87,27 +87,17 @@ def api_guilds():
 
 @app.route("/api/guilds/<guild_id>/modules")
 def api_guild_modules(guild_id):
-    from emerald.core._cog_manager import ModuleManager, SYSTEM_MODULES, GUILD_MODULES
+    from emerald.core._cog_manager import ModuleManager, GUILD_MODULES
     try:
         mm = ModuleManager()
         available = set(mm.available_modules())
     except Exception:
-        available = set(SYSTEM_MODULES) | set(GUILD_MODULES)
+        available = set(GUILD_MODULES)
     
-    system = []
-    for name in sorted(SYSTEM_MODULES):
-        if name in available:
-            system.append({
-                "name": name,
-                "type": "system",
-                "enabled": True,
-                "can_disable": False,
-            })
-    
-    guild = []
+    modules = []
     for name in sorted(GUILD_MODULES):
         if name in available:
-            guild.append({
+            modules.append({
                 "name": name,
                 "type": "guild",
                 "enabled": True,
@@ -115,24 +105,19 @@ def api_guild_modules(guild_id):
             })
     
     return jsonify({
-        "system_modules": system,
-        "guild_modules": guild,
-        "total": len(system) + len(guild),
+        "modules": modules,
+        "total": len(modules),
     })
 
 
 @app.route("/api/guilds/<guild_id>/modules/<module_name>", methods=["POST"])
 def api_toggle_module(guild_id, module_name):
-    from emerald.core._cog_manager import SYSTEM_MODULES
     bot = _get_bot()
     if bot is None:
         return jsonify({"error": "Bot not ready"}), 503
     
     data = request.get_json() or {}
     enabled = data.get("enabled", False)
-    
-    if module_name in SYSTEM_MODULES:
-        return jsonify({"error": "System modules cannot be disabled"}), 403
     
     cache = bot._disabled_cog_cache
     import asyncio
@@ -166,6 +151,77 @@ def api_update_module_settings(guild_id, module_name):
         "settings": data,
         "guild_id": guild_id,
         "updated": True,
+    })
+
+
+@app.route("/api/admin/shutdown", methods=["POST"])
+def api_admin_shutdown():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    import asyncio
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    try:
+        loop.run_until_complete(bot.shutdown())
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        loop.close()
+    return jsonify({"status": "shutting down"})
+
+
+@app.route("/api/admin/restart", methods=["POST"])
+def api_admin_restart():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    import asyncio
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    try:
+        loop.run_until_complete(bot.shutdown(restart=True))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        loop.close()
+    return jsonify({"status": "restarting"})
+
+
+@app.route("/api/admin/sync", methods=["POST"])
+def api_admin_sync():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    import asyncio
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    try:
+        commands = loop.run_until_complete(bot.tree.sync())
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        loop.close()
+    return jsonify({"synced": len(commands)})
+
+
+@app.route("/api/admin/status")
+def api_admin_status():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    guilds = [{"id": str(g.id), "name": g.name} for g in bot.guilds]
+    users = set()
+    for g in bot.guilds:
+        for m in g.members:
+            users.add(m.id)
+    return jsonify({
+        "guilds": guilds,
+        "guild_count": len(guilds),
+        "user_count": len(users),
+        "latency": round(bot.latency * 1000) if bot.latency else None,
+        "owner_ids": list(bot.owner_ids),
+        "modules_total": len(getattr(bot, '_disabled_cog_cache', {}).__dict__.get('_disabled_in_guild', {})) if hasattr(bot, '_disabled_cog_cache') else 0,
     })
 
 
