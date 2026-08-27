@@ -1220,16 +1220,16 @@ class Emerald(
         await modlog._init(self)
         await bank._init()
 
-        from ._cog_manager import MODULES_ENABLED_BY_DEFAULT
+        from ._cog_manager import SYSTEM_MODULES, MODULES_ENABLED_BY_DEFAULT
         for module_name in await self._cog_mgr.available_modules():
-            if module_name not in MODULES_ENABLED_BY_DEFAULT:
+            if module_name not in SYSTEM_MODULES:
                 await self._disabled_cog_cache.default_disable(module_name)
 
         packages = OrderedDict()
 
         current_packages = await self._config.packages()
         if not current_packages:
-            for module_name in MODULES_ENABLED_BY_DEFAULT:
+            for module_name in SYSTEM_MODULES:
                 packages[module_name] = module_name
             async with self._config.packages() as curr:
                 curr.update(packages)

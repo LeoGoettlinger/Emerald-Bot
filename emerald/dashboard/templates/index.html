@@ -8,11 +8,16 @@
         :root {
             --emerald: #50C878;
             --emerald-dark: #2E8B57;
-            --bg: #0f1115;
-            --card: #1a1d23;
+            --emerald-light: #90EE90;
+            --bg: #0a0f0d;
+            --card: #111916;
+            --card-hover: #1a2420;
             --text: #e0e0e0;
             --muted: #9ca3af;
-            --border: #2d3139;
+            --border: #1f2e28;
+            --system: #50C878;
+            --guild: #4a9eff;
+            --danger: #ff5555;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -20,53 +25,289 @@
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #0a1f15 0%, #0f2920 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
+        }
+        .navbar h1 {
+            font-size: 1.5rem;
+            color: var(--emerald);
+            letter-spacing: 1px;
+        }
+        .navbar .badge {
+            background: var(--emerald);
+            color: #000;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
         }
         .container {
-            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
             padding: 2rem;
-            max-width: 600px;
         }
-        h1 {
-            font-size: 3rem;
-            color: var(--emerald);
-            margin-bottom: 0.5rem;
-            letter-spacing: 2px;
+        .section {
+            margin-bottom: 3rem;
         }
-        p {
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+        .section-header .icon {
+            font-size: 1.5rem;
+        }
+        .section-header.system { border-bottom-color: var(--system); }
+        .section-header.guild { border-bottom-color: var(--guild); }
+        .section-header.system .icon { color: var(--system); }
+        .section-header.guild .icon { color: var(--guild); }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .module-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .module-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-2px);
+            border-color: var(--emerald-dark);
+        }
+        .module-card.system { border-left: 3px solid var(--system); }
+        .module-card.guild { border-left: 3px solid var(--guild); }
+        .module-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            text-transform: capitalize;
+        }
+        .module-info p {
+            font-size: 0.8rem;
             color: var(--muted);
-            font-size: 1.1rem;
+        }
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 24px;
+        }
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        .toggle input:checked + .toggle-slider {
+            background-color: var(--emerald);
+        }
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        .toggle input:disabled + .toggle-slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
             margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--emerald);
+        }
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 0.5rem;
         }
         .btn {
             display: inline-block;
-            padding: 0.75rem 2rem;
+            padding: 0.75rem 1.5rem;
             background: var(--emerald);
-            color: #fff;
+            color: #000;
             text-decoration: none;
             border-radius: 8px;
             font-weight: 600;
+            border: none;
+            cursor: pointer;
             transition: background 0.2s;
         }
-        .btn:hover { background: var(--emerald-dark); }
+        .btn:hover { background: var(--emerald-dark); color: #fff; }
         .footer {
-            margin-top: 3rem;
-            font-size: 0.85rem;
+            text-align: center;
+            padding: 2rem;
             color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
         }
     </style>
 </head>
 <body>
+    <nav class="navbar">
+        <h1>💎 Emerald Bot</h1>
+        <span class="badge">Dashboard</span>
+    </nav>
+
     <div class="container">
-        <h1>Emerald Bot</h1>
-        <p>Discord Bot Dashboard</p>
-        <a href="/login" class="btn">Login with Discord</a>
-        <div class="footer">
-            <p>Emerald Bot v3.5.0 | <a href="/health" style="color:var(--emerald)">Health</a></p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number" id="stat-servers">-</div>
+                <div class="label">Servers</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="stat-users">-</div>
+                <div class="label">Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="stat-modules">-</div>
+                <div class="label">Modules</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="stat-uptime">-</div>
+                <div class="label">Uptime</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header system">
+                <span class="icon">⚙️</span>
+                <div>
+                    <h2>System Modules</h2>
+                    <p style="color: var(--muted); font-size: 0.85rem;">Core functionality - always active, cannot be disabled</p>
+                </div>
+            </div>
+            <div class="modules-grid" id="system-modules">
+                <p style="color: var(--muted);">Loading...</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header guild">
+                <span class="icon">🧩</span>
+                <div>
+                    <h2>Guild Modules</h2>
+                    <p style="color: var(--muted); font-size: 0.85rem;">Optional modules - toggle per guild</p>
+                </div>
+            </div>
+            <div class="modules-grid" id="guild-modules">
+                <p style="color: var(--muted);">Loading...</p>
+            </div>
         </div>
     </div>
+
+    <div class="footer">
+        <p>Emerald Bot v3.5.0 | <a href="/health" style="color: var(--emerald)">Health</a></p>
+    </div>
+
+    <script>
+        async function loadGuilds() {
+            const resp = await fetch('/api/guilds');
+            const data = await resp.json();
+            return data.guilds || [];
+        }
+
+        async function loadModules(guildId) {
+            const resp = await fetch(`/api/guilds/${guildId}/modules`);
+            return await resp.json();
+        }
+
+        function createModuleCard(mod) {
+            const card = document.createElement('div');
+            card.className = `module-card ${mod.type}`;
+            card.innerHTML = `
+                <div class="module-info">
+                    <h3>${mod.name}</h3>
+                    <p>${mod.type === 'system' ? 'System' : 'Guild'} Module</p>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" ${mod.enabled ? 'checked' : ''} ${mod.can_disable ? '' : 'disabled'} onchange="toggleModule('${mod.name}', this.checked)">
+                    <span class="toggle-slider"></span>
+                </label>
+            `;
+            return card;
+        }
+
+        async function toggleModule(name, enabled) {
+            const guildId = document.querySelector('.guild-id')?.value || 'default';
+            await fetch(`/api/guilds/${guildId}/modules/${name}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ enabled }),
+            });
+        }
+
+        async function init() {
+            const guilds = await loadGuilds();
+            document.getElementById('stat-servers').textContent = guilds.length;
+            document.getElementById('stat-users').textContent = '-';
+            document.getElementById('stat-uptime').textContent = '-';
+
+            const guildId = guilds.length > 0 ? guilds[0].id : 'default';
+            const modules = await loadModules(guildId);
+            document.getElementById('stat-modules').textContent = modules.total;
+
+            const systemContainer = document.getElementById('system-modules');
+            systemContainer.innerHTML = '';
+            for (const mod of modules.system_modules) {
+                systemContainer.appendChild(createModuleCard(mod));
+            }
+
+            const guildContainer = document.getElementById('guild-modules');
+            guildContainer.innerHTML = '';
+            for (const mod of modules.guild_modules) {
+                guildContainer.appendChild(createModuleCard(mod));
+            }
+        }
+
+        init();
+    </script>
 </body>
 </html>

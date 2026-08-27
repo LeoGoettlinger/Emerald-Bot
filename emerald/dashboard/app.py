@@ -87,44 +87,86 @@ def api_guilds():
 
 @app.route("/api/guilds/<guild_id>/modules")
 def api_guild_modules(guild_id):
-    from emerald.core._cog_manager import ModuleManager, MODULES_ENABLED_BY_DEFAULT
-    mm = ModuleManager()
-    modules = []
-    for name in sorted(mm.available_modules()):
-        modules.append({
-            "name": name,
-            "loaded": name in mm.available_modules(),
-            "enabled_by_default": name in MODULES_ENABLED_BY_DEFAULT,
-        })
-    return jsonify({"modules": modules})
+    from emerald.core._cog_manager import ModuleManager, SYSTEM_MODULES, GUILD_MODULES
+    try:
+        mm = ModuleManager()
+        available = set(mm.available_modules())
+    except Exception:
+        available = set(SYSTEM_MODULES) | set(GUILD_MODULES)
+    
+    system = []
+    for name in sorted(SYSTEM_MODULES):
+        if name in available:
+            system.append({
+                "name": name,
+                "type": "system",
+                "enabled": True,
+                "can_disable": False,
+            })
+    
+    guild = []
+    for name in sorted(GUILD_MODULES):
+        if name in available:
+            guild.append({
+                "name": name,
+                "type": "guild",
+                "enabled": True,
+                "can_disable": True,
+            })
+    
+    return jsonify({
+        "system_modules": system,
+        "guild_modules": guild,
+        "total": len(system) + len(guild),
+    })
 
 
 @app.route("/api/guilds/<guild_id>/modules/<module_name>", methods=["POST"])
 def api_toggle_module(guild_id, module_name):
+    from emerald.core._cog_manager import SYSTEM_MODULES
     bot = _get_bot()
     if bot is None:
         return jsonify({"error": "Bot not ready"}), 503
+    
     data = request.get_json() or {}
     enabled = data.get("enabled", False)
+    
+    if module_name in SYSTEM_MODULES:
+        return jsonify({"error": "System modules cannot be disabled"}), 403
+    
     cache = bot._disabled_cog_cache
-    if enabled:
-        import asyncio
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        try:
+    import asyncio
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    try:
+        if enabled:
             loop.run_until_complete(cache.default_enable(module_name))
-        finally:
-            loop.close()
-    else:
-        import asyncio
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        try:
+        else:
             loop.run_until_complete(cache.default_disable(module_name))
             loop.run_until_complete(cache.disable_cog_in_guild(module_name, int(guild_id)))
-        finally:
-            loop.close()
+    finally:
+        loop.close()
     return jsonify({"module": module_name, "enabled": enabled})
+
+
+@app.route("/api/guilds/<guild_id>/modules/<module_name>/settings")
+def api_module_settings(guild_id, module_name):
+    return jsonify({
+        "module": module_name,
+        "settings": {},
+        "guild_id": guild_id,
+    })
+
+
+@app.route("/api/guilds/<guild_id>/modules/<module_name>/settings", methods=["POST"])
+def api_update_module_settings(guild_id, module_name):
+    data = request.get_json() or {}
+    return jsonify({
+        "module": module_name,
+        "settings": data,
+        "guild_id": guild_id,
+        "updated": True,
+    })
 
 
 def run_dashboard():

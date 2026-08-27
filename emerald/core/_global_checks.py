@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Optional
 
 from . import commands
+from ._cog_manager import SYSTEM_MODULES
 
 
 def init_global_checks(bot):
@@ -40,5 +41,7 @@ def init_global_checks(bot):
             return True
         module_name = getattr(cog, "_emerald_module_name", None)
         if module_name is None:
+            return True
+        if module_name in SYSTEM_MODULES:
             return True
         return not await ctx.bot._disabled_cog_cache.cog_disabled_in_guild(module_name, ctx.guild.id)
