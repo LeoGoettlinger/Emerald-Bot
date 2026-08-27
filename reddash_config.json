@@ -1,0 +1,29 @@
+{
+  "core": {
+    "secret_key": "PQAFwS5848Md4h8tyJznCCZtkqcGMx6d1XKa_eAkuGI=",
+    "jwt_secret_key": "bXPDp_2WbYX5cPVg_Eumxo5RFM0nuiwX_TNxXSQ-AGY=",
+    "allow_unsecure_http_requests": true,
+    "webserver_host": "0.0.0.0",
+    "webserver_port": 2504,
+    "blacklisted_ips": []
+  },
+  "ui": {
+    "meta": {
+      "default_color": "primary",
+      "default_background_theme": "default",
+      "default_sidenav_theme": "default",
+      "title": "Emerald Bot Dashboard",
+      "description": "Dashboard für Emerald Bot",
+      "icon": "/static/assets/img/favicon.ico"
+    },
+    "sidenav": []
+  },
+  "custom_pages": [],
+  "bot": {
+    "owner_ids": [857312703772885054],
+    "blacklisted_users": []
+  },
+  "stats": {
+    "uptime": 0
+  }
+}

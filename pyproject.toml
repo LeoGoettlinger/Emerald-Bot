@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emerald-bot"
+description = "Emerald Bot - A highly customisable Discord bot"
+readme = "README.md"
+authors = [{ name = "Emerald Bot Team" }]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Natural Language :: German",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+]
+requires-python = ">=3.11"
+dynamic = ["version", "dependencies"]
+
+[project.urls]
+"Homepage" = "https://github.com/emerald-bot/emerald-bot"
+"Documentation" = "https://docs.emerald.bot"
+"Issue Tracker" = "https://github.com/emerald-bot/emerald-bot/issues"
+"Source Code" = "https://github.com/emerald-bot/emerald-bot"
+
+[project.scripts]
+emerald = "emerald.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["emerald*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

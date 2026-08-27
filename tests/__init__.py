@@ -1,0 +1,1 @@
+"""Emerald Bot test suite."""
