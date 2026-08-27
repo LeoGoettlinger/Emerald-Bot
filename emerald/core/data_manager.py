@@ -282,3 +282,6 @@ def storage_details() -> Dict[str, str]:
         Storage details.
     """
     return deepcopy(basic_config.get("STORAGE_DETAILS", {}))
+
+
+cog_data_path = module_data_path

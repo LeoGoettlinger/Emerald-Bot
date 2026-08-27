@@ -9,9 +9,9 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_list
 
 from ..errors import InvalidPlaylistScope, MissingAuthor, MissingGuild
 from ..utils import PlaylistScope
@@ -116,7 +116,7 @@ def standardize_scope(scope: str) -> str:
 
 
 def prepare_config_scope(
-    bot: Red,
+    bot: Emerald,
     scope,
     author: Union[discord.abc.User, int] = None,
     guild: Union[discord.Guild, int] = None,

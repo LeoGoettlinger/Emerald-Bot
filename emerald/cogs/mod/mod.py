@@ -5,12 +5,12 @@ from abc import ABC
 from collections import defaultdict
 from typing import Literal
 
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import AsyncIter
-from redbot.core.utils._internal_utils import send_to_owners_with_prefix_replaced
-from redbot.core.utils.chat_formatting import inline
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core.utils import AsyncIter
+from emerald.core.utils._internal_utils import send_to_owners_with_prefix_replaced
+from emerald.core.utils.chat_formatting import inline
 from .events import Events
 from .kickban import KickBanMixin
 from .names import ModInfo
@@ -72,7 +72,7 @@ class Mod(
 
     default_user_settings = {"past_names": [], "past_display_names": []}
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
 

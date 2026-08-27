@@ -5,13 +5,13 @@ from typing import Callable, List, Optional, Set, Union
 
 import discord
 
-from redbot.core import commands, Config
-from redbot.core.bot import Red
-from redbot.core.commands import positive_int, RawUserIdConverter
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import humanize_number
-from redbot.core.utils.mod import slow_deletion, mass_purge
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import commands, Config
+from emerald.core.bot import Emerald
+from emerald.core.commands import positive_int, RawUserIdConverter
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core.utils.chat_formatting import humanize_number
+from emerald.core.utils.mod import slow_deletion, mass_purge
+from emerald.core.utils.predicates import MessagePredicate
 from .checks import check_self_permissions
 from .converters import RawMessageIds
 
@@ -31,7 +31,7 @@ class Cleanup(commands.Cog):
     This is a limitation of the API.
     """
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 8927348724, force_registration=True)
@@ -259,7 +259,7 @@ class Cleanup(commands.Cog):
 
         Examples:
         - `[p]cleanup user @Twentysix 2`
-        - `[p]cleanup user Red 6`
+        - `[p]cleanup user Emerald 6`
 
         **Arguments:**
 

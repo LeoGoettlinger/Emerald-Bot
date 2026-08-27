@@ -2,9 +2,9 @@ import asyncio
 from collections import defaultdict, deque
 from datetime import timedelta
 
-from redbot.core import commands, i18n
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import box, humanize_timedelta, inline
+from emerald.core import commands, i18n
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import box, humanize_timedelta, inline
 
 from .abc import MixinMeta
 

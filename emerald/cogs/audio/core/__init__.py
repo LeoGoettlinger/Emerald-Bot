@@ -8,11 +8,11 @@ from typing import Mapping, Dict
 import aiohttp
 import discord
 
-from redbot.core import Config
-from redbot.core.bot import Red
-from redbot.core.commands import Cog
-from redbot.core.data_manager import cog_data_path
-from redbot.core.utils.antispam import AntiSpam
+from emerald.core import Config
+from emerald.core.bot import Emerald
+from emerald.core.commands import Cog
+from emerald.core.data_manager import cog_data_path
+from emerald.core.utils.antispam import AntiSpam
 
 from ..utils import (
     CacheLevel,
@@ -36,7 +36,7 @@ class Audio(
         (datetime.timedelta(days=1), 1),
     ]
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 2711759130, force_registration=True)

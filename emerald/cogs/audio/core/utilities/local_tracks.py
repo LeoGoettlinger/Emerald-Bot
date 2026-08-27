@@ -8,9 +8,9 @@ import lavalink
 from red_commons.logging import getLogger
 
 import rapidfuzz
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
 
 from ...audio_dataclasses import LocalPath, Query
 from ...errors import TrackEnqueueError

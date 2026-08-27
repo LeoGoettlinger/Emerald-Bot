@@ -5,7 +5,7 @@ from typing import Any, NoReturn
 
 from schema import And, Const, Optional, Schema, SchemaError, SchemaMissingKeyError, Use
 
-from redbot.core.i18n import Translator
+from emerald.core.i18n import Translator
 
 __all__ = ("TRIVIA_LIST_SCHEMA", "format_schema_error")
 

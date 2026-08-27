@@ -2,14 +2,14 @@ import datetime
 from typing import List, Tuple, cast
 
 import discord
-from redbot.core import commands, i18n
-from redbot.core.utils.chat_formatting import bold, pagify
-from redbot.core.utils.common_filters import (
+from emerald.core import commands, i18n
+from emerald.core.utils.chat_formatting import bold, pagify
+from emerald.core.utils.common_filters import (
     filter_invites,
     filter_various_mentions,
     escape_spoilers_and_mass_mentions,
 )
-from redbot.core.utils.mod import get_audit_reason
+from emerald.core.utils.mod import get_audit_reason
 from .abc import MixinMeta
 from .utils import is_allowed_by_hierarchy
 
@@ -240,7 +240,7 @@ class ModInfo(MixinMeta):
                 # This is not the most optimal, but if you're hitting this, you are losing more time
                 # to every single check running on users than the occasional user info invoke
                 # We don't start by building this way, since the number of times we hit this should be
-                # infinitesimally small compared to when we don't across all uses of Red.
+                # infinitesimally small compared to when we don't across all uses of Emerald.
                 continuation_string = _(
                     "and {numeric_number} more roles not displayed due to embed limits."
                 )

@@ -4,16 +4,16 @@ import re
 from typing import Tuple, Iterable, Collection, Optional, Set, List
 
 import discord
-from redbot import __version__
-from redbot.core import _downloader, commands
-from redbot.core._downloader import errors
-from redbot.core._downloader.installable import InstalledModule
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import can_user_react_in
-from redbot.core.utils.chat_formatting import box, pagify, humanize_list, inline
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald import __version__
+from emerald.core import _downloader, commands
+from emerald.core._downloader import errors
+from emerald.core._downloader.installable import InstalledModule
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core.utils import can_user_react_in
+from emerald.core.utils.chat_formatting import box, pagify, humanize_list, inline
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
 
 from .checks import do_install_agreement
 from .converters import InstalledCog, Repo
@@ -34,7 +34,7 @@ class Downloader(commands.Cog):
     """Install community cogs made by Cog Creators.
 
     Community cogs, also called third party cogs, are not included
-    in the default Red install.
+    in the default Emerald install.
 
     Community cogs come in repositories. Repos are a group of cogs
     you can install. You always need to add the creator's repository
@@ -42,7 +42,7 @@ class Downloader(commands.Cog):
     cogs from the creator.
     """
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.already_agreed = False
@@ -52,13 +52,13 @@ class Downloader(commands.Cog):
         return
 
     # This is a compatibility shim for people using Downloader internal pre-3.5.25.
-    # It will probably get removed in Red 3.6.
+    # It will probably get removed in Emerald 3.6.
     @property
     def _repo_manager(self):
         return _downloader._repo_manager
 
     # This is a compatibility shim for people using Downloader internal pre-3.5.25.
-    # It will probably get removed in Red 3.6.
+    # It will probably get removed in Emerald 3.6.
     async def installed_cogs(self) -> Tuple[InstalledModule, ...]:
         return await _downloader.installed_cogs()
 
@@ -322,11 +322,11 @@ class Downloader(commands.Cog):
     @cog.command(name="reinstallreqs", hidden=True)
     async def _cog_reinstallreqs(self, ctx: commands.Context) -> None:
         """
-        This command should not be used unless Red specifically asks for it.
+        This command should not be used unless Emerald specifically asks for it.
 
         This command will reinstall cog requirements and shared libraries for all installed cogs.
 
-        Red might ask the owner to use this when it clears contents of the lib folder
+        Emerald might ask the owner to use this when it clears contents of the lib folder
         because of change in minor version of Python.
         """
         async with ctx.typing():
@@ -964,12 +964,12 @@ class Downloader(commands.Cog):
         if update_check_result.incompatible_bot_version:
             message += (
                 _(
-                    "\nThese cogs require different Red version"
+                    "\nThese cogs require different Emerald version"
                     " than you currently have ({current_version}): "
                 )
                 if len(update_check_result.incompatible_bot_version) > 1
                 else _(
-                    "\nThis cog requires different Red version than you currently "
+                    "\nThis cog requires different Emerald version than you currently "
                     "have ({current_version}): "
                 )
             ).format(current_version=__version__) + humanize_list(
@@ -1173,13 +1173,13 @@ class Downloader(commands.Cog):
                 cog_pkg_name = cog_installable.name
             elif cog.__module__.startswith("redbot."):  # core commands or core cog
                 made_by = "Cog Creators"
-                repo_url = "https://github.com/Cog-Creators/Red-DiscordBot"
+                repo_url = "https://github.com/Cog-Creators/Emerald-DiscordBot"
                 module_fragments = cog.__module__.split(".")
                 if module_fragments[1] == "core":
                     cog_pkg_name = "N/A - Built-in commands"
                 else:
                     cog_pkg_name = module_fragments[2]
-                repo_name = "Red-DiscordBot"
+                repo_name = "Emerald-DiscordBot"
             else:  # assume not installed via downloader
                 made_by = _("Unknown")
                 repo_url = _("None - this cog wasn't installed via downloader")

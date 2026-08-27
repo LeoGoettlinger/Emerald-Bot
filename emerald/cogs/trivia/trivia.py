@@ -10,14 +10,14 @@ import io
 import yaml
 import discord
 
-from redbot.core import Config, commands, bank
-from redbot.core.bot import Red
-from redbot.core.data_manager import cog_data_path
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import AsyncIter, can_user_react_in
-from redbot.core.utils.chat_formatting import box, pagify, bold, inline, italics, humanize_number
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald.core import Config, commands, bank
+from emerald.core.bot import Emerald
+from emerald.core.data_manager import cog_data_path
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core.utils import AsyncIter, can_user_react_in
+from emerald.core.utils.chat_formatting import box, pagify, bold, inline, italics, humanize_number
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
 
 from .checks import trivia_stop_check
 from .converters import finite_float
@@ -74,7 +74,7 @@ def format_settings(settings: Dict[str, Union[float, bool]]) -> str:
 class Trivia(commands.Cog):
     """Play trivia with friends!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__()
         self.bot = bot
         self.trivia_sessions = []

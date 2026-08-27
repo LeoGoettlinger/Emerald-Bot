@@ -4,12 +4,12 @@ from typing import Optional, Union
 
 import discord
 
-from redbot.core import commands, modlog
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import bold, box, pagify
-from redbot.core.utils.menus import menu
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import commands, modlog
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core.utils.chat_formatting import bold, box, pagify
+from emerald.core.utils.menus import menu
+from emerald.core.utils.predicates import MessagePredicate
 
 _ = Translator("ModLog", __file__)
 
@@ -18,7 +18,7 @@ _ = Translator("ModLog", __file__)
 class ModLog(commands.Cog):
     """Browse and manage modlog cases. To manage modlog settings, use `[p]modlogset`."""
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
 

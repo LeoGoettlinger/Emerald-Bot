@@ -16,11 +16,11 @@ from aiohttp import ClientConnectorError
 from discord.ext.commands import CheckFailure
 from lavalink import NodeNotFound, PlayerNotFound
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils import can_user_send_messages_in
-from redbot.core.utils.antispam import AntiSpam
-from redbot.core.utils.chat_formatting import box, humanize_list, underline, bold
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils import can_user_send_messages_in
+from emerald.core.utils.antispam import AntiSpam
+from emerald.core.utils.chat_formatting import box, humanize_list, underline, bold
 
 from ...errors import TrackEnqueueError, AudioError
 from ...managed_node import version_pins
@@ -90,7 +90,7 @@ DANGEROUS_COMMANDS = {
     "command_llset_java": _(
         "This command will change the executable path of Java, "
         "this is useful if you have multiple installations of Java and the default one is causing issues. "
-        "Please don't change this unless you are certain that the Java version you are specifying is supported by Red. "
+        "Please don't change this unless you are certain that the Java version you are specifying is supported by Emerald. "
         "The supported versions are currently Java {supported_java_versions}."
     ),
     "command_llset_heapsize": _(
@@ -104,17 +104,17 @@ DANGEROUS_COMMANDS = {
         "if you do not do so Audio will stop working."
     ),
     "command_llset_host": _(
-        "This command is used to specify the IP which will be used by Red to connect to an external Lavalink node. "
+        "This command is used to specify the IP which will be used by Emerald to connect to an external Lavalink node. "
     ),
     "command_llset_password": _(
-        "This command is used to specify the authentication password used by Red to connect to an "
+        "This command is used to specify the authentication password used by Emerald to connect to an "
         "external Lavalink node."
     ),
     "command_llset_secured": _(
         "This command is used toggle between secured and unsecured connections to an external Lavalink node."
     ),
     "command_llset_wsport": _(
-        "This command is used to specify the connection port used by Red to connect to an external Lavalink node."
+        "This command is used to specify the connection port used by Emerald to connect to an external Lavalink node."
     ),
     "command_llset_config_host": _(
         "This command specifies which network interface and IP the managed Lavalink node will bind to, "

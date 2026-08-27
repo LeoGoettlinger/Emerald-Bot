@@ -1,7 +1,7 @@
 import discord
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
 
 _ = Translator("AdminConverters", __file__)
 

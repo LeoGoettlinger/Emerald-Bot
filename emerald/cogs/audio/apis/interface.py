@@ -15,12 +15,12 @@ import lavalink
 from red_commons.logging import getLogger
 
 from lavalink.rest_api import LoadResult, LoadType
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.commands import Cog, Context
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.dbtools import APSWConnectionWrapper
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.commands import Cog, Context
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.dbtools import APSWConnectionWrapper
 
 from ..audio_dataclasses import Query
 from ..errors import DatabaseError, SpotifyFetchError, TrackEnqueueError, YouTubeApiError
@@ -51,7 +51,7 @@ class AudioAPIInterface:
 
     def __init__(
         self,
-        bot: Red,
+        bot: Emerald,
         config: Config,
         session: aiohttp.ClientSession,
         conn: APSWConnectionWrapper,

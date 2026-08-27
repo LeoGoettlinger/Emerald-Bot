@@ -1,11 +1,11 @@
 from operator import is_
 import discord
-from redbot.core.utils.chat_formatting import humanize_list
-from redbot.core.bot import Red
-from redbot.core import commands, Config
-from redbot.core.i18n import cog_i18n, Translator, set_contextual_locales_from_guild
-from redbot.core.utils._internal_utils import send_to_owners_with_prefix_replaced
-from redbot.core.utils.chat_formatting import escape, inline, pagify
+from emerald.core.utils.chat_formatting import humanize_list
+from emerald.core.bot import Emerald
+from emerald.core import commands, Config
+from emerald.core.i18n import cog_i18n, Translator, set_contextual_locales_from_guild
+from emerald.core.utils._internal_utils import send_to_owners_with_prefix_replaced
+from emerald.core.utils.chat_formatting import escape, inline, pagify
 
 from .streamtypes import (
     KickStream,
@@ -70,7 +70,7 @@ class Streams(commands.Cog):
 
     role_defaults = {"mention": False}
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.config: Config = Config.get_conf(self, 26262626)
         self.ttv_bearer_cache: dict = {}
@@ -79,7 +79,7 @@ class Streams(commands.Cog):
         self.config.register_guild(**self.guild_defaults)
         self.config.register_role(**self.role_defaults)
 
-        self.bot: Red = bot
+        self.bot: Emerald = bot
 
         self.streams: List[Stream] = []
         self.task: Optional[asyncio.Task] = None

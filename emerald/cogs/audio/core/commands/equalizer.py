@@ -7,11 +7,11 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box, humanize_number, pagify
-from redbot.core.utils.menus import menu, start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import box, humanize_number, pagify
+from emerald.core.utils.menus import menu, start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
 
 from ...equalizer import Equalizer
 from ..abc import MixinMeta

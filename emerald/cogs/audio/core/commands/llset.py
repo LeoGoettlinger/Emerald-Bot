@@ -7,10 +7,10 @@ import lavalink
 import yaml
 from red_commons.logging import getLogger
 
-from redbot.core import commands
-from redbot.core.data_manager import cog_data_path
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box, humanize_list, inline
+from emerald.core import commands
+from emerald.core.data_manager import cog_data_path
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import box, humanize_list, inline
 
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
@@ -50,7 +50,7 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
         This command block holds all commands to configure an unmanaged (user maintained) or managed (bot maintained) Lavalink node.
 
         You should not mess with any command in here unless you have a valid reason to,
-        i.e. been told by someone in the Red-Discord Bot support server to do so.
+        i.e. been told by someone in the Emerald-Discord Bot support server to do so.
         All the commands in here have the potential to break the Audio cog.
         """
 

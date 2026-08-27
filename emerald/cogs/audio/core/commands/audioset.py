@@ -10,13 +10,13 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import bank, commands
-from redbot.core.data_manager import cog_data_path
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box, humanize_number
-from redbot.core.utils.menus import menu, start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
-from redbot.core.utils.views import SetApiView
+from emerald.core import bank, commands
+from emerald.core.data_manager import cog_data_path
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import box, humanize_number
+from emerald.core.utils.menus import menu, start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald.core.utils.views import SetApiView
 
 from ...audio_dataclasses import LocalPath
 from ...converters import ScopeParser
@@ -1115,7 +1115,7 @@ class AudioSetCommands(MixinMeta, metaclass=CompositeMetaClass):
             + _("Lavalink Settings")
             + "---        \n"
             + _("Cog version:            [{version}]\n")
-            + _("Red-Lavalink:           [{lavalink_version}]\n")
+            + _("Emerald-Lavalink:           [{lavalink_version}]\n")
             + _("External server:        [{use_external_lavalink}]\n")
         ).format(
             version=__version__,

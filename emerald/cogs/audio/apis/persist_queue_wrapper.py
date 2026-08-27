@@ -9,12 +9,12 @@ from typing import TYPE_CHECKING, List, Union
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import Config
-from redbot.core.bot import Red
-from redbot.core.commands import Cog
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.dbtools import APSWConnectionWrapper
+from emerald.core import Config
+from emerald.core.bot import Emerald
+from emerald.core.commands import Cog
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.dbtools import APSWConnectionWrapper
 
 from ..sql_statements import (
     PERSIST_QUEUE_BULK_PLAYED,
@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 
 class QueueInterface:
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, cog: Union["Audio", Cog]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, cog: Union["Audio", Cog]
     ):
         self.bot = bot
         self.database = conn

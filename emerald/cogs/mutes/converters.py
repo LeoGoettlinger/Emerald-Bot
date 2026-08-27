@@ -7,9 +7,9 @@ from datetime import timedelta, datetime, timezone
 from typing_extensions import Annotated
 
 from discord.ext.commands.converter import Converter
-from redbot.core import commands
-from redbot.core import i18n
-from redbot.core.commands.converter import TIME_RE
+from emerald.core import commands
+from emerald.core import i18n
+from emerald.core.commands.converter import TIME_RE
 
 _ = i18n.Translator("Mutes", __file__)
 log = logging.getLogger("red.cogs.mutes")

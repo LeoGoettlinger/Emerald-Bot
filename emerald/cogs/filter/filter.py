@@ -4,12 +4,12 @@ import re
 from datetime import timezone
 from typing import Union, Set, Literal, Optional, Iterable, Dict, Any
 
-from redbot.core import Config, modlog, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n, set_contextual_locales_from_guild
-from redbot.core.utils.predicates import MessagePredicate
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import pagify, humanize_list
+from emerald.core import Config, modlog, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, cog_i18n, set_contextual_locales_from_guild
+from emerald.core.utils.predicates import MessagePredicate
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import pagify, humanize_list
 
 _ = Translator("Filter", __file__)
 
@@ -23,7 +23,7 @@ class Filter(commands.Cog):
     This can be used to prevent inappropriate language, off-topic discussions, invite links, and more.
     """
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 4766951341)

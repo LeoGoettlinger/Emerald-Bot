@@ -6,9 +6,9 @@ from typing import MutableMapping
 import discord
 from red_commons.logging import getLogger
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.menus import close_menu, menu, next_page, prev_page
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.menus import close_menu, menu, next_page, prev_page
 
 from ...audio_dataclasses import LocalPath, Query
 from ..abc import MixinMeta

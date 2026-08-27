@@ -9,13 +9,13 @@ from typing import cast, Iterable, Literal
 
 import discord
 
-from redbot.core import Config, bank, commands, errors
-from redbot.core.commands.converter import TimedeltaConverter, positive_int
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import box, humanize_number
-from redbot.core.utils.menus import menu
+from emerald.core import Config, bank, commands, errors
+from emerald.core.commands.converter import TimedeltaConverter, positive_int
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import box, humanize_number
+from emerald.core.utils.menus import menu
 
 T_ = Translator("Economy", __file__)
 
@@ -146,7 +146,7 @@ class Economy(commands.Cog):
 
     default_user_settings = default_member_settings
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 1256844281)

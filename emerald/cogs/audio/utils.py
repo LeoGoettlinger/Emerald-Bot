@@ -14,9 +14,9 @@ import discord
 import psutil
 from red_commons.logging import getLogger
 
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
 
 from .managed_node.ll_server_config import DEFAULT_LAVALINK_YAML, change_dict_naming_convention
 
@@ -295,7 +295,7 @@ def has_unmanaged_server():
     return commands.check(pred)
 
 
-async def replace_p_with_prefix(bot: Red, message: str) -> str:
+async def replace_p_with_prefix(bot: Emerald, message: str) -> str:
     """Replaces [p] with the bot prefix"""
     prefixes = await bot.get_valid_prefixes()
     prefix = re.sub(rf"<@!?{bot.user.id}>", f"@{bot.user.name}".replace("\\", r"\\"), prefixes[0])

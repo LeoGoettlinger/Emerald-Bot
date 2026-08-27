@@ -5,18 +5,18 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple, Union
 
 import discord
-from redbot.core import commands, i18n, modlog
-from redbot.core.commands import RawUserIdConverter
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import (
+from emerald.core import commands, i18n, modlog
+from emerald.core.commands import RawUserIdConverter
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import (
     pagify,
     humanize_number,
     bold,
     humanize_list,
     format_perms_list,
 )
-from redbot.core.utils.mod import get_audit_reason
-from redbot.core.utils.views import ConfirmView
+from emerald.core.utils.mod import get_audit_reason
+from emerald.core.utils.views import ConfirmView
 from .abc import MixinMeta
 from .utils import is_allowed_by_hierarchy
 

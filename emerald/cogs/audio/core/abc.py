@@ -23,11 +23,11 @@ import aiohttp
 import discord
 import lavalink
 
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.commands import Context
-from redbot.core.utils.antispam import AntiSpam
-from redbot.core.utils.dbtools import APSWConnectionWrapper
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.commands import Context
+from emerald.core.utils.antispam import AntiSpam
+from emerald.core.utils.dbtools import APSWConnectionWrapper
 
 if TYPE_CHECKING:
     from ..apis.interface import AudioAPIInterface
@@ -44,7 +44,7 @@ class MixinMeta(ABC):
     Basically, to keep developers sane when not all attributes are defined in each mixin.
     """
 
-    bot: Red
+    bot: Emerald
     config: Config
     api_interface: Optional["AudioAPIInterface"]
     managed_node_controller: Optional["ServerManager"]

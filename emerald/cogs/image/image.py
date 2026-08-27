@@ -3,9 +3,9 @@ from typing import Optional
 
 import aiohttp
 
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core import Config, commands
-from redbot.core.commands import UserInputOptional
+from emerald.core.i18n import Translator, cog_i18n
+from emerald.core import Config, commands
+from emerald.core.commands import UserInputOptional
 
 _ = Translator("Image", __file__)
 
@@ -239,8 +239,8 @@ class Image(commands.Cog):
             "2. Visit this page: https://developers.giphy.com/dashboard.\n"
             "3. Press *Create an App*.\n"
             "4. Click *Select API*, then *Next Step*.\n"
-            "5. Add an app name, for example *Red*.\n"
-            "6. Add an app description, for example *Used for Red's image cog*.\n"
+            "5. Add an app name, for example *Emerald*.\n"
+            "6. Add an app description, for example *Used for Emerald's image cog*.\n"
             "7. Click *Create App*. You'll need to agree to the GIPHY API Terms.\n"
             "8. Copy the API Key.\n"
             "9. In Discord, run the command {command}.\n"

@@ -67,6 +67,19 @@ from .errors import (
     UserFeedbackCheckFailure as UserFeedbackCheckFailure,
 )
 
+
+def allowed_installs(*args, **kwargs):
+    def decorator(cmd):
+        return cmd
+    return decorator
+
+
+def allowed_contexts(*args, **kwargs):
+    def decorator(cmd):
+        return cmd
+    return decorator
+
+
 __all__ = (
     "AllChannels",
     "AppCommand",
@@ -120,6 +133,8 @@ __all__ = (
     "guilds",
     "locale_str",
     "rename",
+    "allowed_installs",
+    "allowed_contexts",
     "checks",
     "UserFeedbackCheckFailure",
 )

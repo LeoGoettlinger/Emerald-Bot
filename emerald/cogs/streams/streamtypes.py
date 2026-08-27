@@ -13,8 +13,8 @@ import aiohttp
 import discord
 from dateutil.parser import parse as parse_time
 
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_number
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_number
 
 from .errors import (
     APIError,

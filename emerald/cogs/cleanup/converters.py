@@ -1,5 +1,5 @@
-from redbot.core.commands import BadArgument, Context, Converter
-from redbot.core.i18n import Translator
+from emerald.core.commands import BadArgument, Context, Converter
+from emerald.core.i18n import Translator
 
 _ = Translator("Cleanup", __file__)
 
