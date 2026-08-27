@@ -228,7 +228,7 @@ msgid "Bypass Slowmode"
 msgstr ""
 
 #: redbot/cogs/audio/core/events/dpy.py:90
-msgid "This command will change the executable path of Java, this is useful if you have multiple installations of Java and the default one is causing issues. Please don't change this unless you are certain that the Java version you are specifying is supported by Red. The supported versions are currently Java {supported_java_versions}."
+msgid "This command will change the executable path of Java, this is useful if you have multiple installations of Java and the default one is causing issues. Please don't change this unless you are certain that the Java version you are specifying is supported by Emerald. The supported versions are currently Java {supported_java_versions}."
 msgstr ""
 
 #: redbot/cogs/audio/core/events/dpy.py:96
@@ -240,19 +240,19 @@ msgid "This command will disable the managed Lavalink node, if you toggle this c
 msgstr "此命令將禁用託管的 Lavalink 節點，如果您切換此命令，則必須指定要連接的外部 Lavalink 節點，否則Audio將停止工作。"
 
 #: redbot/cogs/audio/core/events/dpy.py:106
-msgid "This command is used to specify the IP which will be used by Red to connect to an external Lavalink node. "
-msgstr "此命令用於指定 Red 將用於連接到外部 Lavalink 節點的 IP。 "
+msgid "This command is used to specify the IP which will be used by Emerald to connect to an external Lavalink node. "
+msgstr "此命令用於指定 Emerald 將用於連接到外部 Lavalink 節點的 IP。 "
 
 #: redbot/cogs/audio/core/events/dpy.py:109
-msgid "This command is used to specify the authentication password used by Red to connect to an external Lavalink node."
-msgstr "該命令用於指定 Red 連接到外部 Lavalink 節點時使用的認證密碼。"
+msgid "This command is used to specify the authentication password used by Emerald to connect to an external Lavalink node."
+msgstr "該命令用於指定 Emerald 連接到外部 Lavalink 節點時使用的認證密碼。"
 
 #: redbot/cogs/audio/core/events/dpy.py:113
 msgid "This command is used toggle between secured and unsecured connections to an external Lavalink node."
 msgstr "此命令用於在與外部 Lavalink 節點的安全和不安全連接之間切換。"
 
 #: redbot/cogs/audio/core/events/dpy.py:116
-msgid "This command is used to specify the connection port used by Red to connect to an external Lavalink node."
+msgid "This command is used to specify the connection port used by Emerald to connect to an external Lavalink node."
 msgstr "該命令用於指定Red用於連接外部Lavalink節點的連接端口。"
 
 #: redbot/cogs/audio/core/events/dpy.py:119

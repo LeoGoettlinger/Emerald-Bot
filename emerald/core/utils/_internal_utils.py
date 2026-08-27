@@ -57,10 +57,10 @@ from emerald.core import data_manager
 from emerald.core.utils.chat_formatting import box
 
 if TYPE_CHECKING:
-    from emerald.core.bot import Red
+    from emerald.core.bot import Emerald
     from emerald.core.commands import Command, Context
 
-main_log = logging.getLogger("red")
+main_log = logging.getLogger("emerald")
 
 __all__ = (
     "safe_delete",
@@ -126,7 +126,7 @@ async def fuzzy_command_search(
 
     Parameters
     ----------
-    ctx : `commands.Context <redbot.core.commands.Context>`
+    ctx : `commands.Context <emerald.core.commands.Context>`
         The command invocation context.
     term : Optional[str]
         The name of the invoked command. If ``None``,
@@ -139,7 +139,7 @@ async def fuzzy_command_search(
 
     Returns
     -------
-    Optional[List[`commands.Command <redbot.core.commands.Command>`]]
+    Optional[List[`commands.Command <emerald.core.commands.Command>`]]
         A list of commands which were fuzzily matched with the invoked
         command.
 
@@ -210,9 +210,9 @@ async def format_fuzzy_results(
 
     Parameters
     ----------
-    ctx : `commands.Context <redbot.core.commands.Context>`
+    ctx : `commands.Context <emerald.core.commands.Context>`
         The context in which this result is being displayed.
-    matched_commands : List[`commands.Command <redbot.core.commands.Command>`]
+    matched_commands : List[`commands.Command <emerald.core.commands.Command>`]
         A list of commands which have been matched by the fuzzy search, sorted
         in order of decreasing similarity.
     embed : bool
@@ -280,7 +280,7 @@ async def create_backup(dest: Path = Path.home()) -> Optional[Path]:
         "Lavalink.jar",
         # cogs and repos installed through Downloader can be reinstalled using restore command
         os.path.join("Downloader", "lib", ""),
-        os.path.join("CogManager", "cogs", ""),
+        os.path.join("ModuleManager", "cogs", ""),
         os.path.join("RepoManager", "repos", ""),
         os.path.join("Audio", "logs", ""),
         # these files are created during backup so we exclude them from data path backup
@@ -340,23 +340,23 @@ async def create_backup(dest: Path = Path.home()) -> Optional[Path]:
 
 
 async def send_to_owners_with_preprocessor(
-    bot: Red,
+    bot: Emerald,
     content: str,
     *,
     content_preprocessor: Optional[
-        Callable[[Red, discord.abc.Messageable, str], Awaitable[str]]
+        Callable[[Emerald, discord.abc.Messageable, str], Awaitable[str]]
     ] = None,
     **kwargs,
 ):
     """
     This sends something to all owners and their configured extra destinations.
 
-    This acts the same as `Red.send_to_owners`, with
+    This acts the same as `Emerald.send_to_owners`, with
     one added keyword argument as detailed below in *Other Parameters*.
 
     Other Parameters
     ----------------
-    content_preprocessor: Optional[Callable[[Red, discord.abc.Messageable, str], Awaitable[str]]]
+    content_preprocessor: Optional[Callable[[Emerald, discord.abc.Messageable, str], Awaitable[str]]]
         Optional async function that takes
         bot object, owner notification destination and message content
         and returns the content that should be sent to given location.
@@ -380,15 +380,15 @@ async def send_to_owners_with_preprocessor(
     await asyncio.gather(*sends)
 
 
-async def send_to_owners_with_prefix_replaced(bot: Red, content: str, **kwargs):
+async def send_to_owners_with_prefix_replaced(bot: Emerald, content: str, **kwargs):
     """
     This sends something to all owners and their configured extra destinations.
 
-    This acts the same as `Red.send_to_owners`, with one addition - `[p]` in ``content`` argument
+    This acts the same as `Emerald.send_to_owners`, with one addition - `[p]` in ``content`` argument
     is replaced with a clean prefix for each specific destination.
     """
 
-    async def preprocessor(bot: Red, destination: discord.abc.Messageable, content: str) -> str:
+    async def preprocessor(bot: Emerald, destination: discord.abc.Messageable, content: str) -> str:
         prefixes = await bot.get_valid_prefixes(getattr(destination, "guild", None))
         prefix = re.sub(
             rf"<@!?{bot.user.id}>", f"@{bot.user.name}".replace("\\", r"\\"), prefixes[0]
@@ -491,7 +491,7 @@ async def fetch_available_emerald_versions(
     include_prereleases : bool, optional
         Whether the pre-releases should be included in the list.
         If ``None`` (the default), the pre-releases will only be included,
-        if the currently running Red version is considered a pre-release.
+        if the currently running Emerald version is considered a pre-release.
 
     Raises
     ------
@@ -567,7 +567,7 @@ async def fetch_latest_emerald_version(
     include_prereleases : bool, optional
         Whether the pre-releases should be considered when finding the latest version.
         If ``None`` (the default), the pre-releases will only be considered,
-        if the currently running Red version is considered a pre-release.
+        if the currently running Emerald version is considered a pre-release.
 
     Raises
     ------

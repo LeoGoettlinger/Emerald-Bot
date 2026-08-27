@@ -7,26 +7,26 @@ from typing import Union, Literal
 
 import discord
 
-from redbot.cogs.warnings.helpers import (
+from emerald.cogs.warnings.helpers import (
     warning_points_add_check,
     get_command_for_exceeded_points,
     get_command_for_dropping_points,
     warning_points_remove_check,
 )
-from redbot.core import Config, commands, modlog
-from redbot.core.bot import Red
-from redbot.core.commands import UserInputOptional, RawUserIdConverter
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import box, pagify, warning
-from redbot.core.utils.views import ConfirmView
-from redbot.core.utils.menus import menu
+from emerald.core import Config, commands, modlog
+from emerald.core.bot import Emerald
+from emerald.core.commands import UserInputOptional, RawUserIdConverter
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import box, pagify, warning
+from emerald.core.utils.views import ConfirmView
+from emerald.core.utils.menus import menu
 
 
 _ = Translator("Warnings", __file__)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Warnings(commands.Cog):
     """Warn misbehaving users and take automated actions."""
 
@@ -43,7 +43,7 @@ class Warnings(commands.Cog):
 
     default_member = {"total_points": 0, "status": "", "warnings": {}}
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.config = Config.get_conf(self, identifier=5757575755)
         self.config.register_guild(**self.default_guild)

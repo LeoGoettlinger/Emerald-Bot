@@ -18,7 +18,7 @@ msgstr ""
 #: ../cog_manager.py:21
 #, docstring
 msgid ""
-"Directory manager for Red's cogs.\n"
+"Directory manager for Emerald's cogs.\n"
 "\n"
 "    This module allows you to load cogs from multiple directories and even from\n"
 "    outside the bot directory. You may also set a directory for downloader to\n"
@@ -43,12 +43,12 @@ msgstr ""
 #: ../cog_manager.py:64
 #, docstring
 msgid ""
-"Get the install path for 3rd party cogs.\n"
+"Get the install path for 3rd party modules.\n"
 "\n"
 "        Returns\n"
 "        -------\n"
 "        pathlib.Path\n"
-"            The path to the directory where 3rd party cogs are stored.\n"
+"            The path to the directory where 3rd party modules are stored.\n"
 "\n"
 "        "
 msgstr ""
@@ -73,9 +73,9 @@ msgstr ""
 #: ../cog_manager.py:298
 #, docstring
 msgid ""
-"Commands to interface with Red's cog manager."
+"Commands to interface with Emerald's cog manager."
 msgstr ""
-"(TRANSLATED) Commands to interface with Red's cog manager."
+"(TRANSLATED) Commands to interface with Emerald's cog manager."
 
 #: ../cog_manager.py:302
 #, docstring

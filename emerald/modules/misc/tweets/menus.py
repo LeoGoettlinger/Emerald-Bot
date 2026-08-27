@@ -14,7 +14,7 @@ from emerald.vendored.discord.ext import menus
 
 from .tweets_api import EXPANSIONS, MEDIA_FIELDS, TWEET_FIELDS, USER_FIELDS
 
-log = getLogger("red.Trusty-modules.tweets")
+log = getLogger("emerald.Trusty-modules.tweets")
 _ = Translator("Tweets", __file__)
 
 

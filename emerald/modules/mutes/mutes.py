@@ -7,20 +7,20 @@ from typing import Dict, List, Literal, Optional, Tuple, Union, cast
 
 import discord
 
-from redbot.core.bot import Red
-from redbot.core import commands, i18n, modlog, Config
-from redbot.core.utils import AsyncIter, bounded_gather, can_user_react_in
-from redbot.core.utils.chat_formatting import (
+from emerald.core.bot import Emerald
+from emerald.core import commands, i18n, modlog, Config
+from emerald.core.utils import AsyncIter, bounded_gather, can_user_react_in
+from emerald.core.utils.chat_formatting import (
     bold,
     humanize_timedelta,
     humanize_list,
     inline,
     pagify,
 )
-from redbot.core.utils.mod import get_audit_reason
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.views import SimpleMenu
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald.core.utils.mod import get_audit_reason
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.views import SimpleMenu
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
 
 from .converters import MuteTime
 from .models import ChannelMuteResponse, MuteResponse
@@ -69,7 +69,7 @@ MUTE_UNMUTE_ISSUES = {
 }
 _ = T_
 
-log = logging.getLogger("red.cogs.mutes")
+log = logging.getLogger("emerald.cogs.mutes")
 
 __version__ = "1.0.0"
 
@@ -83,13 +83,13 @@ class CompositeMetaClass(type(commands.Cog), type(ABC)):
     pass
 
 
-@i18n.cog_i18n(_)
+@i18n.module_i18n(_)
 class Mutes(VoiceMutes, commands.Cog, metaclass=CompositeMetaClass):
     """
     Mute users temporarily or indefinitely.
     """
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         self.bot = bot
         self.config = Config.get_conf(self, 49615220001, force_registration=True)
         default_guild = {

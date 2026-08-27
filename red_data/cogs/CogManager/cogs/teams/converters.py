@@ -1,7 +1,7 @@
 import discord
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.i18n import Translator
 
 try:
     from emoji import EMOJI_DATA  # emoji>=2.0.0

@@ -13,7 +13,7 @@ from emerald.core.utils import AsyncIter
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Tasks.player")
+log = getLogger("emerald.modules.Audio.module.Tasks.player")
 _ = Translator("Audio", Path(__file__))
 
 

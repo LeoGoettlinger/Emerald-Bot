@@ -4,13 +4,13 @@ from pathlib import Path
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import data_manager
-from redbot.core.i18n import Translator
+from emerald.core import data_manager
+from emerald.core.i18n import Translator
 from ...manager import ServerManager
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
 
-log = getLogger("red.cogs.Audio.cog.Tasks.lavalink")
+log = getLogger("emerald.cogs.Audio.cog.Tasks.lavalink")
 _ = Translator("Audio", Path(__file__))
 
 
@@ -100,7 +100,7 @@ class LavalinkTasks(MixinMeta, metaclass=CompositeMetaClass):
             if self.managed_node_controller is not None:
                 await self.managed_node_controller.shutdown()
             return
-        log.debug("Attempting to initialize Red-Lavalink")
+        log.debug("Attempting to initialize Emerald-Lavalink")
         retry_count = 0
         while retry_count < max_retries:
             try:
@@ -110,7 +110,7 @@ class LavalinkTasks(MixinMeta, metaclass=CompositeMetaClass):
                     password=password,
                     port=port,
                     timeout=timeout,
-                    resume_key=f"Red-Core-Audio-{self.bot.user.id}-{data_manager.instance_name()}",
+                    resume_key=f"Emerald-Core-Audio-{self.bot.user.id}-{data_manager.instance_name()}",
                     secured=secured,
                 )
             except lavalink.AbortingNodeConnection:

@@ -81,7 +81,7 @@ _PARTIALLY_SUPPORTED_VIDEO_EXT: Tuple[str, ...] = (
 _PARTIALLY_SUPPORTED_MUSIC_EXT += _PARTIALLY_SUPPORTED_VIDEO_EXT
 
 
-log = getLogger("red.modules.Audio.audio_dataclasses")
+log = getLogger("emerald.modules.Audio.audio_dataclasses")
 
 
 class LocalPath:

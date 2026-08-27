@@ -6,10 +6,10 @@ from typing import Dict, List, Optional, Union
 
 import discord
 from red_commons.logging import getLogger
-from redbot.core.bot import Red
-from redbot.core.utils import AsyncIter
+from emerald.core.bot import Emerald
+from emerald.core.utils import AsyncIter
 
-log = getLogger("red.trusty-cogs.starboard")
+log = getLogger("emerald.trusty-cogs.starboard")
 
 
 @dataclass
@@ -95,14 +95,14 @@ class StarboardEntry:
 
         return True
 
-    def check_channel(self, bot: Red, channel: discord.TextChannel) -> bool:
+    def check_channel(self, bot: Emerald, channel: discord.TextChannel) -> bool:
         """
         Checks if the channel is allowed to track starboard
         messages
 
         Parameters
         ----------
-            bot: Red
+            bot: Emerald
                 The bot object
             channel: discord.TextChannel
                 The channel we want to verify we're allowed to post in
@@ -285,7 +285,7 @@ class StarboardMessage:
             return
 
     async def update_count(
-        self, bot: Red, starboard: StarboardEntry, remove: Optional[int]
+        self, bot: Emerald, starboard: StarboardEntry, remove: Optional[int]
     ) -> None:
         """
         This function can pull the most accurate reaction info from a starboarded message
@@ -295,7 +295,7 @@ class StarboardMessage:
 
         Parameters
         ----------
-            bot: Red
+            bot: Emerald
                 The bot object used for bot.get_guild
             starbaord: StarboardEntry
                 The starboard object which contains this message entry

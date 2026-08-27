@@ -3,14 +3,14 @@ import typing
 import discord
 
 from AAA3A_utils import Cog, CogsUtils, Loop, Menu
-from redbot import __version__ as red_version
-from redbot.core import Config, commands, data_manager
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import box, humanize_list, pagify
+from emerald import __version__ as red_version
+from emerald.core import Config, commands, data_manager
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import box, humanize_list, pagify
 
 try:
-    from redbot.core._events import INTRO
+    from emerald.core._events import INTRO
 except ModuleNotFoundError:  # Lemon's fork.
     INTRO = ""
 
@@ -100,13 +100,13 @@ class ConsoleLog:
         return f"{Fore.CYAN}#{self.id} {Fore.BLACK}[{self.time_str}] {level_color}{self.level} {Fore.WHITE}[{Fore.MAGENTA}{self.logger_name}{Fore.WHITE}] {Fore.WHITE}{self.message.split(BREAK_LINE)[0]}{Fore.RESET}{BREAK_LINE if self.exc_info is not None else ''}{BREAK_LINE if with_extra_break_line and self.exc_info is not None else ''}{self.exc_info if self.exc_info is not None else ''}"
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class ConsoleLogs(DashboardIntegration, Cog):
     """A cog to display the console logs, with buttons and filter options, and to send commands errors in configured channels!"""
 
     __authors__: list[str] = ["AAA3A", "Tobotimus"]
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(
@@ -143,7 +143,7 @@ class ConsoleLogs(DashboardIntegration, Cog):
         table_general_info = Table(show_edge=False, show_header=False, box=rich_box.MINIMAL)
         table_general_info.add_row("Prefixes", ", ".join(prefixes))
         table_general_info.add_row("Language", lang)
-        table_general_info.add_row("Red version", red_version)
+        table_general_info.add_row("Emerald version", red_version)
         table_general_info.add_row("Discord.py version", dpy_version)
         table_general_info.add_row("Storage type", data_manager.storage_type())
         table_counts = Table(show_edge=False, show_header=False, box=rich_box.MINIMAL)
@@ -227,7 +227,7 @@ class ConsoleLogs(DashboardIntegration, Cog):
             kwargs["exc_info"] = None  # Maybe next lines...
             console_logs.append(ConsoleLog(id=0, **kwargs))
 
-        # Add Red INTRO.
+        # Add Emerald INTRO.
         if red_ready_console_log := discord.utils.get(
             console_logs,
             logger_name="red",

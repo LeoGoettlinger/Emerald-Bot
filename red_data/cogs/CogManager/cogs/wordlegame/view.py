@@ -3,10 +3,10 @@ import random
 import discord
 
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate
 
 _: Translator = Translator("WordleGame", __file__)
 

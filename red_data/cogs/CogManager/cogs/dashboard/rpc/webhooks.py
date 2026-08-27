@@ -1,16 +1,16 @@
 import typing
 
-from redbot.core import commands
+from emerald.core import commands
 
 from .utils import rpc_check
 
 if typing.TYPE_CHECKING:
-    from redbot.core.bot import Red
+    from emerald.core.bot import Emerald
 
 
 class DashboardRPC_Webhooks:
     def __init__(self, cog: commands.Cog) -> None:
-        self.bot: Red = cog.bot
+        self.bot: Emerald = cog.bot
         self.cog: commands.Cog = cog
 
         self.bot.register_rpc_handler(self.webhook_receive)

@@ -6,10 +6,10 @@ import discord
 from PIL import Image, ImageDraw, ImageFont
 
 from AAA3A_utils import Cog
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.data_manager import bundled_data_path
-from redbot.core.i18n import Translator, cog_i18n
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.data_manager import bundled_data_path
+from emerald.core.i18n import Translator, module_i18n
 
 from .view import Lang, WordleGameView
 
@@ -19,11 +19,11 @@ from .view import Lang, WordleGameView
 _: Translator = Translator("WordleGame", __file__)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class WordleGame(Cog):
     """Play a match of Wordle game, in multiple languages and lengths!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

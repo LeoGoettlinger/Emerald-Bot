@@ -10,7 +10,7 @@ import lavalink
 from red_commons.logging import getLogger
 
 from emerald.core import Config
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module
 from emerald.core.i18n import Translator
 from emerald.core.utils import AsyncIter
@@ -33,7 +33,7 @@ from ..sql_statements import (
 )
 from .api_utils import QueueFetchResult
 
-log = getLogger("red.modules.Audio.api.PersistQueueWrapper")
+log = getLogger("emerald.modules.Audio.api.PersistQueueWrapper")
 _ = Translator("Audio", Path(__file__))
 
 if TYPE_CHECKING:
@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 
 class QueueInterface:
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
     ):
         self.bot = bot
         self.database = conn

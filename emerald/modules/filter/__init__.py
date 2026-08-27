@@ -1,6 +1,6 @@
 from .filter import Filter
-from redbot.core.bot import Red
+from emerald.core.bot import Emerald
 
 
-async def setup(bot: Red) -> None:
+async def setup(bot: Emerald) -> None:
     await bot.add_cog(Filter(bot))

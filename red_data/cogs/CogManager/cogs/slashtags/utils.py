@@ -27,9 +27,9 @@ from importlib import reload
 from typing import List, Union
 
 import discord
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.errors import CogLoadError
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.errors import CogLoadError
 
 from .views import PageSource, PaginatedView
 
@@ -49,7 +49,7 @@ async def menu(ctx: commands.Context, pages: List[Union[str, discord.Embed]]):
     await view.send_initial_message(ctx)
 
 
-async def validate_tagscriptengine(bot: Red, tse_version: str, *, reloaded: bool = False):
+async def validate_tagscriptengine(bot: Emerald, tse_version: str, *, reloaded: bool = False):
     try:
         import TagScriptEngine as tse
     except ImportError as exc:

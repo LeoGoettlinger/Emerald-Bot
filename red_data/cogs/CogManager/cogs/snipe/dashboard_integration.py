@@ -1,9 +1,9 @@
-from redbot.core import commands
-from redbot.core.bot import Red
+from emerald.core import commands
+from emerald.core.bot import Emerald
 
 
 class DashboardIntegration:
-    bot: Red
+    bot: Emerald
 
     @commands.Cog.listener()
     async def on_dashboard_cog_add(self, dashboard_cog: commands.Cog) -> None:

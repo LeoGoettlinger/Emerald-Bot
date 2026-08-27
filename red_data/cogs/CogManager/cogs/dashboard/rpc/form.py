@@ -24,7 +24,7 @@ from wtforms.validators import ValidationError
 from wtforms.widgets import HiddenInput
 
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
+from emerald.core import commands
 
 INITIAL_INIT_FIELD = Field.__init__
 

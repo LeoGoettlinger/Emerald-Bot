@@ -8,11 +8,11 @@ import typing
 
 import discord
 
-from redbot.core import commands, core_commands, i18n
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import commands, core_commands, i18n
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import humanize_list
 
 from .cog_management import DashboardRPC_CogManagement
 from .default_cogs import DashboardRPC_DefaultCogs
@@ -30,8 +30,8 @@ _: Translator = Translator("Dashboard", __file__)
 class DashboardRPC:
     """RPC server handlers for the dashboard to get special things from the bot."""
 
-    def __init__(self, bot: Red, cog: commands.Cog) -> None:
-        self.bot: Red = bot
+    def __init__(self, bot: Emerald, cog: commands.Cog) -> None:
+        self.bot: Emerald = bot
         self.cog: commands.Cog = cog
 
         # To make sure that both RPC server and client are on the same "version".
@@ -115,8 +115,8 @@ class DashboardRPC:
             data["ui"]["meta"]["icon"] = self.bot.user.display_avatar.url
         if data["ui"]["meta"]["description"] is None:
             data["ui"]["meta"]["description"] = _(
-                "Hello, welcome to the **Red-DiscordBot web Dashboard** for {name}! "
-                "{name} is based off the popular bot **Red-DiscordBot**, an open "
+                "Hello, welcome to the **Emerald-DiscordBot web Dashboard** for {name}! "
+                "{name} is based off the popular bot **Emerald-DiscordBot**, an open "
                 "source, multifunctional bot. It has *tons of features* including moderation, "
                 "audio, economy, fun and more! Here, you can control and interact with "
                 "{name}'s settings. **So what are you waiting for? Invite it now!**",
@@ -215,7 +215,7 @@ class DashboardRPC:
                     core_commands,
                     "MINIMUM_PREFIX_LENGTH",
                     1,
-                ),  # Added by #6013 in Red 3.5.6.
+                ),  # Added by #6013 in Emerald 3.5.6.
                 "MAX_PREFIX_LENGTH": core_commands.MAX_PREFIX_LENGTH,
                 "MAX_DISCORD_PERMISSIONS_VALUE": discord.Permissions.all().value,
             },
@@ -322,9 +322,9 @@ class DashboardRPC:
                         repo = cog_info.repo.clean_url or "Unknown"
                     except AttributeError:
                         repo = "Unknown (Removed from Downloader)"
-                elif cog.__module__.startswith("redbot."):
+                elif cog.__module__.startswith("emerald."):
                     author = "Cog Creators"
-                    repo = "https://github.com/Cog-Creators/Red-DiscordBot"
+                    repo = "https://github.com/Cog-Creators/Emerald-DiscordBot"
                 elif (
                     pathlib.Path(__import__(cog.__module__).__path__[0]).parent.name == "AAA3A-cogs"
                 ):  # Handle my repo's clones... :P
@@ -761,7 +761,7 @@ class DashboardRPC:
             self.bot.description = settings["description"]
         else:
             await config_group.description.clear()
-            self.bot.description = "Red V3"
+            self.bot.description = "Emerald Bot"
         if settings["custom_info"] is not None:
             await config_group.custom_info.set(settings["custom_info"])
         else:

@@ -8,16 +8,16 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import humanize_number, pagify
-from redbot.core.utils.menus import menu
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import humanize_number, pagify
+from emerald.core.utils.menus import menu
 
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
 
-log = getLogger("red.cogs.Audio.cog.Commands.miscellaneous")
+log = getLogger("emerald.cogs.Audio.cog.Commands.miscellaneous")
 _ = Translator("Audio", Path(__file__))
 
 
@@ -26,7 +26,7 @@ class MiscellaneousCommands(MixinMeta, metaclass=CompositeMetaClass):
     @commands.guild_only()
     @commands.bot_has_permissions(embed_links=True)
     async def command_sing(self, ctx: commands.Context):
-        """Make Red sing one of her songs."""
+        """Make Emerald sing one of her songs."""
         ids = (
             "zGTkAVsrfg8",
             "cGMWL8cOeAU",

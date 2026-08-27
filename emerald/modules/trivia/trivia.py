@@ -10,14 +10,14 @@ import io
 import yaml
 import discord
 
-from redbot.core import Config, commands, bank
-from redbot.core.bot import Red
-from redbot.core.data_manager import cog_data_path
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import AsyncIter, can_user_react_in
-from redbot.core.utils.chat_formatting import box, pagify, bold, inline, italics, humanize_number
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald.core import Config, commands, bank
+from emerald.core.bot import Emerald
+from emerald.core.data_manager import module_data_path
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils import AsyncIter, can_user_react_in
+from emerald.core.utils.chat_formatting import box, pagify, bold, inline, italics, humanize_number
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
 
 from .checks import trivia_stop_check
 from .converters import finite_float
@@ -70,11 +70,11 @@ def format_settings(settings: Dict[str, Union[float, bool]]) -> str:
     )
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Trivia(commands.Cog):
     """Play trivia with friends!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__()
         self.bot = bot
         self.trivia_sessions = []
@@ -244,7 +244,7 @@ class Trivia(commands.Cog):
     @triviaset_custom.command(name="list")
     async def custom_trivia_list(self, ctx: commands.Context):
         """List uploaded custom trivia."""
-        personal_lists = sorted([p.resolve().stem for p in cog_data_path(self).glob("*.yaml")])
+        personal_lists = sorted([p.resolve().stem for p in module_data_path(self).glob("*.yaml")])
         no_lists_uploaded = _("No custom Trivia lists uploaded.")
 
         if not personal_lists:
@@ -315,7 +315,7 @@ class Trivia(commands.Cog):
     @triviaset_custom.command(name="delete", aliases=["remove"])
     async def trivia_delete(self, ctx: commands.Context, name: str):
         """Delete a trivia file."""
-        filepath = cog_data_path(self) / f"{name}.yaml"
+        filepath = module_data_path(self) / f"{name}.yaml"
         if filepath.exists():
             filepath.unlink()
             await ctx.send(_("Trivia {filename} was deleted.").format(filename=filepath.stem))
@@ -441,7 +441,7 @@ class Trivia(commands.Cog):
         embed.add_field(
             name=_("Custom"),
             value=_format_setting_value(
-                "", any(category == p.resolve().stem for p in cog_data_path(self).glob("*.yaml"))
+                "", any(category == p.resolve().stem for p in module_data_path(self).glob("*.yaml"))
             ),
         )
         embed.add_field(
@@ -728,7 +728,7 @@ class Trivia(commands.Cog):
             )
             return
 
-        file = cog_data_path(self) / f"{filename}.yaml"
+        file = module_data_path(self) / f"{filename}.yaml"
         if file.exists():
             overwrite_message = _("{filename} already exists. Do you wish to overwrite?").format(
                 filename=filename
@@ -789,7 +789,7 @@ class Trivia(commands.Cog):
         )
 
     def _all_lists(self) -> List[pathlib.Path]:
-        personal_lists = [p.resolve() for p in cog_data_path(self).glob("*.yaml")]
+        personal_lists = [p.resolve() for p in module_data_path(self).glob("*.yaml")]
 
         return personal_lists + get_core_lists()
 

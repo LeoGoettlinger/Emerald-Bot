@@ -8,10 +8,10 @@ from dataclasses import _is_dataclass_instance, dataclass, field, fields
 import chat_exporter
 import discord
 
-from redbot.core import commands, modlog
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import bold, box, humanize_list
+from emerald.core import commands, modlog
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import bold, box, humanize_list
 
 from .views import ClosedTicketControls, TicketView
 
@@ -37,7 +37,7 @@ def _asdict_inner(obj, dict_factory=dict):
     if _is_dataclass_instance(obj):
         result = []
         for f in fields(obj):
-            if isinstance(getattr(obj, f.name), (Red, commands.Cog)):
+            if isinstance(getattr(obj, f.name), (Emerald, commands.Cog)):
                 continue
             value = _asdict_inner(getattr(obj, f.name), dict_factory)
             result.append((f.name, value))
@@ -55,7 +55,7 @@ def _asdict_inner(obj, dict_factory=dict):
 
 @dataclass
 class Ticket:
-    bot: Red
+    bot: Emerald
     cog: commands.Cog
 
     guild_id: int

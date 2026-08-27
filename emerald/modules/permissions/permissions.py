@@ -7,13 +7,13 @@ from typing import Union, Optional, Dict, List, Tuple, Any, Iterator, ItemsView,
 import discord
 import yaml
 from schema import And, Or, Schema, SchemaError, Optional as UseOptional
-from redbot.core import commands, config
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import can_user_react_in
-from redbot.core.utils.chat_formatting import box, error, success
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.predicates import ReactionPredicate, MessagePredicate
+from emerald.core import commands, config
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils import can_user_react_in
+from emerald.core.utils.chat_formatting import box, error, success
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.predicates import ReactionPredicate, MessagePredicate
 
 from .converters import (
     CogOrCommand,
@@ -79,7 +79,7 @@ _ = translate
 __version__ = "1.0.0"
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Permissions(commands.Cog):
     """Customise permissions for commands and cogs."""
 
@@ -88,7 +88,7 @@ class Permissions(commands.Cog):
     # to prevent the guild owner from ever locking themselves out
     # see ``Permissions.__permissions_hook`` for more details
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         # Config Schema:
@@ -227,7 +227,7 @@ class Permissions(commands.Cog):
             "used).\n"
             "5. Rules about the server a user is in (Global rules only).\n\n"
             "For more details, please read the [official documentation]"
-            "(https://docs.discord.red/en/stable/cog_permissions.html)."
+            "(https://docs.emerald.bot/en/stable/cog_permissions.html)."
         )
 
         await ctx.maybe_send_embed(message)

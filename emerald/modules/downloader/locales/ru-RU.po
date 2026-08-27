@@ -16,10 +16,10 @@ msgstr ""
 "Language: ru_RU\n"
 
 #: redbot/cogs/downloader/checks.py:20
-msgid "You're about to add a 3rd party repository. The creator of Red and its community have no responsibility for any potential damage that the content of 3rd party repositories might cause.\n\n"
+msgid "You're about to add a 3rd party repository. The creator of Emerald and its community have no responsibility for any potential damage that the content of 3rd party repositories might cause.\n\n"
 "By typing '{confirmation_message}' you declare that you have read and fully understand the above message. This message won't be shown again until the next reboot.\n\n"
 "You have **30** seconds to reply to this message."
-msgstr "Вы собираетесь добавить репозиторий третьей стороны. Автор Red и его сообщество не несут ответственности за любой потенциальный ущерб, который может нанести содержимое сторонних репозиториев.\n\n"
+msgstr "Вы собираетесь добавить репозиторий третьей стороны. Автор Emerald и его сообщество не несут ответственности за любой потенциальный ущерб, который может нанести содержимое сторонних репозиториев.\n\n"
 "Отправив '{confirmation_message}', вы заявляете, что прочитали и полностью поняли приведенное выше сообщение. Это сообщение не будет показано снова до следующей перезагрузки.\n\n"
 "У вас есть **30** секунд, чтобы ответить на это сообщение."
 
@@ -46,9 +46,9 @@ msgstr "\n"
 
 #: redbot/cogs/downloader/downloader.py:40
 #, docstring
-msgid "Install community cogs made by Cog Creators.\n\n"
+msgid "Install community cogs made by Emerald Team.\n\n"
 "    Community cogs, also called third party cogs, are not included\n"
-"    in the default Red install.\n\n"
+"    in the default Emerald install.\n\n"
 "    Community cogs come in repositories. Repos are a group of cogs\n"
 "    you can install. You always need to add the creator's repository\n"
 "    using the `[p]repo` command before you can install one or more\n"
@@ -56,7 +56,7 @@ msgid "Install community cogs made by Cog Creators.\n\n"
 "    "
 msgstr "Установите Шестерни сообщества.\n\n"
 "    Шестерни сообщества, также называемые как Шестерни сторонних разработчиков, не включены\n"
-"    в стандартную поставку Red.\n\n"
+"    в стандартную поставку Emerald.\n\n"
 "    Шестерни сообщества поставляются в репозиториях. Репозитории - это пакет Шестерней,\n"
 "    которые вы можете установить. Вам нужно добавить репозиторий от одного из создателей\n"
 "    с помощью команды `[p]repo`, прежде чем вы сможете установить одну или несколько\n"
@@ -101,7 +101,7 @@ msgstr "Базовая команда для управления репозит
 #, docstring
 msgid "Add a new repo.\n\n"
 "        Examples:\n"
-"        - `[p]repo add 26-Cogs https://github.com/Twentysix26/x26-Cogs`\n"
+"        - `[p]repo add 26-Cogs https://github.com/User26/x26-Cogs`\n"
 "        - `[p]repo add Laggrons-Dumb-Cogs https://github.com/retke/Laggrons-Dumb-Cogs v3`\n\n"
 "        Repo names can only contain characters A-z, numbers, underscores, hyphens, and dots (but they cannot start or end with a dot).\n\n"
 "        The branch will be the default branch if not specified.\n\n"
@@ -257,15 +257,15 @@ msgstr "Базовая команда для команд управления �
 #: redbot/cogs/downloader/downloader.py:739
 #, docstring
 msgid "\n"
-"        This command should not be used unless Red specifically asks for it.\n\n"
+"        This command should not be used unless Emerald specifically asks for it.\n\n"
 "        This command will reinstall cog requirements and shared libraries for all installed cogs.\n\n"
-"        Red might ask the owner to use this when it clears contents of the lib folder\n"
+"        Emerald might ask the owner to use this when it clears contents of the lib folder\n"
 "        because of change in minor version of Python.\n"
 "        "
 msgstr "\n"
-"        Эту команду не следует использовать, если Red специально не попросит об этом.\n\n"
+"        Эту команду не следует использовать, если Emerald специально не попросит об этом.\n\n"
 "        Эта команда переустановит требования cog и общие библиотеки для всех установленных cog.\n\n"
-"        Red может попросить владельца использовать эту команду, когда он очищает содержимое папки lib\n"
+"        Emerald может попросить владельца использовать эту команду, когда он очищает содержимое папки lib\n"
 "        из-за изменения младшей версии Python.\n"
 "        "
 
@@ -783,15 +783,15 @@ msgstr "\n"
 
 #: redbot/cogs/downloader/downloader.py:1559
 msgid "\n"
-"These cogs require different Red version than you currently have ({current_version}): "
+"These cogs require different Emerald version than you currently have ({current_version}): "
 msgstr "\n"
-"Для этих cog'ов требуется версия Red, отличная от текущей ({current_version}): "
+"Для этих cog'ов требуется версия Emerald, отличная от текущей ({current_version}): "
 
 #: redbot/cogs/downloader/downloader.py:1564
 msgid "\n"
-"This cog requires different Red version than you currently have ({current_version}): "
+"This cog requires different Emerald version than you currently have ({current_version}): "
 msgstr "\n"
-"Этот cog требует версию Red, отличную от текущей ({current_version}): "
+"Этот cog требует версию Emerald, отличную от текущей ({current_version}): "
 
 #: redbot/cogs/downloader/downloader.py:1635
 msgid "Cog update completed successfully."

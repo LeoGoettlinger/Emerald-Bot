@@ -5,7 +5,7 @@ import discord
 
 from AAA3A_utils import Module, Settings
 from emerald.core import Config, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 
 from .views import RumbleNotifierView
@@ -28,7 +28,7 @@ class RoleConverter(commands.RoleConverter):
 class RumbleNotifier(Module):
     """Ping a role when a rumble starts, and let members subscribe or unsubscribe from the notifications!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

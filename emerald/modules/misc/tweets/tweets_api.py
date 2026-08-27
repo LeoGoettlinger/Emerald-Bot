@@ -9,7 +9,7 @@ import discord
 import tweepy
 from red_commons.logging import getLogger
 from emerald.core import Config, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator
 from emerald.core.utils import bounded_gather
 from tweepy.asynchronous import AsyncStreamingClient
@@ -18,7 +18,7 @@ from .tweet_entry import TweetEntry
 
 _ = Translator("Tweets", __file__)
 
-log = getLogger("red.trusty-modules.Tweets")
+log = getLogger("emerald.trusty-modules.Tweets")
 
 USER_FIELDS = [
     "created_at",
@@ -116,7 +116,7 @@ class TweetListener(AsyncStreamingClient):
     def __init__(
         self,
         bearer_token: str,
-        bot: Red,
+        bot: Emerald,
     ):
         super().__init__(
             bearer_token=bearer_token,
@@ -228,7 +228,7 @@ class TweetsAPI:
     """
 
     config: Config
-    bot: Red
+    bot: Emerald
     accounts: Dict[str, TweetEntry]
     run_stream: bool
     twitter_loop: Optional[asyncio.Task]

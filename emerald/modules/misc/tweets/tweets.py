@@ -14,7 +14,7 @@ from .tweets_api import USER_FIELDS, TweetsAPI
 
 _ = Translator("Tweets", __file__)
 
-log = getLogger("red.trusty-modules.Tweets")
+log = getLogger("emerald.trusty-modules.Tweets")
 
 
 @module_i18n(_)

@@ -51,9 +51,9 @@ from . import (
     _downloader,
 )
 from ._cli import ExitCodes
-from ._cog_manager import CogManager, CogManagerUI
+from ._cog_manager import ModuleManager, ModuleManagerUI
 from .core_commands import Core
-from .data_manager import cog_data_path
+from .data_manager import module_data_path
 from .dev_commands import Dev
 from ._events import init_events
 from ._global_checks import init_global_checks
@@ -61,12 +61,12 @@ from ._settings_caches import (
     PrefixManager,
     IgnoreManager,
     WhitelistBlacklistManager,
-    DisabledCogCache,
+    DisabledModuleCache,
     I18nManager,
 )
 from .utils.predicates import MessagePredicate
 from ._rpc import RPCMixin
-from .tree import RedTree
+from .tree import EmeraldTree
 from .utils import can_user_send_messages_in, common_filters, AsyncIter
 from .utils.chat_formatting import box, text_to_file
 from .utils._internal_utils import send_to_owners_with_prefix_replaced
@@ -81,9 +81,9 @@ CUSTOM_GROUPS = "CUSTOM_GROUPS"
 COMMAND_SCOPE = "COMMAND"
 SHARED_API_TOKENS = "SHARED_API_TOKENS"
 
-_DEFAULT_DESCRIPTION = "Red V3"
+_DEFAULT_DESCRIPTION = "Emerald Bot"
 
-log = logging.getLogger("red")
+log = logging.getLogger("emerald")
 
 __all__ = ("Emerald",)
 
@@ -110,7 +110,7 @@ class _NoOwnerSet(RuntimeError):
 # d.py autoshardedbot should be at the end
 # all of our mixins should happen before,
 # and must include a call to super().__init__ unless they do not provide an init
-class Red(
+class Emerald(
     commands.GroupMixin, RPCMixin, dpy_commands.bot.AutoShardedBot
 ):  # pylint: disable=no-member # barely spurious warning caused by shadowing
     """Our subclass of discord.ext.commands.AutoShardedBot"""
@@ -168,6 +168,7 @@ class Red(
             enabled_slash_commands={},
             enabled_user_commands={},
             enabled_message_commands={},
+            global_admin_id=None,
         )
 
         self._config.register_guild(
@@ -205,7 +206,7 @@ class Red(
         self._config.init_custom(SHARED_API_TOKENS, 2)
         self._config.register_custom(SHARED_API_TOKENS)
         self._prefix_cache = PrefixManager(self._config, cli_flags)
-        self._disabled_cog_cache = DisabledCogCache(self._config)
+        self._disabled_cog_cache = DisabledModuleCache(self._config)
         self._ignored_cache = IgnoreManager(self._config)
         self._whiteblacklist_cache = WhitelistBlacklistManager(self._config)
         self._i18n_cache = I18nManager(self._config)
@@ -221,7 +222,7 @@ class Red(
             kwargs["command_prefix"] = prefix_manager
 
         if "owner_id" in kwargs:
-            raise RuntimeError("Red doesn't accept owner_id kwarg, use owner_ids instead.")
+            raise RuntimeError("Emerald doesn't accept owner_id kwarg, use owner_ids instead.")
 
         if "intents" not in kwargs:
             intents = discord.Intents.all()
@@ -256,13 +257,13 @@ class Red(
         self._checked_time_accuracy = None
 
         self._main_dir = bot_dir
-        self._cog_mgr = CogManager()
+        self._cog_mgr = ModuleManager()
         self._use_team_features = cli_flags.use_team_features
         super().__init__(
             *args,
             description=kwargs.pop("description", _DEFAULT_DESCRIPTION),
             help_command=None,
-            tree_cls=RedTree,
+            tree_cls=EmeraldTree,
             **kwargs,
         )
         # Do not manually use the help formatter attribute here, see `send_help_for`,
@@ -278,7 +279,7 @@ class Red(
 
     def set_help_formatter(self, formatter: commands.help.HelpFormatterABC):
         """
-        Set's Red's help formatter.
+        Set's Emerald's help formatter.
 
         .. warning::
             This method is `provisional <developer-guarantees-exclusions>`.
@@ -319,7 +320,7 @@ class Red(
 
     def reset_help_formatter(self):
         """
-        Resets Red's help formatter.
+        Resets Emerald's help formatter.
 
         .. warning::
             This method is `provisional <developer-guarantees-exclusions>`.
@@ -488,11 +489,11 @@ class Red(
 
     def before_invoke(self, coro: T_BIC, /) -> T_BIC:
         """
-        Overridden decorator method for Red's ``before_invoke`` behavior.
+        Overridden decorator method for Emerald's ``before_invoke`` behavior.
 
         This can safely be used purely functionally as well.
 
-        3rd party cogs should remove any hooks which they register at unload
+        3rd party modules should remove any hooks which they register at unload
         using `remove_before_invoke_hook`
 
         Below behavior shared with discord.py:
@@ -727,7 +728,7 @@ class Red(
     ) -> bool:
         """
         This checks if a user or member is allowed to run things,
-        as considered by Red's allowlist and blocklist.
+        as considered by Emerald's allowlist and blocklist.
 
         If given a user object, this function will check the global lists
 
@@ -846,7 +847,7 @@ class Red(
         """
 
         # NOTE: any changes to implementation here may need to be made
-        # in the `RedTree.interaction_check` as well
+        # in the `EmeraldTree.interaction_check` as well
 
         channel = message.channel
         guild = message.guild
@@ -885,7 +886,7 @@ class Red(
     ) -> bool:
         """
         This checks if the bot is meant to be ignoring commands in a channel or guild,
-        as considered by Red's whitelist and blacklist.
+        as considered by Emerald's whitelist and blacklist.
 
         Parameters
         ----------
@@ -945,7 +946,7 @@ class Red(
                 # This is a user installed interaction, and thus... We're doomed!
                 # We must mock an object because we don't have the channel cached,
                 # and we are unable to fetch a full channel from the interaction
-                # #BlameDiscord, See Red#6501 for more details.
+                # #BlameDiscord, See Emerald#6501 for more details.
 
                 # LIMITATIONS: Due the fact that we don't know the categories either as they aren't...
                 # communicated in the interaction, we can't check for category ignores.
@@ -1213,12 +1214,17 @@ class Red(
         This should only be run once, prior to connecting to Discord gateway.
         """
         await self.add_cog(Core(self))
-        await self.add_cog(CogManagerUI())
+        await self.add_cog(ModuleManagerUI())
         if self._cli_flags.dev:
             await self.add_cog(Dev())
 
         await modlog._init(self)
         await bank._init()
+
+        from ._cog_manager import MODULES_ENABLED_BY_DEFAULT
+        for module_name in await self._cog_mgr.available_modules():
+            if module_name not in MODULES_ENABLED_BY_DEFAULT:
+                await self._disabled_cog_cache.default_disable(module_name)
 
         packages = OrderedDict()
 
@@ -1239,10 +1245,10 @@ class Red(
                 else:
                     install_info = "with the currently used Python installation"
                 log.warning(
-                    "Red seems to have been started with a different Python installation"
+                    "Emerald seems to have been started with a different Python installation"
                     " and/or virtual environment. This is not, in itself, an issue but is often"
                     " done unintentionally and may explain some, otherwise unexpected, behavior."
-                    " This message will not be shown again, if you start Red %s again.",
+                    " This message will not be shown again, if you start Emerald %s again.",
                     install_info,
                 )
 
@@ -1274,6 +1280,10 @@ class Red(
             if self._cli_flags.unload_cogs:
                 for package in self._cli_flags.unload_cogs:
                     packages.pop(package, None)
+
+            available = await self._cog_mgr.available_modules()
+            for mod in available:
+                packages.setdefault(mod, mod)
 
         system_changed = False
         machine = platform.machine()
@@ -1381,7 +1391,7 @@ class Red(
         from_help_command: bool = False,
     ):
         """
-        Invokes Red's helpformatter for a given context and object.
+        Invokes Emerald's helpformatter for a given context and object.
         """
         return await self._help_formatter.send_help(
             ctx, help_for, from_help_command=from_help_command
@@ -1412,7 +1422,7 @@ class Red(
 
         Keyword Arguments
         -----------------
-        command : `redbot.core.commands.Command`, optional
+        command : `emerald.core.commands.Command`, optional
             The command ran.
             This is auto-filled when ``channel`` is passed with command context.
         check_permissions : `bool`
@@ -1520,7 +1530,7 @@ class Red(
 
         Does not check if the invite URL is configured to be public
         with ``[p]inviteset public``. To check if invites are public,
-        use `Red.is_invite_url_public()`.
+        use `Emerald.is_invite_url_public()`.
 
         Returns
         -------
@@ -1781,6 +1791,7 @@ class Red(
             raise discord.ClientException(f"extension {name} does not have a setup function")
 
         try:
+            lib._emerald_module_name = name
             await lib.setup(self)
             await self.tree.red_check_enabled()
         except Exception as e:
@@ -1893,9 +1904,9 @@ class Red(
         """
         Get the cached ID for a particular app command.
 
-        Pulls from Red's internal cache of app command IDs, which is updated
+        Pulls from Emerald's internal cache of app command IDs, which is updated
         when the ``[p]slash sync`` command is ran on this instance
-        or `bot.tree.sync() <RedTree.sync()>` is called.
+        or `bot.tree.sync() <EmeraldTree.sync()>` is called.
         Does not keep track of guild-specific app commands.
 
         Parameters
@@ -1909,7 +1920,7 @@ class Red(
         -------
         Optional[int]
             The cached of the specified app command or ``None``,
-            if the command does not exist or Red does not know the ID
+            if the command does not exist or Emerald does not know the ID
             for that app command.
         """
         if command_type is discord.AppCommandType.chat_input:
@@ -1932,9 +1943,9 @@ class Red(
         """
         Get the string that allows you to mention a particular app command.
 
-        Pulls from Red's internal cache of app command IDs, which is updated
+        Pulls from Emerald's internal cache of app command IDs, which is updated
         when the ``[p]slash sync`` command is ran on this instance
-        or `bot.tree.sync() <RedTree.sync()>` is called.
+        or `bot.tree.sync() <EmeraldTree.sync()>` is called.
         Does not keep track of guild-specific app commands.
 
         Parameters
@@ -1948,7 +1959,7 @@ class Red(
         -------
         Optional[str]
             The string that allows you to mention the specified app command
-            or ``None``, if the command does not exist or Red does not know the ID
+            or ``None``, if the command does not exist or Emerald does not know the ID
             for that app command.
         """
         # Empty string names will break later code and can't exist as commands, exit early
@@ -2099,7 +2110,7 @@ class Red(
 
     def add_command(self, command: commands.Command, /) -> None:
         if not isinstance(command, commands.Command):
-            raise RuntimeError("Commands must be instances of `redbot.core.commands.Command`")
+            raise RuntimeError("Commands must be instances of `emerald.core.commands.Command`")
 
         super().add_command(command)
 
@@ -2132,7 +2143,7 @@ class Red(
         *args: Any,
         **kwargs: Any,
     ) -> Callable[[CommandCallback[Any, ContextT, P, _T]], commands.HybridCommand[Any, P, _T]]:
-        """A shortcut decorator that invokes :func:`~redbot.core.commands.hybrid_command` and adds it to
+        """A shortcut decorator that invokes :func:`~emerald.core.commands.hybrid_command` and adds it to
         the internal command list via :meth:`add_command`.
 
         Returns
@@ -2158,7 +2169,7 @@ class Red(
         *args: Any,
         **kwargs: Any,
     ) -> Callable[[CommandCallback[Any, ContextT, P, _T]], commands.HybridGroup[Any, P, _T]]:
-        """A shortcut decorator that invokes :func:`~redbot.core.commands.hybrid_group` and adds it to
+        """A shortcut decorator that invokes :func:`~emerald.core.commands.hybrid_group` and adds it to
         the internal command list via :meth:`add_command`.
 
         Returns
@@ -2345,7 +2356,10 @@ class Red(
 
     async def close(self):
         """Logs out of Discord and closes all connections."""
-        await super().close()
+        try:
+            await super().close()
+        except AttributeError:
+            pass
         await _drivers.get_driver_class().teardown()
         try:
             if self.rpc_enabled:
@@ -2354,7 +2368,7 @@ class Red(
             pass
 
     async def shutdown(self, *, restart: bool = False):
-        """Gracefully quit Red.
+        """Gracefully quit Emerald.
 
         The program will exit with code :code:`0` by default.
 
@@ -2402,12 +2416,12 @@ class Red(
         user_id: int,
     ) -> DataDeletionResults:
         """
-        This tells each cog and extension, as well as any APIs in Red
+        This tells each cog and extension, as well as any APIs in Emerald
         to go delete data
 
         Calling this should be limited to interfaces designed for it.
 
-        See ``redbot.core.commands.Cog.delete_data_for_user``
+        See ``emerald.core.commands.Cog.delete_data_for_user``
         for details about the parameters and intent.
 
         Parameters
@@ -2456,9 +2470,9 @@ class Red(
         }
 
         special_handlers = {
-            "Red Core Modlog API": modlog._process_data_deletion,
-            "Red Core Bank API": bank._process_data_deletion,
-            "Red Core Bot Data": self._core_data_deletion,
+            "Emerald Core Modlog API": modlog._process_data_deletion,
+            "Emerald Core Bank API": bank._process_data_deletion,
+            "Emerald Core Bot Data": self._core_data_deletion,
         }
 
         failures = {

@@ -1,8 +1,8 @@
 from typing import Any, List, Optional, Tuple, Union
 
 import discord
-from redbot.core import commands
-from redbot.vendored.discord.ext.menus import ListPageSource
+from emerald.core import commands
+from emerald.vendored.discord.ext.menus import ListPageSource
 
 from .http import SlashOptionType
 

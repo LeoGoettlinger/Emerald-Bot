@@ -23,7 +23,7 @@ from ...utils import PlaylistScope
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass, DataReader
 
-log = getLogger("red.modules.Audio.module.Utilities.miscellaneous")
+log = getLogger("emerald.modules.Audio.module.Utilities.miscellaneous")
 _ = Translator("Audio", Path(__file__))
 _RE_TIME_CONVERTER: Final[Pattern] = re.compile(r"(?:(\d+):)?([0-5]?[0-9]):([0-5][0-9])")
 _prefer_lyrics_cache = {}

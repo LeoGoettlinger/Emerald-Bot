@@ -1,8 +1,8 @@
 import discord
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import box
 
 _: Translator = Translator("Calculator", __file__)
 

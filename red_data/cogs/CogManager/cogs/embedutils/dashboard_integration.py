@@ -3,10 +3,10 @@ import typing
 
 import discord
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_list
 
 from .converters import ListStringToEmbed
 
@@ -22,7 +22,7 @@ def dashboard_page(*args, **kwargs):
 
 
 class DashboardIntegration:
-    bot: Red
+    bot: Emerald
 
     @commands.Cog.listener()
     async def on_dashboard_cog_add(self, dashboard_cog: commands.Cog) -> None:

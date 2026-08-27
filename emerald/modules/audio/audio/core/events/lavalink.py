@@ -14,8 +14,8 @@ from ...errors import DatabaseError, TrackEnqueueError
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Events.lavalink")
-ws_audio_log = getLogger("red.Audio.WS.Audio")
+log = getLogger("emerald.modules.Audio.module.Events.lavalink")
+ws_audio_log = getLogger("emerald.Audio.WS.Audio")
 
 _ = Translator("Audio", Path(__file__))
 

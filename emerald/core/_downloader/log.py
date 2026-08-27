@@ -1,3 +1,3 @@
 import logging
 
-log = logging.getLogger("red.core.downloader")
+log = logging.getLogger("emerald.core.downloader")

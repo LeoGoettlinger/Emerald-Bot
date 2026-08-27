@@ -35,7 +35,7 @@ from rich.traceback import PathHighlighter, Traceback  # DEP-WARN
 
 
 MAX_OLD_LOGS = 8
-log = logging.getLogger("red.logging")
+log = logging.getLogger("emerald.logging")
 
 
 class RotatingFileHandler(logging.handlers.RotatingFileHandler):

@@ -9,7 +9,7 @@ import aiohttp
 import discord
 
 from emerald.core import Config
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module
 from emerald.core.data_manager import module_data_path
 from emerald.core.utils.antispam import AntiSpam
@@ -36,7 +36,7 @@ class Audio(
         (datetime.timedelta(days=1), 1),
     ]
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 2711759130, force_registration=True)

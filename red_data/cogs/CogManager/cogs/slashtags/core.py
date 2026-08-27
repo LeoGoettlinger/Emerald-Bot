@@ -31,11 +31,11 @@ from typing import Coroutine, Dict, Optional
 import aiohttp
 import discord
 import TagScriptEngine as tse
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.config import Config
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.config import Config
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import humanize_list
 
 from .abc import CompositeMetaClass
 from .errors import MissingTagPermissions
@@ -44,7 +44,7 @@ from .mixins import Commands, Processor
 from .objects import ApplicationCommand, SlashContext, SlashTag
 from .views import ConfirmationView
 
-log = logging.getLogger("red.phenom4n4n.slashtags")
+log = logging.getLogger("emerald.phenom4n4n.slashtags")
 
 
 class SlashTags(Commands, Processor, commands.Cog, metaclass=CompositeMetaClass):
@@ -68,7 +68,7 @@ class SlashTags(Commands, Processor, commands.Cog, metaclass=CompositeMetaClass)
         ]
         return "\n".join(text)
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         self.bot = bot
         self.application_id = None
         self.eval_command = None

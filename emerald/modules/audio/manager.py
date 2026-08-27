@@ -19,9 +19,9 @@ import yaml
 from discord.backoff import ExponentialBackoff
 from red_commons.logging import getLogger
 
-from redbot.core import data_manager, Config
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import data_manager, Config
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_list
 
 from . import managed_node
 from .errors import (
@@ -50,7 +50,7 @@ if TYPE_CHECKING:
 
 
 _ = Translator("Audio", pathlib.Path(__file__))
-log = getLogger("red.Audio.manager")
+log = getLogger("emerald.Audio.manager")
 
 _LL_READY_LOG: Final[bytes] = b"Lavalink is ready to accept connections."
 _LL_PLUGIN_LOG: Final[Pattern[bytes]] = re.compile(
@@ -149,7 +149,7 @@ class ServerManager:
 
     @property
     def lavalink_download_dir(self) -> pathlib.Path:
-        return data_manager.cog_data_path(raw_name="Audio")
+        return data_manager.module_data_path(raw_name="Audio")
 
     @property
     def lavalink_jar_file(self) -> pathlib.Path:
@@ -275,7 +275,7 @@ class ServerManager:
                     f"The managed Lavalink node requires Java {supported_versions} to run{extras};\n"
                     f"Either install version {latest_version} (or {older_versions})"
                     " and restart the bot or connect to an external Lavalink node"
-                    " (https://docs.discord.red/en/stable/install_guides/index.html)\n"
+                    " (https://docs.emerald.bot/en/stable/install_guides/index.html)\n"
                     f"If you already have Java {supported_versions} installed"
                     " then you will need to specify the executable path,"
                     f" use '[p]llset java' to set the correct Java {supported_versions} executable.",

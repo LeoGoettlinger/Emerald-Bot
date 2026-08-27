@@ -14,7 +14,7 @@ from . import commands
 from ._cli import ExitCodes
 
 __all__ = (
-    "cog_data_path",
+    "module_data_path",
     "core_data_path",
     "bundled_data_path",
     "data_path",
@@ -24,7 +24,7 @@ __all__ = (
     "storage_details",
 )
 
-log = logging.getLogger("red.data_manager")
+log = logging.getLogger("emerald.data_manager")
 
 basic_config = None
 
@@ -71,7 +71,7 @@ def load_existing_config():
 
 def create_temp_config():
     """
-    Creates a default instance for Red, so it can be ran
+    Creates a default instance for Emerald, so it can be ran
     without creating an instance.
 
     .. warning:: The data of this instance will be removed
@@ -104,7 +104,7 @@ def load_basic_configuration(instance_name_: str):
     ----------
     instance_name_ : str
         The instance name given by CLI argument and created during
-        redbot setup.
+        emerald setup.
     """
     global basic_config
     global _instance_name
@@ -136,7 +136,7 @@ def _base_data_path() -> Path:
     return Path(path).resolve()
 
 
-def cog_data_path(cog_instance=None, raw_name: str = None) -> Path:
+def module_data_path(cog_instance=None, raw_name: str = None) -> Path:
     """Gets the base cog data path. If you want to get the folder with
     which to store your own cog's data please pass in an instance
     of your cog class.

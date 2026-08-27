@@ -26,7 +26,7 @@ SOFTWARE.
 
 import discord
 from emerald.core import checks, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 
 
 class ForceMention(commands.Module):
@@ -36,7 +36,7 @@ class ForceMention(commands.Module):
 
     __version__ = "1.0.0"
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         self.bot = bot
 
     async def red_delete_data_for_user(self, **kwargs):

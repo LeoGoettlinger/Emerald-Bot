@@ -30,18 +30,18 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from typing import List, Dict, Tuple, Union, Optional, Sequence
 
-__all__ = ("RedTree",)
+__all__ = ("EmeraldTree",)
 
-log = logging.getLogger("red")
+log = logging.getLogger("emerald")
 
 _ = Translator(__name__, __file__)
 
 
-class RedTree(CommandTree):
+class EmeraldTree(CommandTree):
     """A container that holds application command information.
 
     Internally does not actually add commands to the tree unless they are
-    enabled with ``[p]slash enable``, to support Red's modularity.
+    enabled with ``[p]slash enable``, to support Emerald's modularity.
     See ``discord.app_commands.CommandTree`` for more information.
     """
 

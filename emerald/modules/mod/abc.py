@@ -2,8 +2,8 @@ from abc import ABC, abstractmethod
 from typing import Optional
 
 import discord
-from redbot.core import Config, commands
-from redbot.core.bot import Red
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
 
 
 class MixinMeta(ABC):
@@ -15,7 +15,7 @@ class MixinMeta(ABC):
 
     def __init__(self, *_args):
         self.config: Config
-        self.bot: Red
+        self.bot: Emerald
         self.cache: dict
 
     @staticmethod

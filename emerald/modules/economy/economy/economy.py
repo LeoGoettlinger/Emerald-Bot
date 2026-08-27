@@ -11,7 +11,7 @@ import discord
 
 from emerald.core import Config, bank, commands, errors
 from emerald.core.commands.converter import TimedeltaConverter, positive_int
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 from emerald.core.utils import AsyncIter
 from emerald.core.utils.chat_formatting import box, humanize_number
@@ -19,7 +19,7 @@ from emerald.core.utils.menus import menu
 
 T_ = Translator("Economy", __file__)
 
-logger = logging.getLogger("red.economy")
+logger = logging.getLogger("emerald.economy")
 
 NUM_ENC = "\N{COMBINING ENCLOSING KEYCAP}"
 VARIATION_SELECTOR = "\N{VARIATION SELECTOR-16}"
@@ -146,7 +146,7 @@ class Economy(commands.Module):
 
     default_user_settings = default_member_settings
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 1256844281)
@@ -186,7 +186,7 @@ class Economy(commands.Module):
 
         Example:
         - `[p]bank balance`
-        - `[p]bank balance @Twentysix`
+        - `[p]bank balance @User`
 
         **Arguments**
 
@@ -211,7 +211,7 @@ class Economy(commands.Module):
         This will come out of your balance, so make sure you have enough.
 
         Example:
-        - `[p]bank transfer @Twentysix 500`
+        - `[p]bank transfer @User 500`
 
         **Arguments**
 
@@ -244,9 +244,9 @@ class Economy(commands.Module):
         Putting + or - signs before the amount will add/remove currency on the user's bank account instead.
 
         Examples:
-        - `[p]bank set @Twentysix 26` - Sets balance to 26
-        - `[p]bank set @Twentysix +2` - Increases balance by 2
-        - `[p]bank set @Twentysix -6` - Decreases balance by 6
+        - `[p]bank set @User 26` - Sets balance to 26
+        - `[p]bank set @User +2` - Increases balance by 2
+        - `[p]bank set @User -6` - Decreases balance by 6
 
         **Arguments**
 
@@ -293,7 +293,7 @@ class Economy(commands.Module):
         """Add currency to a user's bank account.
 
         Example:
-        - `[p]bank add @Twentysix 100` - Increases balance by 100
+        - `[p]bank add @User 100` - Increases balance by 100
 
         **Arguments**
 
@@ -324,7 +324,7 @@ class Economy(commands.Module):
         """Remove currency from a user's bank account.
 
         Example:
-        - `[p]bank sub @Twentysix 50` - Decreases balance by 50
+        - `[p]bank sub @User 50` - Decreases balance by 50
 
         **Arguments**
 

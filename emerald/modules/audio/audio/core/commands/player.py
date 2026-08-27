@@ -27,7 +27,7 @@ from ...errors import (
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Commands.player")
+log = getLogger("emerald.modules.Audio.module.Commands.player")
 _ = Translator("Audio", Path(__file__))
 
 

@@ -10,17 +10,17 @@ import lavalink
 from lavalink import NodeNotFound
 from red_commons.logging import getLogger
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import humanize_number
-from redbot.core.utils.menus import start_adding_reactions
-from redbot.core.utils.predicates import ReactionPredicate
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import humanize_number
+from emerald.core.utils.menus import start_adding_reactions
+from emerald.core.utils.predicates import ReactionPredicate
 
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
 
-log = getLogger("red.cogs.Audio.cog.Commands.player_controller")
+log = getLogger("emerald.cogs.Audio.cog.Commands.player_controller")
 _ = Translator("Audio", Path(__file__))
 
 

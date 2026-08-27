@@ -6,17 +6,17 @@ from typing import TYPE_CHECKING, Mapping, Optional, Union
 import aiohttp
 from red_commons.logging import getLogger
 
-from redbot.core import Config
-from redbot.core.bot import Red
-from redbot.core.commands import Cog
-from redbot.core.i18n import Translator
+from emerald.core import Config
+from emerald.core.bot import Emerald
+from emerald.core.commands import Cog
+from emerald.core.i18n import Translator
 
 from ..errors import YouTubeApiError
 
 if TYPE_CHECKING:
     from .. import Audio
 
-log = getLogger("red.cogs.Audio.api.YouTube")
+log = getLogger("emerald.cogs.Audio.api.YouTube")
 _ = Translator("Audio", Path(__file__))
 SEARCH_ENDPOINT = "https://www.googleapis.com/youtube/v3/search"
 
@@ -25,7 +25,7 @@ class YouTubeWrapper:
     """Wrapper for the YouTube Data API."""
 
     def __init__(
-        self, bot: Red, config: Config, session: aiohttp.ClientSession, cog: Union["Audio", Cog]
+        self, bot: Emerald, config: Config, session: aiohttp.ClientSession, cog: Union["Audio", Cog]
     ):
         self.bot = bot
         self.config = config

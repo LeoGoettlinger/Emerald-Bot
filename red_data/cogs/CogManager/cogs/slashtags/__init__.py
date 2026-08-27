@@ -26,8 +26,8 @@ import json
 import re
 from pathlib import Path
 
-from redbot.core.bot import Red
-from redbot.core.errors import CogLoadError
+from emerald.core.bot import Emerald
+from emerald.core.errors import CogLoadError
 
 from .core import SlashTags
 from .http import *  # noqa
@@ -54,7 +54,7 @@ if not tse_version:
     )
 
 
-async def setup(bot: Red):
+async def setup(bot: Emerald):
     await validate_tagscriptengine(bot, tse_version)
     cog = SlashTags(bot)
     await bot.add_cog(cog)

@@ -12,18 +12,18 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import bank, commands
-from redbot.core.commands import Context
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter, can_user_send_messages_in
-from redbot.core.utils.chat_formatting import humanize_number
+from emerald.core import bank, commands
+from emerald.core.commands import Context
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter, can_user_send_messages_in
+from emerald.core.utils.chat_formatting import humanize_number
 
 from ...apis.playlist_interface import get_all_playlist_for_migration23
 from ...utils import PlaylistScope
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass, DataReader
 
-log = getLogger("red.cogs.Audio.cog.Utilities.miscellaneous")
+log = getLogger("emerald.cogs.Audio.cog.Utilities.miscellaneous")
 _ = Translator("Audio", Path(__file__))
 _RE_TIME_CONVERTER: Final[Pattern] = re.compile(r"(?:(\d+):)?([0-5]?[0-9]):([0-5][0-9])")
 _prefer_lyrics_cache = {}

@@ -8,10 +8,10 @@ import lavalink
 from lavalink import NodeNotFound, PlayerNotFound
 from red_commons.logging import getLogger
 
-from redbot.core.data_manager import cog_data_path
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.dbtools import APSWConnectionWrapper
+from emerald.core.data_manager import module_data_path
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.dbtools import APSWConnectionWrapper
 
 from ...apis.interface import AudioAPIInterface
 from ...apis.playlist_wrapper import PlaylistWrapper
@@ -19,7 +19,7 @@ from ...errors import DatabaseError, TrackEnqueueError
 from ..abc import MixinMeta
 from ..cog_utils import _SCHEMA_VERSION, CompositeMetaClass
 
-log = getLogger("red.cogs.Audio.cog.Tasks.startup")
+log = getLogger("emerald.cogs.Audio.cog.Tasks.startup")
 _ = Translator("Audio", Path(__file__))
 
 
@@ -36,7 +36,7 @@ class StartUpTasks(MixinMeta, metaclass=CompositeMetaClass):
         # Unlike most cases, we want the cache to exit before migration.
         try:
             self.db_conn = APSWConnectionWrapper(
-                str(cog_data_path(self.bot.get_cog("Audio")) / "Audio.db")
+                str(module_data_path(self.bot.get_cog("Audio")) / "Audio.db")
             )
             self.api_interface = AudioAPIInterface(
                 self.bot, self.config, self.session, self.db_conn, self.bot.get_cog("Audio")

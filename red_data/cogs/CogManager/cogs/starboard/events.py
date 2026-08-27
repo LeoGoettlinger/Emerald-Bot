@@ -5,21 +5,21 @@ from typing import Dict, List, Literal, Union, cast
 import discord
 from discord.utils import snowflake_time
 from red_commons.logging import getLogger
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import humanize_timedelta
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import humanize_timedelta
 
 from .starboard_entry import FakePayload, StarboardEntry, StarboardMessage
 
 _ = Translator("Starboard", __file__)
-log = getLogger("red.trusty-cogs.Starboard")
+log = getLogger("emerald.trusty-cogs.Starboard")
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class StarboardEvents:
-    bot: Red
+    bot: Emerald
     config: Config
     starboards: Dict[int, Dict[str, StarboardEntry]]
     ready: asyncio.Event

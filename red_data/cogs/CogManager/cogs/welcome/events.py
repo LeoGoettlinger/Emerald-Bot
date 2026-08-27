@@ -5,22 +5,22 @@ from typing import List, Optional, Pattern, Union, cast
 
 import discord
 from red_commons.logging import getLogger
-from redbot import VersionInfo, version_info
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald import VersionInfo, version_info
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import humanize_list
 
 RE_CTX: Pattern = re.compile(r"{([^}]+)\}")
 RE_POS: Pattern = re.compile(r"{((\d+)[^.}]*(\.[^:}]+)?[^}]*)\}")
 _ = Translator("Welcome", __file__)
-log = getLogger("red.trusty-cogs.Welcome")
+log = getLogger("emerald.trusty-cogs.Welcome")
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Events:
     def __init__(self):
-        self.bot: Red
+        self.bot: Emerald
         self.config: Config
         self.joined: dict
         self.today_count: dict

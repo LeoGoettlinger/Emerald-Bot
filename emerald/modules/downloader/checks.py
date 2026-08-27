@@ -1,9 +1,9 @@
 import asyncio
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import bold
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import bold
+from emerald.core.utils.predicates import MessagePredicate
 
 __all__ = ["do_install_agreement"]
 
@@ -18,7 +18,7 @@ async def do_install_agreement(ctx: commands.Context) -> bool:
     confirmation_message = "I agree"
     await ctx.send(
         _(
-            "You're about to add a 3rd party repository. The creator of Red"
+            "You're about to add a 3rd party repository. The creator of Emerald"
             " and its community have no responsibility for any potential "
             "damage that the content of 3rd party repositories might cause."
             "\n\nBy typing '{confirmation_message}' you declare that you have read and"

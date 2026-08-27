@@ -10,10 +10,10 @@ import discord
 import pytz
 
 from AAA3A_utils import Cog, CogsUtils, Loop, Menu, Settings
-from redbot.core import Config, app_commands, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import Config, app_commands, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import humanize_list
 
 from .converters import (
     DurationParser,
@@ -66,7 +66,7 @@ async def remind_message_context_menu(interaction: discord.Interaction, message:
         return
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Reminders(DashboardIntegration, Cog):
     """Don't forget anything anymore! Reminders in DMs, channels, FIFO commands scheduler, say scheduler... With 'Me Too', snooze and buttons."""
 
@@ -75,7 +75,7 @@ class Reminders(DashboardIntegration, Cog):
     Repeat = Repeat
     RepeatRule = RepeatRule
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

@@ -4,10 +4,10 @@ from dataclasses import dataclass
 import discord
 
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
-from redbot.core.commands.converter import parse_timedelta
-from redbot.core.i18n import Translator
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import commands
+from emerald.core.commands.converter import parse_timedelta
+from emerald.core.i18n import Translator
+from emerald.core.utils.predicates import MessagePredicate
 
 _: Translator = Translator("SimpleSanction", __file__)
 

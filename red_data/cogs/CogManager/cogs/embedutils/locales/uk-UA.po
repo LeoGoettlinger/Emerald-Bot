@@ -116,8 +116,8 @@ msgstr "Повідомлення успішно відправлено!"
 
 #: embedutils\embedutils.py:47
 #, docstring
-msgid "Create, send, and store rich embeds, from Red-Web-Dashboard too!"
-msgstr "Створюйте, надсилайте та зберігайте розширені вбудовування з Red-Web-Dashboard!"
+msgid "Create, send, and store rich embeds, from Emerald-Web-Dashboard too!"
+msgstr "Створюйте, надсилайте та зберігайте розширені вбудовування з Emerald-Web-Dashboard!"
 
 #: embedutils\embedutils.py:110
 #, docstring
@@ -305,8 +305,8 @@ msgid "Get the link to the Dashboard."
 msgstr "Отримайте посилання на Dashboard."
 
 #: embedutils\embedutils.py:796
-msgid "Red-Web-Dashboard is not installed. Check <https://red-web-dashboard.readthedocs.io>."
-msgstr "Red-Web-Dashboard не встановлено. Перевірте <https://red-web-dashboard.readthedocs.io>."
+msgid "Emerald-Web-Dashboard is not installed. Check <https://red-web-dashboard.readthedocs.io>."
+msgstr "Emerald-Web-Dashboard не встановлено. Перевірте <https://red-web-dashboard.readthedocs.io>."
 
 #: embedutils\embedutils.py:801
 msgid "You can't access the Dashboard."

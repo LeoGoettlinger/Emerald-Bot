@@ -26,11 +26,11 @@ from copy import copy
 from typing import List, Literal, Optional, Union
 
 import discord
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.config import Config
-from redbot.core.utils.chat_formatting import humanize_list, inline
-from redbot.core.utils.mod import get_audit_reason
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.config import Config
+from emerald.core.utils.chat_formatting import humanize_list, inline
+from emerald.core.utils.mod import get_audit_reason
 
 from .converters import ChannelToggle, LockableChannel, LockableRole
 
@@ -49,7 +49,7 @@ class Lock(commands.Cog):
         n = "\n" if "\n\n" not in pre_processed else ""
         return f"{pre_processed}{n}\nCog Version: {self.__version__}"
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         self.bot = bot
         self.config = Config.get_conf(
             self,

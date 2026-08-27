@@ -13,7 +13,7 @@ from ...audio_dataclasses import Query
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Utilities.validation")
+log = getLogger("emerald.modules.Audio.module.Utilities.validation")
 
 _RE_YT_LIST_PLAYLIST: Final[Pattern] = re.compile(
     r"^(https?://)?(www\.)?(youtube\.com|youtu\.?be)(/playlist\?).*(list=)(.*)(&|$)"

@@ -1,5 +1,5 @@
 """
-Contains generic mod action casetypes for use in Red and 3rd party cogs.
+Contains generic mod action casetypes for use in Emerald and 3rd party modules.
 These do not need to be registered to the modlog, as it is done for you.
 """
 

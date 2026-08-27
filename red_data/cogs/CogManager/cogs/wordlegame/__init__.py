@@ -1,7 +1,7 @@
 import importlib
 import sys
 
-from redbot.core import errors
+from emerald.core import errors
 
 try:
     import AAA3A_utils
@@ -35,14 +35,14 @@ del AAA3A_utils
 #         "The needed utils to run the cog has a lower version than the one supported by this version of the cog. Please execute the command `[p]pipinstall --upgrade git+https://github.com/AAA3A-AAA3A/AAA3A_utils.git`. A restart of the bot isn't necessary."
 #     )
 
-from redbot.core.bot import Red
-from redbot.core.utils import get_end_user_data_statement
+from emerald.core.bot import Emerald
+from emerald.core.utils import get_end_user_data_statement
 
 from .wordlegame import WordleGame
 
 __red_end_user_data_statement__ = get_end_user_data_statement(file=__file__)
 
 
-async def setup(bot: Red) -> None:
+async def setup(bot: Emerald) -> None:
     cog = WordleGame(bot)
     await bot.add_cog(cog)

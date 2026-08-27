@@ -24,8 +24,8 @@ SOFTWARE.
 
 from abc import ABC
 
-from redbot.core import Config, commands
-from redbot.core.bot import Red
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
 
 
 class MixinMeta(ABC):
@@ -33,11 +33,11 @@ class MixinMeta(ABC):
     Base class for well behaved type hint detection with composite class.
     Basically, to keep developers sane when not all attributes are defined in each mixin.
 
-    Strategy borrowed from redbot.cogs.mutes.abc
+    Strategy borrowed from emerald.cogs.mutes.abc
     """
 
     config: Config
-    bot: Red
+    bot: Emerald
 
     def __init__(self, *_args):
         super().__init__()

@@ -2,7 +2,7 @@ from typing import Optional
 
 import discord
 from discord.http import Route
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 
 
 class URLButton:
@@ -25,7 +25,7 @@ class URLButton:
 
 
 async def send_message(
-    bot: Red,
+    bot: Emerald,
     channel_id: int,
     *,
     content: Optional[str] = None,

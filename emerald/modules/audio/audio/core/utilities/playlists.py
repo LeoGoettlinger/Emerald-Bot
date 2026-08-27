@@ -29,7 +29,7 @@ from ...utils import Notifier, PlaylistScope
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Utilities.playlists")
+log = getLogger("emerald.modules.Audio.module.Utilities.playlists")
 _ = Translator("Audio", Path(__file__))
 CURATED_DATA = (
     "https://gist.githubusercontent.com/aikaterna/4b5de6c420cd6f12b83cb895ca2de16a/raw/json"

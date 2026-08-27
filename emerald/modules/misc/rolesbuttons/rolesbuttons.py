@@ -6,7 +6,7 @@ import discord
 
 from AAA3A_utils import Module, ModulesUtils, Menu
 from emerald.core import Config, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 from emerald.core.utils.chat_formatting import pagify
 
@@ -37,7 +37,7 @@ class MyMessageConverter(commands.MessageConverter):
 class RolesButtons(Module):
     """A module to have roles-buttons!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

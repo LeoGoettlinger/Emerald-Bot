@@ -21,7 +21,7 @@ __all__ = (
 
 
 class RedError(Exception):
-    """Base error class for Red-related errors."""
+    """Base error class for Emerald-related errors."""
 
 
 class PackageAlreadyLoaded(RedError):

@@ -1,9 +1,9 @@
 from emerald.core import commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 
 
 class DashboardIntegration:
-    bot: Red
+    bot: Emerald
 
     @commands.Module.listener()
     async def on_dashboard_module_add(self, dashboard_module: commands.Module) -> None:

@@ -5,7 +5,7 @@ from typing import List, Iterable, Union, TYPE_CHECKING, Dict, Optional
 import discord
 
 if TYPE_CHECKING:
-    from ..bot import Red
+    from ..bot import Emerald
     from ..commands import Context
 
 __all__ = (
@@ -123,7 +123,7 @@ async def is_mod_or_superior(
 
     Parameters
     ----------
-    bot : redbot.core.bot.Red
+    bot : emerald.core.bot.Emerald
         The bot object.
     obj : `discord.Message` or `discord.Member` or `discord.Role`
         The object to check permissions for.
@@ -205,7 +205,7 @@ async def is_admin_or_superior(
 
     Parameters
     ----------
-    bot : redbot.core.bot.Red
+    bot : emerald.core.bot.Emerald
         The bot object.
     obj : `discord.Message` or `discord.Member` or `discord.Role`
         The object to check permissions for.

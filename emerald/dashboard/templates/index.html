@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Bot - Dashboard</title>
+    <style>
+        :root {
+            --emerald: #50C878;
+            --emerald-dark: #2E8B57;
+            --bg: #0f1115;
+            --card: #1a1d23;
+            --text: #e0e0e0;
+            --muted: #9ca3af;
+            --border: #2d3139;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 3rem;
+            color: var(--emerald);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        p {
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--emerald);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--emerald-dark); }
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emerald Bot</h1>
+        <p>Discord Bot Dashboard</p>
+        <a href="/login" class="btn">Login with Discord</a>
+        <div class="footer">
+            <p>Emerald Bot v3.5.0 | <a href="/health" style="color:var(--emerald)">Health</a></p>
+        </div>
+    </div>
+</body>
+</html>

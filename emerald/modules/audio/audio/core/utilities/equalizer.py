@@ -15,7 +15,7 @@ from ...equalizer import Equalizer
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Utilities.equalizer")
+log = getLogger("emerald.modules.Audio.module.Utilities.equalizer")
 
 
 class EqualizerUtilities(MixinMeta, metaclass=CompositeMetaClass):

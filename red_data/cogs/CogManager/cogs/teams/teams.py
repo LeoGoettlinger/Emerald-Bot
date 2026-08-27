@@ -5,10 +5,10 @@ from collections import defaultdict
 
 import discord
 from AAA3A_utils import Cog, CogsUtils, Menu
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import pagify
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import pagify
 
 from .converters import Emoji, TeamConverter, TeamOrMemberConverter, UrlConverter
 from .types import Point, Team
@@ -19,11 +19,11 @@ from .types import Point, Team
 _: Translator = Translator("Teams", __file__)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Teams(Cog):
     """Manage teams with captains, vice captains and members, and points, leaderboard and contributor leaderboard!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

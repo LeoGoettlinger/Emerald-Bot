@@ -5,10 +5,10 @@ import typing
 import discord
 
 from AAA3A_utils import Cog, CogsUtils, Loop, Menu, Settings
-from redbot.core import Config, commands, modlog
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import humanize_list, pagify
+from emerald.core import Config, commands, modlog
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import humanize_list, pagify
 
 from .converters import (
     Emoji,
@@ -61,11 +61,11 @@ class TicketConverter(commands.Converter):
         return ticket
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Tickets(DashboardIntegration, Cog):
     """Configure and manage a tickets system for your server!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

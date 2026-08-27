@@ -17,7 +17,7 @@ from emerald.core.utils.menus import menu
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Commands.miscellaneous")
+log = getLogger("emerald.modules.Audio.module.Commands.miscellaneous")
 _ = Translator("Audio", Path(__file__))
 
 
@@ -26,7 +26,7 @@ class MiscellaneousCommands(MixinMeta, metaclass=CompositeMetaClass):
     @commands.guild_only()
     @commands.bot_has_permissions(embed_links=True)
     async def command_sing(self, ctx: commands.Context):
-        """Make Red sing one of her songs."""
+        """Make Emerald sing one of her songs."""
         ids = (
             "zGTkAVsrfg8",
             "cGMWL8cOeAU",

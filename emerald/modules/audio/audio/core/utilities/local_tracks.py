@@ -17,7 +17,7 @@ from ...errors import TrackEnqueueError
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Utilities.local_tracks")
+log = getLogger("emerald.modules.Audio.module.Utilities.local_tracks")
 _ = Translator("Audio", Path(__file__))
 
 

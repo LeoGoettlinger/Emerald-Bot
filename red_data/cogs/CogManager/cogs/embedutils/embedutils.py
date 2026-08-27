@@ -7,10 +7,10 @@ import aiohttp
 import discord
 
 from AAA3A_utils import Cog, CogsUtils, Menu
-from redbot.core import Config, app_commands, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import pagify, text_to_file
+from emerald.core import Config, app_commands, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import pagify, text_to_file
 
 from .converters import (
     ListStringToEmbed,
@@ -42,13 +42,13 @@ PASTEBIN_CONTENT_CONVERTER = PastebinConverter(conversion_type="json")
 PASTEBIN_LIST_CONVERTER = PastebinListConverter(conversion_type="json")
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class EmbedUtils(DashboardIntegration, Cog):
-    """Create, send, and store rich embeds, from Red-Web-Dashboard too!"""
+    """Create, send, and store rich embeds, from Emerald-Web-Dashboard too!"""
 
     __authors__: list[str] = ["PhenoM4n4n", "AAA3A"]
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(
@@ -892,7 +892,7 @@ class EmbedUtils(DashboardIntegration, Cog):
         if (dashboard_url := getattr(ctx.bot, "dashboard_url", None)) is None:
             raise commands.UserFeedbackCheckFailure(
                 _(
-                    "Red-Web-Dashboard is not installed. Check <https://red-web-dashboard.readthedocs.io>.",
+                    "Emerald-Web-Dashboard is not installed. Check <https://red-web-dashboard.readthedocs.io>.",
                 ),
             )
         if not dashboard_url[1] and ctx.author.id not in ctx.bot.owner_ids:

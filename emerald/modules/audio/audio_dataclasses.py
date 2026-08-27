@@ -22,8 +22,8 @@ from urllib.parse import urlparse
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
 
 _ = Translator("Audio", Path(__file__))
 
@@ -81,7 +81,7 @@ _PARTIALLY_SUPPORTED_VIDEO_EXT: Tuple[str, ...] = (
 _PARTIALLY_SUPPORTED_MUSIC_EXT += _PARTIALLY_SUPPORTED_VIDEO_EXT
 
 
-log = getLogger("red.cogs.Audio.audio_dataclasses")
+log = getLogger("emerald.cogs.Audio.audio_dataclasses")
 
 
 class LocalPath:

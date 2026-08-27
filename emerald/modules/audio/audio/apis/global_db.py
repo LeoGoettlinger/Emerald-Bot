@@ -11,7 +11,7 @@ from lavalink.rest_api import LoadResult
 from red_commons.logging import getLogger
 
 from emerald.core import Config
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module
 from emerald.core.i18n import Translator
 
@@ -22,12 +22,12 @@ if TYPE_CHECKING:
 
 _API_URL = "https://api.emerald.app/"
 _ = Translator("Audio", Path(__file__))
-log = getLogger("red.modules.Audio.api.GlobalDB")
+log = getLogger("emerald.modules.Audio.api.GlobalDB")
 
 
 class GlobalCacheWrapper:
     def __init__(
-        self, bot: Red, config: Config, session: aiohttp.ClientSession, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, session: aiohttp.ClientSession, module: Union["Audio", Module]
     ):
         # Place Holder for the Global Cache PR
         self.bot = bot

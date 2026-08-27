@@ -4,11 +4,11 @@ import typing
 import discord
 
 from AAA3A_utils import Cog, CogsUtils, Settings
-from redbot.core import Config, app_commands, commands
-from redbot.core.bot import Red
-from redbot.core.commands.converter import parse_timedelta, timedelta
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import Config, app_commands, commands
+from emerald.core.bot import Emerald
+from emerald.core.commands.converter import parse_timedelta, timedelta
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.predicates import MessagePredicate
 
 from .constants import ACTIONS_DICT
 from .dashboard_integration import DashboardIntegration
@@ -19,7 +19,7 @@ from .view import SimpleSanctionView
 # General repo credits.
 # Thanks to Laggrons-dumb's WarnSystem cog (https://github.com/laggron42/Laggrons-Dumb-Cogs/tree/v3/warnsystem) for giving me ideas and code for subcommands of a main command!
 # Thanks to Yami for the technique in the init file of some cogs to load the interaction client only if it is not already loaded! Before this fix, when a user clicked a button, the actions would be run about 10 times, causing a huge spam and loop in the channel.
-# Thanks to @Aikaterna on the Red support server for help on displaying the main command help menu and other commands!
+# Thanks to @Aikaterna on the Emerald support server for help on displaying the main command help menu and other commands!
 
 _: Translator = Translator("SimpleSanction", __file__)
 
@@ -52,11 +52,11 @@ async def sanction_member_context_menu(interaction: discord.Interaction, member:
     await interaction.client.invoke(context)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class SimpleSanction(DashboardIntegration, Cog):
     """A cog to sanction members, with buttons!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

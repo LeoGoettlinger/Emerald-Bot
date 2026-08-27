@@ -41,8 +41,8 @@ from typing_extensions import Self
 
 from emerald import __version__
 from emerald.core import commands, Config
-from emerald.core._cog_manager import CogManager
-from emerald.core.data_manager import cog_data_path
+from emerald.core._cog_manager import ModuleManager
+from emerald.core.data_manager import module_data_path
 from emerald.core.utils._internal_utils import detailed_progress
 
 from . import errors
@@ -51,13 +51,13 @@ from .installable import InstallableType, Installable, InstalledModule
 from .repo_manager import RepoManager, Repo
 
 if TYPE_CHECKING:
-    from emerald.core.bot import Red
+    from emerald.core.bot import Emerald
 
 
 _SCHEMA_VERSION = 1
 _config: Config
-_bot_ref: Optional[Red]
-_cog_mgr: CogManager
+_bot_ref: Optional[Emerald]
+_cog_mgr: ModuleManager
 _repo_manager: RepoManager
 
 LIB_PATH: Path
@@ -65,14 +65,14 @@ SHAREDLIB_PATH: Path
 _SHAREDLIB_INIT: Path
 
 
-async def _init(bot: Red) -> None:
+async def _init(bot: Emerald) -> None:
     global _bot_ref
     _bot_ref = bot
 
     await _init_without_bot(_bot_ref._cog_mgr)
 
 
-async def _init_without_bot(cog_manager: CogManager) -> None:
+async def _init_without_bot(cog_manager: ModuleManager) -> None:
     global _cog_mgr
     _cog_mgr = cog_manager
 
@@ -84,7 +84,7 @@ async def _init_without_bot(cog_manager: CogManager) -> None:
     await _migrate_config()
 
     global LIB_PATH, SHAREDLIB_PATH, _SHAREDLIB_INIT
-    LIB_PATH = cog_data_path(raw_name="Downloader") / "lib"
+    LIB_PATH = module_data_path(raw_name="Downloader") / "lib"
     SHAREDLIB_PATH = LIB_PATH / "cog_shared"
     _SHAREDLIB_INIT = SHAREDLIB_PATH / "__init__.py"
     _create_lib_folder()
@@ -567,7 +567,7 @@ class Environment:
     Environment to check version bounds against.
 
     Usually the metadata from current environment is used but this allows for alternative uses
-    such as checking, if the cog will work on a Red version you want to update to.
+    such as checking, if the cog will work on a Emerald version you want to update to.
     """
 
     red_version: Version
@@ -919,7 +919,7 @@ class CogUnavailableError(Exception):
 async def _restore_from_backup() -> None:
     """Restore cogs using `repos.json` in cog's data path.
 
-    Used by `redbot-setup restore` cli command.
+    Used by `emerald-setup restore` cli command.
     """
     with _repo_manager.repos_folder.with_name("repos.json").open(encoding="utf-8") as fp:
         raw_repos = json.load(fp)
@@ -1031,7 +1031,7 @@ async def _restore_from_backup() -> None:
             if install_result.incompatible_python_version:
                 log.error(
                     "Failed to reinstall %r cog from %r repo because the instance is"
-                    " being restored into Red running with a lower Python version."
+                    " being restored into Emerald running with a lower Python version."
                     " The minimum Python version required by this cog is %s",
                     cog.name,
                     cog.repo.name,
@@ -1040,7 +1040,7 @@ async def _restore_from_backup() -> None:
             if install_result.incompatible_bot_version:
                 log.error(
                     "Failed to reinstall %r cog from %r repo because the instance is"
-                    " being restored into a Red version that the cog does not support."
+                    " being restored into a Emerald version that the cog does not support."
                     " The minimum version required by this cog is %s%s.",
                     cog.name,
                     cog.repo.name,

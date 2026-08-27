@@ -228,7 +228,7 @@ msgid "Bypass Slowmode"
 msgstr "Omijanie trybu wolniejszego"
 
 #: redbot/cogs/audio/core/events/dpy.py:90
-msgid "This command will change the executable path of Java, this is useful if you have multiple installations of Java and the default one is causing issues. Please don't change this unless you are certain that the Java version you are specifying is supported by Red. The supported versions are currently Java {supported_java_versions}."
+msgid "This command will change the executable path of Java, this is useful if you have multiple installations of Java and the default one is causing issues. Please don't change this unless you are certain that the Java version you are specifying is supported by Emerald. The supported versions are currently Java {supported_java_versions}."
 msgstr ""
 
 #: redbot/cogs/audio/core/events/dpy.py:96
@@ -240,11 +240,11 @@ msgid "This command will disable the managed Lavalink node, if you toggle this c
 msgstr "Ta komenda wyłączy zarządzany węzeł Lavalink jeśli włączysz to polecenie musisz określić zewnętrzny węzeł Lavalink aby się połączyć, jeśli nie zrobisz tego dźwięk przestanie działać."
 
 #: redbot/cogs/audio/core/events/dpy.py:106
-msgid "This command is used to specify the IP which will be used by Red to connect to an external Lavalink node. "
+msgid "This command is used to specify the IP which will be used by Emerald to connect to an external Lavalink node. "
 msgstr "Ta komenda jest używana do określenia adresu IP, który będzie używany przez Czerwony do połączenia z zewnętrznym węzłem Lavalink. "
 
 #: redbot/cogs/audio/core/events/dpy.py:109
-msgid "This command is used to specify the authentication password used by Red to connect to an external Lavalink node."
+msgid "This command is used to specify the authentication password used by Emerald to connect to an external Lavalink node."
 msgstr "To polecenie jest używane do określenia hasła uwierzytelniania używanego przez Czerwonego do połączenia z zewnętrznym węzłem Lavalink."
 
 #: redbot/cogs/audio/core/events/dpy.py:113
@@ -252,7 +252,7 @@ msgid "This command is used toggle between secured and unsecured connections to 
 msgstr "To polecenie jest używane do przełączania pomiędzy zabezpieczonymi i niezabezpieczonymi połączeniami do zewnętrznego węzła Lavalink."
 
 #: redbot/cogs/audio/core/events/dpy.py:116
-msgid "This command is used to specify the connection port used by Red to connect to an external Lavalink node."
+msgid "This command is used to specify the connection port used by Emerald to connect to an external Lavalink node."
 msgstr "Ta komenda jest używana do określenia portu połączenia używanego przez Czerwoną do połączenia z zewnętrznym węzłem Lavalink."
 
 #: redbot/cogs/audio/core/events/dpy.py:119

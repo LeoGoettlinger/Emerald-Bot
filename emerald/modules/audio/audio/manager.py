@@ -50,7 +50,7 @@ if TYPE_CHECKING:
 
 
 _ = Translator("Audio", pathlib.Path(__file__))
-log = getLogger("red.Audio.manager")
+log = getLogger("emerald.Audio.manager")
 
 _LL_READY_LOG: Final[bytes] = b"Lavalink is ready to accept connections."
 _LL_PLUGIN_LOG: Final[Pattern[bytes]] = re.compile(
@@ -275,7 +275,7 @@ class ServerManager:
                     f"The managed Lavalink node requires Java {supported_versions} to run{extras};\n"
                     f"Either install version {latest_version} (or {older_versions})"
                     " and restart the bot or connect to an external Lavalink node"
-                    " (https://docs.discord.red/en/stable/install_guides/index.html)\n"
+                    " (https://docs.emerald.bot/en/stable/install_guides/index.html)\n"
                     f"If you already have Java {supported_versions} installed"
                     " then you will need to specify the executable path,"
                     f" use '[p]llset java' to set the correct Java {supported_versions} executable.",

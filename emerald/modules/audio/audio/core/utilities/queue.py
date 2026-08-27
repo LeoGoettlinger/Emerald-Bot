@@ -17,7 +17,7 @@ from ...audio_dataclasses import LocalPath, Query
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Utilities.queue")
+log = getLogger("emerald.modules.Audio.module.Utilities.queue")
 _ = Translator("Audio", Path(__file__))
 
 

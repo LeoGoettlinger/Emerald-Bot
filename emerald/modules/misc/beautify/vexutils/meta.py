@@ -16,7 +16,7 @@ from .chat import no_colour_rich_markup
 from .consts import DOCS_BASE, GREEN_CIRCLE, RED_CIRCLE
 from .loop import VexLoop
 
-log = getLogger("red.vex-utils")
+log = getLogger("emerald.vex-utils")
 
 
 module_ver_lock = asyncio.Lock()
@@ -35,7 +35,7 @@ def get_vex_logger(name: str) -> Logger:
     Logger
         The logger
     """
-    final_name = "red.vex."
+    final_name = "emerald.vex."
     split = name.split(".")
     if len(split) == 2 and split[0] == split[1]:  # for example make `cmdlog.cmdlog` just `cmdlog`
         final_name += split[0]
@@ -140,7 +140,7 @@ async def format_info(
         GREEN_CIRCLE if utils_updated else RED_CIRCLE,
     )
     main_table.add_row(
-        "Red",
+        "Emerald",
         str(current.red),
         str(latest.red),
         GREEN_CIRCLE if red_updated else RED_CIRCLE,
@@ -154,7 +154,7 @@ async def format_info(
             f"To update the bundled utils, use the `{ctx.clean_prefix}module update` command.\n"
         )
     if not red_updated:
-        update_msg += "To update Red, see https://docs.discord.red/en/stable/update_red.html\n"
+        update_msg += "To update Emerald, see https://docs.emerald.bot/en/stable/update_red.html\n"
 
     extra_table = Table("Key", "Value", title="Extras", box=rich_box.MINIMAL)
 
@@ -223,7 +223,7 @@ async def _get_latest_vers(modulename: str) -> Vers:
             data = await r.json()
             latest_utils = data["utils"][:7]
             latest_module = VersionInfo.from_str(data.get(modulename, "0.0.0"))
-        async with session.get("https://pypi.org/pypi/Red-DiscordBot/json", timeout=3) as r:
+        async with session.get("https://pypi.org/pypi/Emerald-DiscordBot/json", timeout=3) as r:
             data = await r.json()
             latest_red = VersionInfo.from_str(data.get("info", {}).get("version", "0.0.0"))
 

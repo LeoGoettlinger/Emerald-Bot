@@ -1,9 +1,9 @@
-from redbot.core.bot import Red
+from emerald.core.bot import Emerald
 
 from .permissions import Permissions
 
 
-async def setup(bot: Red) -> None:
+async def setup(bot: Emerald) -> None:
     cog = Permissions(bot)
     await cog.initialize()
     # We should add the rules for the Permissions cog and its own commands *before* adding the cog.

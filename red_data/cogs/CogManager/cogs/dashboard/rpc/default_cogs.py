@@ -3,21 +3,21 @@ import typing
 import discord
 
 from AAA3A_utils import CogsUtils
-from redbot.cogs.customcom.customcom import ArgParseError
-from redbot.core import commands
-from redbot.core.i18n import Translator
+from emerald.cogs.customcom.customcom import ArgParseError
+from emerald.core import commands
+from emerald.core.i18n import Translator
 
 from .utils import rpc_check
 
 if typing.TYPE_CHECKING:
-    from redbot.core.bot import Red
+    from emerald.core.bot import Emerald
 
 _: Translator = Translator("Dashboard", __file__)
 
 
 class DashboardRPC_DefaultCogs:
     def __init__(self, cog: commands.Cog) -> None:
-        self.bot: Red = cog.bot
+        self.bot: Emerald = cog.bot
         self.cog: commands.Cog = cog
 
         self.bot.register_rpc_handler(self.get_aliases)

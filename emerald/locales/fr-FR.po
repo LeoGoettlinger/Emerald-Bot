@@ -17,8 +17,8 @@ msgstr ""
 
 #: redbot/core/_cog_manager.py:339
 #, docstring
-msgid "Commands to interface with Red's cog manager."
-msgstr "Commandes pour la gestion des cogs de Red."
+msgid "Commands to interface with Emerald's cog manager."
+msgstr "Commandes pour la gestion des cogs de Emerald."
 
 #: redbot/core/_cog_manager.py:348
 #, docstring
@@ -391,8 +391,8 @@ msgid "Fatal error: There's an issue related to the permissions for the {command
 msgstr "Erreur fatale : Il y a un problème lié aux permissions de la commande {command} mais nous ne sommes pas en mesure d'en déterminer la cause exacte."
 
 #: redbot/core/_diagnoser.py:567
-msgid "This is an unexpected error, please report it on Red's issue tracker."
-msgstr "Il s'agit d'une erreur inattendue, veuillez la signaler sur le gestionnaire de problèmes de Red."
+msgid "This is an unexpected error, please report it on Emerald's issue tracker."
+msgstr "Il s'agit d'une erreur inattendue, veuillez la signaler sur le gestionnaire de problèmes de Emerald."
 
 #: redbot/core/_diagnoser.py:574
 msgid "Ensure that the command is not bot owner only"
@@ -612,8 +612,8 @@ msgid "Tests that have been ran:"
 msgstr "Les tests qui ont été effectués :"
 
 #: redbot/core/_events.py:56
-msgid "Your Red instance is out of date! {} is the current version, however you are using {}!"
-msgstr "Votre instance de Red est obsolète ! {} est la version actuelle, cependant vous utilisez {} !"
+msgid "Your Emerald instance is out of date! {} is the current version, however you are using {}!"
+msgstr "Votre instance de Emerald est obsolète ! {} est la version actuelle, cependant vous utilisez {} !"
 
 #: redbot/core/_events.py:65
 msgid "\n\n"
@@ -796,11 +796,11 @@ msgstr "La commande {command_name} est une commande ou un alias qui existe déj�
 #, docstring
 msgid "\n"
 "    The Core cog has many commands related to core functions.\n\n"
-"    These commands come loaded with every Red bot, and cover some of the most basic usage of the bot.\n"
+"    These commands come loaded with every Emerald bot, and cover some of the most basic usage of the bot.\n"
 "    "
 msgstr "\n"
 "    Le cog Core a de nombreuses commandes liées aux fonctionnalités de base.\n\n"
-"    Ces commandes viennent chargées avec chaque bot Red, et couvrent certaines des utilisations les plus basiques du bot.\n"
+"    Ces commandes viennent chargées avec chaque bot Emerald, et couvrent certaines des utilisations les plus basiques du bot.\n"
 "    "
 
 #: redbot/core/core_commands.py:403
@@ -814,12 +814,12 @@ msgid "Shows info about [botname]."
 msgstr "Affiche les informations à propos de [botname]."
 
 #: redbot/core/core_commands.py:439
-msgid "This bot is an instance of [Red, an open source Discord bot]({}) created by [Twentysix]({}) and [improved by many]({}).\n\n"
-"Red is backed by a passionate community who contributes and creates content for everyone to enjoy. [Join us today]({}) and help us improve!\n\n"
-"(c) Cog Creators"
-msgstr "Ce bot est une instance de [Red, un bot Discord open source]({}) créé par [Twentysix]({}) et [amélioré par beaucoup]({}).\n\n"
-"Red est soutenu par une communauté passionnée qui contribue et crée du contenu pour tout le monde. [Rejoignez nous]({}) et aidez-nous à améliorer Red !\n\n"
-"(c) Cog Creators"
+msgid "This bot is an instance of [Emerald, an open source Discord bot]({}) created by [User]({}) and [improved by many]({}).\n\n"
+"Emerald is backed by a passionate community who contributes and creates content for everyone to enjoy. [Join us today]({}) and help us improve!\n\n"
+"(c) Emerald Team"
+msgstr "Ce bot est une instance de [Emerald, un bot Discord open source]({}) créé par [User]({}) et [amélioré par beaucoup]({}).\n\n"
+"Emerald est soutenu par une communauté passionnée qui contribue et crée du contenu pour tout le monde. [Rejoignez nous]({}) et aidez-nous à améliorer Emerald !\n\n"
+"(c) Emerald Team"
 
 #: redbot/core/core_commands.py:450
 msgid "Instance owned by team"
@@ -830,8 +830,8 @@ msgid "Instance owned by"
 msgstr "Instance appartenant à"
 
 #: redbot/core/core_commands.py:455
-msgid "Red version"
-msgstr "Version de Red"
+msgid "Emerald version"
+msgstr "Version de Emerald"
 
 #: redbot/core/core_commands.py:458 redbot/core/core_commands.py:514
 msgid "Yes, {version} is available."
@@ -850,48 +850,48 @@ msgid "About this instance"
 msgstr "À propos de cette instance"
 
 #: redbot/core/core_commands.py:466
-msgid "About Red"
-msgstr "À propos de Red"
+msgid "About Emerald"
+msgstr "À propos de Emerald"
 
 #: redbot/core/core_commands.py:469 redbot/core/core_commands.py:527
 msgid "Bringing joy since 02 Jan 2016 (over {} days ago!)"
 msgstr "Apporte de la joie depuis le 2 janvier 2016 (Depuis {} jours !)"
 
 #: redbot/core/core_commands.py:477
-msgid "This bot is an instance of Red, an open source Discord bot (1) created by Twentysix (2) and improved by many (3).\n\n"
-"Red is backed by a passionate community who contributes and creates content for everyone to enjoy. Join us today (4) and help us improve!\n\n"
-"(c) Cog Creators"
-msgstr "Ce bot est une instance de Red, un bot Discord open source (1) créé par Twentysix (2) et amélioré par beaucoup (3).\n\n"
-"Red est soutenu par une communauté passionnée qui contribue et crée du contenu que tout le monde puisse profiter. Rejoignez-nous aujourd'hui (4) et aidez-nous à l'améliorer !\n\n"
-"(c) Cog Creators"
+msgid "This bot is an instance of Emerald, an open source Discord bot (1) created by User (2) and improved by many (3).\n\n"
+"Emerald is backed by a passionate community who contributes and creates content for everyone to enjoy. Join us today (4) and help us improve!\n\n"
+"(c) Emerald Team"
+msgstr "Ce bot est une instance de Emerald, un bot Discord open source (1) créé par User (2) et amélioré par beaucoup (3).\n\n"
+"Emerald est soutenu par une communauté passionnée qui contribue et crée du contenu que tout le monde puisse profiter. Rejoignez-nous aujourd'hui (4) et aidez-nous à l'améliorer !\n\n"
+"(c) Emerald Team"
 
 #: redbot/core/core_commands.py:488
 msgid "Instance owned by team: [{owner}]\n"
 "Python:                 [{python_version}] (5)\n"
 "discord.py:             [{dpy_version}] (6)\n"
-"Red version:            [{red_version}] (7)\n"
+"Emerald version:            [{red_version}] (7)\n"
 msgstr "Instance appartenant à l'équipe : [{owner}]\n"
 "Python :                 [{python_version}] (5)\n"
 "discord.py :             [{dpy_version}] (6)\n"
-"Version de Red :            [{red_version}] (7)\n"
+"Version de Emerald :            [{red_version}] (7)\n"
 
 #: redbot/core/core_commands.py:500
 msgid "Instance owned by: [{owner}]\n"
 "Python:            [{python_version}] (5)\n"
 "discord.py:        [{dpy_version}] (6)\n"
-"Red version:       [{red_version}] (7)\n"
+"Emerald version:       [{red_version}] (7)\n"
 msgstr "Instance appartenant à : [{owner}]\n"
 "Python :            [{python_version}] (5)\n"
 "discord.py :        [{dpy_version}] (6)\n"
-"Version de Red :       [{red_version}] (7)\n"
+"Version de Emerald :       [{red_version}] (7)\n"
 
 #: redbot/core/core_commands.py:519
 msgid "Outdated:          [{state}]\n"
 msgstr "Obsolète :          [{state}]\n"
 
 #: redbot/core/core_commands.py:522
-msgid "**About Red**\n"
-msgstr "**À propos de Red**\n"
+msgid "**About Emerald**\n"
+msgstr "**À propos de Emerald**\n"
 
 #: redbot/core/core_commands.py:533
 msgid "**About this instance**\n"
@@ -932,11 +932,11 @@ msgstr "Je suis en ligne depuis : **{time_quantity}** (Depuis {timestamp})"
 #, docstring
 msgid "\n"
 "        Commands which interact with the data [botname] has about you.\n\n"
-"        More information can be found in the [End User Data Documentation.](https://docs.discord.red/en/stable/red_core_data_statement.html)\n"
+"        More information can be found in the [End User Data Documentation.](https://docs.emerald.bot/en/stable/red_core_data_statement.html)\n"
 "        "
 msgstr "\n"
 "        Des commandes qui interagissent avec les données que [botname] a sur vous.\n\n"
-"        Plus d'informations peuvent être trouvées dans la [Documentation des données utilisateur.](https://docs.discord.red/fr/stable/red_core_data_statement.html)\n"
+"        Plus d'informations peuvent être trouvées dans la [Documentation des données utilisateur.](https://docs.emerald.bot/fr/stable/red_core_data_statement.html)\n"
 "        "
 
 #: redbot/core/core_commands.py:580
@@ -961,7 +961,7 @@ msgstr "Ce bot garde des données à propos des utilisateurs nécessaires pour s
 #: redbot/core/core_commands.py:609
 #, docstring
 msgid "View the End User Data statements of each 3rd-party module.\n\n"
-"        This will send an attachment with the End User Data statements of all loaded 3rd party cogs.\n\n"
+"        This will send an attachment with the End User Data statements of all loaded 3rd party modules.\n\n"
 "        **Example:**\n"
 "        - `[p]mydata 3rdparty`\n"
 "        "
@@ -1676,7 +1676,7 @@ msgid "\n"
 "        Note: This command is interactive.\n\n"
 "        **Examples:**\n"
 "        - `[p]leave` - Leave the current server.\n"
-"        - `[p]leave \"Red - Discord Bot\"` - Quotes are necessary when there are spaces in the name.\n"
+"        - `[p]leave \"Emerald Bot\"` - Quotes are necessary when there are spaces in the name.\n"
 "        - `[p]leave 133049272517001216 240154543684321280` - Leaves multiple servers, using IDs.\n\n"
 "        **Arguments:**\n"
 "        - `[servers...]` - The servers to leave. When blank, attempts to leave the current server.\n"
@@ -2278,8 +2278,8 @@ msgstr "Les comptes bancaires des utilisateurs qui ne partagent plus de serveur 
 #, docstring
 msgid "Delete the bank account of a specified user.\n\n"
 "        Examples:\n"
-"        - `[p]bankset prune user @Twentysix` - Did not confirm. Shows the help message.\n"
-"        - `[p]bankset prune user @Twentysix yes`\n\n"
+"        - `[p]bankset prune user @User` - Did not confirm. Shows the help message.\n"
+"        - `[p]bankset prune user @User yes`\n\n"
 "        **Arguments**\n\n"
 "        - `<user>` The user to delete the bank of. Takes mentions, names, and user ids.\n"
 "        - `<confirmation>` This will default to false unless specified.\n"
@@ -2394,10 +2394,10 @@ msgid "\n"
 "        Use without a description to reset.\n"
 "        This is shown in a few locations, including the help menu.\n\n"
 "        The maximum description length is 250 characters to ensure it displays properly.\n\n"
-"        The default is \"Red V3\".\n\n"
+"        The default is \"Emerald Bot\".\n\n"
 "        **Examples:**\n"
 "        - `[p]set bot description` - Resets the description to the default setting.\n"
-"        - `[p]set bot description MyBot: A Red V3 Bot`\n\n"
+"        - `[p]set bot description MyBot: A Emerald Bot Bot`\n\n"
 "        **Arguments:**\n"
 "        - `[description]` - The description to use for this bot. Leave blank to reset to the default.\n"
 "        "
@@ -2583,8 +2583,8 @@ msgid "Sets [botname]'s streaming status to a twitch stream.\n\n"
 "        Leaving both streamer and stream_title empty will clear it.\n\n"
 "        **Examples:**\n"
 "        - `[p]set status stream` - Clears the activity status.\n"
-"        - `[p]set status stream 26 Twentysix is streaming` - Sets the stream to `https://www.twitch.tv/26`.\n"
-"        - `[p]set status stream https://twitch.tv/26 Twentysix is streaming` - Sets the URL manually.\n\n"
+"        - `[p]set status stream 26 User is streaming` - Sets the stream to `https://www.twitch.tv/26`.\n"
+"        - `[p]set status stream https://twitch.tv/26 User is streaming` - Sets the URL manually.\n\n"
 "        **Arguments:**\n"
 "        - `<streamer>` - The twitch streamer to provide a link to. This can be their twitch name or the entire URL.\n"
 "        - `<stream_title>` - The text to follow `Streaming` in the status."
@@ -2819,7 +2819,7 @@ msgstr "Ce rôle n’est désormais plus considéré comme un rôle modérateur.
 #, docstring
 msgid "\n"
 "        Changes [botname]'s locale in this server.\n\n"
-"        Go to [Red's Crowdin page](https://translate.discord.red) to see locales that are available with translations.\n\n"
+"        Go to [Emerald's Crowdin page](https://translate.discord.red) to see locales that are available with translations.\n\n"
 "        Use \"default\" to return to the bot's default set language.\n\n"
 "        If you want to change bot's global locale, see `[p]set locale global` command.\n\n"
 "        **Examples:**\n"
@@ -2838,7 +2838,7 @@ msgstr ""
 msgid "\n"
 "        Changes [botname]'s default locale.\n\n"
 "        This will be used when a server has not set a locale, or in DMs.\n\n"
-"        Go to [Red's Crowdin page](https://translate.discord.red) to see locales that are available with translations.\n\n"
+"        Go to [Emerald's Crowdin page](https://translate.discord.red) to see locales that are available with translations.\n\n"
 "        To reset to English, use \"en-US\".\n\n"
 "        **Examples:**\n"
 "        - `[p]set locale global en-US`\n"
@@ -2863,7 +2863,7 @@ msgstr "Le langage global a été définie."
 #, docstring
 msgid "\n"
 "        Changes [botname]'s locale in this server.\n\n"
-"        Go to [Red's Crowdin page](https://translate.discord.red) to see locales that are available with translations.\n\n"
+"        Go to [Emerald's Crowdin page](https://translate.discord.red) to see locales that are available with translations.\n\n"
 "        Use \"default\" to return to the bot's default set language.\n\n"
 "        **Examples:**\n"
 "        - `[p]set locale server en-US`\n"
@@ -2950,7 +2950,7 @@ msgstr "Le formatage régional sera maintenant basé sur le langage `{language_c
 #, docstring
 msgid "\n"
 "        Commands to set, list or remove various external API tokens.\n\n"
-"        This setting will be asked for by some 3rd party cogs and some core cogs.\n\n"
+"        This setting will be asked for by some 3rd party modules and some core cogs.\n\n"
 "        If passed without the `<service>` or `<tokens>` arguments it will allow you to open a modal to set your API keys securely.\n\n"
 "        To add the keys provide the service name and the tokens as a comma separated\n"
 "        list of key,values as described by the cog requesting this command.\n\n"
@@ -3029,7 +3029,7 @@ msgstr "Aucun des services que vous avez fournis n'a de clés de défini."
 #, docstring
 msgid "\n"
 "        Commands for configuring owner notifications.\n\n"
-"        Owner notifications include usage of `[p]contact` and available Red updates.\n"
+"        Owner notifications include usage of `[p]contact` and available Emerald updates.\n"
 "        "
 msgstr "\n"
 "        Commandes pour configurer les notifications du propriétaire.\n\n"
@@ -3299,7 +3299,7 @@ msgid "\n"
 "        - `[p]set serverprefix \"! \"` - Quotes are needed to use spaces in prefixes.\n"
 "        - `[p]set serverprefix \"@[botname] \"` - This uses a mention as the prefix.\n"
 "        - `[p]set serverprefix ! ? .` - Sets multiple prefixes.\n"
-"        - `[p]set serverprefix \"Red - Discord Bot\" ?` - Sets the prefix for a specific server. Quotes are needed to use spaces in the server name.\n\n"
+"        - `[p]set serverprefix \"Emerald Bot\" ?` - Sets the prefix for a specific server. Quotes are needed to use spaces in the server name.\n\n"
 "        **Arguments:**\n"
 "        - `[server]` - The server to set the prefix for. Defaults to current server.\n"
 "        - `[prefixes...]` - The prefixes the bot will respond to on this server. Leave blank to clear server prefixes.\n"
@@ -3417,7 +3417,7 @@ msgstr "Le formateur d'aide a été réinitialisé. Cela n'empêchera pas les co
 #, docstring
 msgid "\n"
 "        This resets [botname]'s help settings to their defaults.\n\n"
-"        This may not have an impact when using custom formatters from 3rd party cogs\n\n"
+"        This may not have an impact when using custom formatters from 3rd party modules\n\n"
 "        **Example:**\n"
 "        - `[p]helpset resetsettings`\n"
 "        "
@@ -4504,7 +4504,7 @@ msgstr "Aucun paramètre d'immunité ici."
 msgid "\n"
 "        Makes a user or role immune from automated moderation actions.\n\n"
 "        **Examples:**\n"
-"        - `[p]autoimmune add @Twentysix` - Adds a user.\n"
+"        - `[p]autoimmune add @User` - Adds a user.\n"
 "        - `[p]autoimmune add @Mods` - Adds a role.\n\n"
 "        **Arguments:**\n"
 "        - `<user_or_role>` - The user or role to add immunity to.\n"
@@ -4520,7 +4520,7 @@ msgstr "Déjà ajouté."
 msgid "\n"
 "        Remove a user or role from being immune to automated moderation actions.\n\n"
 "        **Examples:**\n"
-"        - `[p]autoimmune remove @Twentysix` - Removes a user.\n"
+"        - `[p]autoimmune remove @User` - Removes a user.\n"
 "        - `[p]autoimmune remove @Mods` - Removes a role.\n\n"
 "        **Arguments:**\n"
 "        - `<user_or_role>` - The user or role to remove immunity from.\n"
@@ -4536,7 +4536,7 @@ msgstr "Pas dans la liste."
 msgid "\n"
 "        Checks if a user or role would be considered immune from automated actions.\n\n"
 "        **Examples:**\n"
-"        - `[p]autoimmune isimmune @Twentysix`\n"
+"        - `[p]autoimmune isimmune @User`\n"
 "        - `[p]autoimmune isimmune @Mods`\n\n"
 "        **Arguments:**\n"
 "        - `<user_or_role>` - The user or role to check the immunity of.\n"
@@ -4699,10 +4699,10 @@ msgstr "Catégories actuellement ignorées : {categories}\n"
 #: redbot/core/core_commands.py:5972
 #, docstring
 msgid "\n"
-"        Get info about Red's licenses.\n"
+"        Get info about Emerald's licenses.\n"
 "        "
 msgstr "\n"
-"        Obtenir des infos sur les licences de Red .\n"
+"        Obtenir des infos sur les licences de Emerald .\n"
 "        "
 
 #: redbot/core/dev_commands.py:416

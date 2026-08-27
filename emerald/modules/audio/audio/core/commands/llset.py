@@ -26,7 +26,7 @@ from ...utils import (
     get_max_allocation_size,
 )
 
-log = getLogger("red.modules.Audio.module.Commands.lavalink_setup")
+log = getLogger("emerald.modules.Audio.module.Commands.lavalink_setup")
 _ = Translator("Audio", Path(__file__))
 
 
@@ -50,7 +50,7 @@ class LavalinkSetupCommands(MixinMeta, metaclass=CompositeMetaClass):
         This command block holds all commands to configure an unmanaged (user maintained) or managed (bot maintained) Lavalink node.
 
         You should not mess with any command in here unless you have a valid reason to,
-        i.e. been told by someone in the Red-Discord Bot support server to do so.
+        i.e. been told by someone in the Emerald-Discord Bot support server to do so.
         All the commands in here have the potential to break the Audio module.
         """
 

@@ -6,22 +6,22 @@ from copy import copy
 import contextlib
 import discord
 
-from redbot.core import Config, commands
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import pagify, box
-from redbot.core.utils.antispam import AntiSpam
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n, set_contextual_locales_from_guild
-from redbot.core.utils.predicates import MessagePredicate
-from redbot.core.utils.tunnel import Tunnel
+from emerald.core import Config, commands
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import pagify, box
+from emerald.core.utils.antispam import AntiSpam
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n, set_contextual_locales_from_guild
+from emerald.core.utils.predicates import MessagePredicate
+from emerald.core.utils.tunnel import Tunnel
 
 
 _ = Translator("Reports", __file__)
 
-log = logging.getLogger("red.reports")
+log = logging.getLogger("emerald.reports")
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Reports(commands.Cog):
     """Create user reports that server staff can respond to.
 
@@ -38,7 +38,7 @@ class Reports(commands.Cog):
     # becomes an issue.
     # Intervals should be a list of tuples in the form
     # (period: timedelta, max_frequency: int)
-    # see redbot/core/utils/antispam.py for more details
+    # see emerald/core/utils/antispam.py for more details
 
     intervals = [
         (timedelta(seconds=5), 1),
@@ -47,7 +47,7 @@ class Reports(commands.Cog):
         (timedelta(days=1), 24),
     ]
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 78631113035100160, force_registration=True)
@@ -133,7 +133,7 @@ class Reports(commands.Cog):
         if mod and await self.bot.is_mod(m):
             return True
         # The following line is for consistency with how perms are handled
-        # in Red, though I'm not sure it makes sense to use here.
+        # in Emerald, though I'm not sure it makes sense to use here.
         if await self.bot.is_owner(m):
             return True
 

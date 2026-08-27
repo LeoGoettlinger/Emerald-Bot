@@ -13,7 +13,7 @@ from ..utils import can_user_react_in
 
 if TYPE_CHECKING:
     from .commands import Command
-    from ..bot import Red
+    from ..bot import Emerald
 
 TICK = "\N{WHITE HEAVY CHECK MARK}"
 
@@ -21,7 +21,7 @@ __all__ = ["Context", "GuildContext", "DMContext"]
 
 
 class Context(DPYContext):
-    """Command invocation context for Red.
+    """Command invocation context for Emerald.
 
     All context passed into commands will be of this type.
 

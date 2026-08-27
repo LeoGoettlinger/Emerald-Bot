@@ -30,7 +30,7 @@ __all__ = (
     "Config",
 )
 
-log = logging.getLogger("red.config")
+log = logging.getLogger("emerald.config")
 
 _T = TypeVar("_T")
 
@@ -591,7 +591,7 @@ class Group(Value):
 
 
 class Config(metaclass=ConfigMeta):
-    """Configuration manager for cogs and Red.
+    """Configuration manager for cogs and Emerald.
 
     You should always use `get_conf` to instantiate a Config object. Use
     `get_core_conf` for Config used in the core package.
@@ -953,7 +953,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The guild's Group object.
 
         Raises
@@ -975,7 +975,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The guild's Group object.
 
         """
@@ -993,7 +993,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The channel's Group object.
 
         Raises
@@ -1019,7 +1019,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The channel's Group object.
 
         """
@@ -1035,7 +1035,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The role's Group object.
 
         Raises
@@ -1057,7 +1057,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The role's Group object.
 
         """
@@ -1073,7 +1073,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The user's Group object.
 
         Raises
@@ -1095,7 +1095,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The user's Group object.
 
         """
@@ -1113,7 +1113,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The member's Group object.
 
         Raises
@@ -1139,7 +1139,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The member's Group object.
 
         """
@@ -1158,7 +1158,7 @@ class Config(metaclass=ConfigMeta):
 
         Returns
         -------
-        `Group <redbot.core.config.Group>`
+        `Group <emerald.core.config.Group>`
             The custom group's Group object.
 
         """

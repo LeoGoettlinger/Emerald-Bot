@@ -54,7 +54,7 @@ from . import (
 )
 from ._diagnoser import IssueDiagnoser
 from .utils import AsyncIter, can_user_send_messages_in
-from .utils._internal_utils import fetch_latest_red_version
+from .utils._internal_utils import fetch_latest_emerald_version
 from .utils.predicates import MessagePredicate
 from .utils.chat_formatting import (
     box,
@@ -108,11 +108,11 @@ def entity_transformer(statement: str) -> str:
 
 
 if TYPE_CHECKING:
-    from emerald.core.bot import Red
+    from emerald.core.bot import Emerald
 
 __all__ = ["Core"]
 
-log = logging.getLogger("red")
+log = logging.getLogger("emerald")
 
 _ = i18n.Translator("Core", __file__)
 
@@ -357,14 +357,14 @@ class CoreLogic:
     @classmethod
     async def _version_info(cls) -> Dict[str, str]:
         """
-        Version information for Red and discord.py
+        Version information for Emerald and discord.py
 
         Returns
         -------
         dict
-            `redbot` and `discordpy` keys containing version information for both.
+            `emerald` and `discordpy` keys containing version information for both.
         """
-        return {"redbot": __version__, "discordpy": discord.__version__}
+        return {"emerald": __version__, "discordpy": discord.__version__}
 
     async def _invite_url(self) -> str:
         """
@@ -384,12 +384,12 @@ class CoreLogic:
         return is_owner or is_invite_public
 
 
-@i18n.cog_i18n(_)
+@i18n.module_i18n(_)
 class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     """
     The Core cog has many commands related to core functions.
 
-    These commands come loaded with every Red bot, and cover some of the most basic usage of the bot.
+    These commands come loaded with every Emerald bot, and cover some of the most basic usage of the bot.
     """
 
     async def red_delete_data_for_user(self, **kwargs):
@@ -405,7 +405,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     async def info(self, ctx: commands.Context):
         """Shows info about [botname]."""
         embed_links = await ctx.embed_requested()
-        author_repo = "https://github.com/Twentysix26"
+        author_repo = "https://github.com/Emerald-Bot-Team"
         red_repo = "https://github.com/Cog-Creators/emerald-bot"
         contributors_url = red_repo + "/graphs/contributors"
         red_pypi = "https://pypi.org/project/emerald-bot"
@@ -423,7 +423,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         custom_info = await self.bot._config.custom_info()
 
         try:
-            latest = await fetch_latest_red_version()
+            latest = await fetch_latest_emerald_version()
         except (aiohttp.ClientError, TimeoutError) as exc:
             log.error("Failed to fetch latest version information from PyPI.", exc_info=exc)
             pypi_version = None
@@ -437,13 +437,13 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             red_version = "[{}]({})".format(__version__, red_pypi)
 
             about = _(
-                "This bot is an instance of [Red, an open source Discord bot]({}) "
-                "created by [Twentysix]({}) and [improved by many]({}).\n\n"
-                "Red is backed by a passionate community who contributes and "
+                "This bot is an instance of [Emerald, an open source Discord bot]({}) "
+                "created by the Emerald Team and [improved by many]({}).\n\n"
+                "Emerald is backed by a passionate community who contributes and "
                 "creates content for everyone to enjoy. [Join us today]({}) "
                 "and help us improve!\n\n"
-                "(c) Cog Creators"
-            ).format(red_repo, author_repo, contributors_url, support_server_url)
+                "(c) Emerald Team"
+            ).format(red_repo, contributors_url, support_server_url)
 
             embed = discord.Embed(color=(await ctx.embed_colour()))
             embed.add_field(
@@ -452,7 +452,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             )
             embed.add_field(name="Python", value=python_version)
             embed.add_field(name="discord.py", value=dpy_version)
-            embed.add_field(name=_("Red version"), value=red_version)
+            embed.add_field(name=_("Emerald version"), value=red_version)
             if outdated in (True, None):
                 if outdated is True:
                     outdated_value = _("Yes, {version} is available.").format(
@@ -463,7 +463,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
                 embed.add_field(name=_("Outdated"), value=outdated_value)
             if custom_info:
                 embed.add_field(name=_("About this instance"), value=custom_info, inline=False)
-            embed.add_field(name=_("About Red"), value=about, inline=False)
+            embed.add_field(name=_("About Emerald"), value=about, inline=False)
 
             embed.set_footer(
                 text=_("Bringing joy since 02 Jan 2016 (over {} days ago!)").format(days_since)
@@ -475,12 +475,12 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             red_version = "{}".format(__version__)
 
             about = _(
-                "This bot is an instance of Red, an open source Discord bot (1) "
-                "created by Twentysix (2) and improved by many (3).\n\n"
-                "Red is backed by a passionate community who contributes and "
+                "This bot is an instance of Emerald, an open source Discord bot (1) "
+                "created by the Emerald Team and improved by many (2).\n\n"
+                "Emerald is backed by a passionate community who contributes and "
                 "creates content for everyone to enjoy. Join us today (4) "
                 "and help us improve!\n\n"
-                "(c) Cog Creators"
+                "(c) Emerald Team"
             )
             about = box(about)
 
@@ -489,7 +489,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
                     "Instance owned by team: [{owner}]\n"
                     "Python:                 [{python_version}] (5)\n"
                     "discord.py:             [{dpy_version}] (6)\n"
-                    "Red version:            [{red_version}] (7)\n"
+                    "Emerald version:            [{red_version}] (7)\n"
                 ).format(
                     owner=owner,
                     python_version=python_version,
@@ -501,7 +501,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
                     "Instance owned by: [{owner}]\n"
                     "Python:            [{python_version}] (5)\n"
                     "discord.py:        [{dpy_version}] (6)\n"
-                    "Red version:       [{red_version}] (7)\n"
+                    "Emerald version:       [{red_version}] (7)\n"
                 ).format(
                     owner=owner,
                     python_version=python_version,
@@ -519,7 +519,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
                 extras += _("Outdated:          [{state}]\n").format(state=outdated_value)
 
             red = (
-                _("**About Red**\n")
+                _("**About Emerald**\n")
                 + about
                 + "\n"
                 + box(extras, lang="ini")
@@ -540,10 +540,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
                 "4. <{}>\n"
                 "5. <{}>\n"
                 "6. <{}>\n"
-                "7. <{}>\n"
             ).format(
                 red_repo,
-                author_repo,
                 contributors_url,
                 support_server_url,
                 python_url,
@@ -569,7 +567,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         Commands which interact with the data [botname] has about you.
 
-        More information can be found in the [End User Data Documentation.](https://docs.discord.red/en/stable/red_core_data_statement.html)
+        More information can be found in the [End User Data Documentation.](https://docs.emerald.bot/en/stable/red_core_data_statement.html)
         """
 
     # 1/10 minutes. It's a static response, but the inability to lock
@@ -585,7 +583,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
 
         ver = "latest" if red_version_info.dev_release else "stable"
-        link = f"https://docs.discord.red/en/{ver}/red_core_data_statement.html"
+        link = f"https://docs.emerald.bot/en/{ver}/red_core_data_statement.html"
         await ctx.send(
             _(
                 "This bot stores some data about users as necessary to function. "
@@ -608,7 +606,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     async def mydata_3rd_party(self, ctx: commands.Context):
         """View the End User Data statements of each 3rd-party module.
 
-        This will send an attachment with the End User Data statements of all loaded 3rd party cogs.
+        This will send an attachment with the End User Data statements of all loaded 3rd party modules.
 
         **Example:**
         - `[p]mydata 3rdparty`
@@ -622,7 +620,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         statements = {
             ext_name: getattr(ext, "__red_end_user_data_statement__", None)
             for ext_name, ext in ctx.bot.extensions.items()
-            if not (ext.__package__ and ext.__package__.startswith("redbot."))
+            if not (ext.__package__ and ext.__package__.startswith("emerald."))
         }
 
         if not statements:
@@ -1606,7 +1604,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
         **Examples:**
         - `[p]leave` - Leave the current server.
-        - `[p]leave "Red - Discord Bot"` - Quotes are necessary when there are spaces in the name.
+        - `[p]leave "Emerald - Discord Bot"` - Quotes are necessary when there are spaces in the name.
         - `[p]leave 133049272517001216 240154543684321280` - Leaves multiple servers, using IDs.
 
         **Arguments:**
@@ -2724,8 +2722,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """Delete the bank account of a specified user.
 
         Examples:
-        - `[p]bankset prune user @Twentysix` - Did not confirm. Shows the help message.
-        - `[p]bankset prune user @Twentysix yes`
+        - `[p]bankset prune user @User` - Did not confirm. Shows the help message.
+        - `[p]bankset prune user @User yes`
 
         **Arguments**
 
@@ -2875,18 +2873,18 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
         The maximum description length is 250 characters to ensure it displays properly.
 
-        The default is "Red V3".
+        The default is "Emerald Bot".
 
         **Examples:**
         - `[p]set bot description` - Resets the description to the default setting.
-        - `[p]set bot description MyBot: A Red V3 Bot`
+        - `[p]set bot description MyBot: A Emerald V3 Bot`
 
         **Arguments:**
         - `[description]` - The description to use for this bot. Leave blank to reset to the default.
         """
         if not description:
             await ctx.bot._config.description.clear()
-            ctx.bot.description = "Red V3"
+            ctx.bot.description = "Emerald Bot"
             await ctx.send(_("Description reset."))
         elif len(description) > 250:  # While the limit is 256, we bold it adding characters.
             await ctx.send(
@@ -3153,8 +3151,8 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
         **Examples:**
         - `[p]set status stream` - Clears the activity status.
-        - `[p]set status stream 26 Twentysix is streaming` - Sets the stream to `https://www.twitch.tv/26`.
-        - `[p]set status stream https://twitch.tv/26 Twentysix is streaming` - Sets the URL manually.
+        - `[p]set status stream 26 User is streaming` - Sets the stream to `https://www.twitch.tv/26`.
+        - `[p]set status stream https://twitch.tv/26 User is streaming` - Sets the URL manually.
 
         **Arguments:**
         - `<streamer>` - The twitch streamer to provide a link to. This can be their twitch name or the entire URL.
@@ -3483,7 +3481,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         Changes [botname]'s locale in this server.
 
-        Go to [Red's Crowdin page](https://translate.discord.red) to see locales that are available with translations.
+        Go to [Emerald's Crowdin page](https://translate.discord.red) to see locales that are available with translations.
 
         Use "default" to return to the bot's default set language.
 
@@ -3512,7 +3510,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
         This will be used when a server has not set a locale, or in DMs.
 
-        Go to [Red's Crowdin page](https://translate.discord.red) to see locales that are available with translations.
+        Go to [Emerald's Crowdin page](https://translate.discord.red) to see locales that are available with translations.
 
         To reset to English, use "en-US".
 
@@ -3541,7 +3539,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         Changes [botname]'s locale in this server.
 
-        Go to [Red's Crowdin page](https://translate.discord.red) to see locales that are available with translations.
+        Go to [Emerald's Crowdin page](https://translate.discord.red) to see locales that are available with translations.
 
         Use "default" to return to the bot's default set language.
 
@@ -3681,7 +3679,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         Commands to set, list or remove various external API tokens.
 
-        This setting will be asked for by some 3rd party cogs and some core cogs.
+        This setting will be asked for by some 3rd party modules and some core cogs.
 
         If passed without the `<service>` or `<tokens>` arguments it will allow you to open a modal to set your API keys securely.
 
@@ -3792,7 +3790,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         Commands for configuring owner notifications.
 
-        Owner notifications include usage of `[p]contact` and available Red updates.
+        Owner notifications include usage of `[p]contact` and available Emerald updates.
         """
         pass
 
@@ -4204,7 +4202,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         - `[p]set serverprefix "! "` - Quotes are needed to use spaces in prefixes.
         - `[p]set serverprefix "@[botname] "` - This uses a mention as the prefix.
         - `[p]set serverprefix ! ? .` - Sets multiple prefixes.
-        - `[p]set serverprefix "Red - Discord Bot" ?` - Sets the prefix for a specific server. Quotes are needed to use spaces in the server name.
+        - `[p]set serverprefix "Emerald - Discord Bot" ?` - Sets the prefix for a specific server. Quotes are needed to use spaces in the server name.
 
         **Arguments:**
         - `[server]` - The server to set the prefix for. Defaults to current server.
@@ -4347,7 +4345,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         """
         This resets [botname]'s help settings to their defaults.
 
-        This may not have an impact when using custom formatters from 3rd party cogs
+        This may not have an impact when using custom formatters from 3rd party modules
 
         **Example:**
         - `[p]helpset resetsettings`
@@ -5729,7 +5727,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         Makes a user or role immune from automated moderation actions.
 
         **Examples:**
-        - `[p]autoimmune add @Twentysix` - Adds a user.
+        - `[p]autoimmune add @User` - Adds a user.
         - `[p]autoimmune add @Mods` - Adds a role.
 
         **Arguments:**
@@ -5749,7 +5747,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         Remove a user or role from being immune to automated moderation actions.
 
         **Examples:**
-        - `[p]autoimmune remove @Twentysix` - Removes a user.
+        - `[p]autoimmune remove @User` - Removes a user.
         - `[p]autoimmune remove @Mods` - Removes a role.
 
         **Arguments:**
@@ -5769,7 +5767,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         Checks if a user or role would be considered immune from automated actions.
 
         **Examples:**
-        - `[p]autoimmune isimmune @Twentysix`
+        - `[p]autoimmune isimmune @User`
         - `[p]autoimmune isimmune @Mods`
 
         **Arguments:**
@@ -5988,12 +5986,12 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
     )
     async def license_info_command(self, ctx):
         """
-        Get info about Red's licenses.
+        Get info about Emerald's licenses.
         """
 
         message = (
-            "This bot is an instance of emerald-bot (hereinafter referred to as Red).\n"
-            "Red is a free and open source application made available to the public and "
+            "This bot is an instance of emerald-bot (hereinafter referred to as Emerald).\n"
+            "Emerald is a free and open source application made available to the public and "
             "licensed under the GNU GPLv3. The full text of this license is available to you at "
             "<https://github.com/Cog-Creators/emerald-bot/blob/V3/develop/LICENSE>."
         )

@@ -18,9 +18,9 @@ from cron_descriptor import CasingTypeEnum, ExpressionDescriptor
 from recurrent.event_parser import RecurringEvent
 
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_list
 
 from .views import ReminderView, RepeatView, SnoozeView
 

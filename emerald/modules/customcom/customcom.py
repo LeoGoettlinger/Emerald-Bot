@@ -8,12 +8,12 @@ from urllib.parse import quote_plus
 import discord
 import rapidfuzz
 
-from redbot.core import Config, commands
-from redbot.core.commands import Parameter
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils import menus, AsyncIter
-from redbot.core.utils.chat_formatting import box, pagify, escape, humanize_list
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import Config, commands
+from emerald.core.commands import Parameter
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils import menus, AsyncIter
+from emerald.core.utils.chat_formatting import box, pagify, escape, humanize_list
+from emerald.core.utils.predicates import MessagePredicate
 
 _ = Translator("CustomCommands", __file__)
 
@@ -231,7 +231,7 @@ class CommandObj:
         await self.db(ctx.guild).commands.set_raw(command, value=None)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class CustomCommands(commands.Cog):
     """This cog contains commands for creating and managing custom commands that display text.
 
@@ -355,7 +355,7 @@ class CustomCommands(commands.Cog):
 
         If a type is not specified, a simple CC will be created.
         CCs can be enhanced with arguments, see the guide
-        [here](https://docs.discord.red/en/stable/cog_customcom.html).
+        [here](https://docs.emerald.bot/en/stable/cog_customcom.html).
         """
         await ctx.invoke(self.cc_create_simple, command=command, text=text)
 

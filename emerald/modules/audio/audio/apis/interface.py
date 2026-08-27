@@ -16,7 +16,7 @@ from red_commons.logging import getLogger
 
 from lavalink.rest_api import LoadResult, LoadType
 from emerald.core import Config, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module, Context
 from emerald.core.i18n import Translator
 from emerald.core.utils import AsyncIter
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
     from .. import Audio
 
 _ = Translator("Audio", Path(__file__))
-log = getLogger("red.modules.Audio.api.AudioAPIInterface")
+log = getLogger("emerald.modules.Audio.api.AudioAPIInterface")
 _TOP_100_US = "https://www.youtube.com/playlist?list=PL4fGSI1pDJn5rWitrRWFKdm-ulaFiIyoK"
 # TODO: Get random from global Cache
 
@@ -51,7 +51,7 @@ class AudioAPIInterface:
 
     def __init__(
         self,
-        bot: Red,
+        bot: Emerald,
         config: Config,
         session: aiohttp.ClientSession,
         conn: APSWConnectionWrapper,

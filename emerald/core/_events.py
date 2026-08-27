@@ -27,7 +27,7 @@ from ._config import get_latest_confs
 from .utils._internal_utils import (
     fuzzy_command_search,
     format_fuzzy_results,
-    fetch_latest_red_version,
+    fetch_latest_emerald_version,
     send_to_owners_with_prefix_replaced,
 )
 from .utils.chat_formatting import inline, format_perms_list
@@ -39,7 +39,7 @@ from rich.columns import Columns
 from rich.panel import Panel
 from rich.text import Text
 
-log = logging.getLogger("red")
+log = logging.getLogger("emerald")
 
 INTRO = r"""
 ______         _           ______ _                       _  ______       _
@@ -55,7 +55,7 @@ _ = Translator(__name__, __file__)
 
 def get_outdated_red_messages(pypi_version: str) -> Tuple[str, str]:
     outdated_red_message = _(
-        "Your Red instance is out of date! {} is the current version, however you are using {}!"
+        "Your Emerald instance is out of date! {} is the current version, however you are using {}!"
     ).format(pypi_version, red_version)
     rich_outdated_message = (
         f"[red]Outdated version![/red]\n"
@@ -68,7 +68,7 @@ def get_outdated_red_messages(pypi_version: str) -> Tuple[str, str]:
         "**we highly recommend you to read the update docs at <{docs}> and "
         "make sure there is nothing else that "
         "needs to be done during the update.**"
-    ).format(docs="https://docs.discord.red/en/stable/update_red.html")
+    ).format(docs="https://docs.emerald.bot/en/stable/update_red.html")
 
     redbot_update_bin = redbot_update.find_redbot_update_bin()
     is_windows = platform.system() == "Windows"
@@ -116,7 +116,7 @@ def init_events(bot, cli_flags):
         table_general_info = Table(show_edge=False, show_header=False, box=box.MINIMAL)
         table_general_info.add_row("Prefixes", ", ".join(prefixes))
         table_general_info.add_row("Language", lang)
-        table_general_info.add_row("Red version", red_version)
+        table_general_info.add_row("Emerald version", red_version)
         table_general_info.add_row("Discord.py version", dpy_version)
         table_general_info.add_row("Storage type", data_manager.storage_type())
 
@@ -127,8 +127,8 @@ def init_events(bot, cli_flags):
         if bot.intents.members:  # Lets avoid 0 Unique Users
             table_counts.add_row("Unique Users", str(users))
 
-        fetch_version_task = asyncio.create_task(fetch_latest_red_version())
-        log.info("Fetching information about latest Red version...")
+        fetch_version_task = asyncio.create_task(fetch_latest_emerald_version())
+        log.info("Fetching information about latest Emerald version...")
         try:
             await asyncio.wait_for(asyncio.shield(fetch_version_task), timeout=5)
         except asyncio.TimeoutError:
@@ -159,10 +159,34 @@ def init_events(bot, cli_flags):
             # We generally shouldn't care if the client supports it or not as Rich deals with it.
         if not guilds:
             rich_console.print(
-                f"Looking for a quick guide on setting up Red? Checkout {Text('https://start.discord.red', style='link https://start.discord.red}')}"
+                f"Looking for a quick guide on setting up Emerald? Checkout {Text('https://docs.emerald.bot', style='link https://docs.emerald.bot}')}"
             )
 
         bot._red_ready.set()
+
+        try:
+            from emerald.dashboard.app import set_bot
+            set_bot(bot)
+        except Exception:
+            pass
+
+        global_admin_id = await bot._config.global_admin_id()
+        if global_admin_id:
+            try:
+                user = bot.get_user(global_admin_id)
+                if user:
+                    dm_commands = []
+                    for cmd in bot.commands:
+                        if not cmd.hidden:
+                            dm_commands.append(f"`!{cmd.name}` - {cmd.short_doc or 'No description'}")
+                    dm_msg = "**Emerald Bot - DM Commands**\n\n"
+                    dm_msg += "You can use these prefix commands in DMs to manage the bot globally:\n\n"
+                    dm_msg += "\n".join(dm_commands[:20])
+                    dm_msg += "\n\nPrefix: `!`"
+                    await user.send(dm_msg)
+                    log.info("Sent startup DM to global admin %s", global_admin_id)
+            except Exception as exc:
+                log.error("Failed to send startup DM to global admin.", exc_info=exc)
 
         try:
             latest = await fetch_version_task

@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from ..objects import ApplicationCommand
     from .httpclient import SlashHTTP
 
-log = logging.getLogger("red.phenom4n4n.slashtags.models")
+log = logging.getLogger("emerald.phenom4n4n.slashtags.models")
 
 __all__ = (
     "SlashOptionType",

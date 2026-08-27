@@ -5,10 +5,10 @@ from functools import partial
 import discord
 
 from AAA3A_utils import Cog, CogsUtils, Menu
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import pagify
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import pagify
 
 from .converters import Emoji, EmojiRoleConverter
 
@@ -33,11 +33,11 @@ class MyMessageConverter(commands.MessageConverter):
         return message
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class RolesButtons(Cog):
     """A cog to have roles-buttons!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

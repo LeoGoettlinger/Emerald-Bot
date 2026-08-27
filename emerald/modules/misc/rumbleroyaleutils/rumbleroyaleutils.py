@@ -5,7 +5,7 @@ import discord
 
 from AAA3A_utils import Module, Settings
 from emerald.core import Config, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 from emerald.core.utils.chat_formatting import humanize_list
 from emerald.core.utils.menus import start_adding_reactions
@@ -33,7 +33,7 @@ def clean_name(name: str) -> str:
 class RumbleRoyaleUtils(Module):
     """Allow Rumble Royale players to check easely if they are alive or not and ping the host when a Rumble Royale ends!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

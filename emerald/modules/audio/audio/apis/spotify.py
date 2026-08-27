@@ -10,7 +10,7 @@ import aiohttp
 from red_commons.logging import getLogger
 
 from emerald.core import Config
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module, Context
 from emerald.core.i18n import Translator
 from emerald.core.utils import AsyncIter
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 _ = Translator("Audio", Path(__file__))
 
-log = getLogger("red.modules.Audio.api.Spotify")
+log = getLogger("emerald.modules.Audio.api.Spotify")
 
 
 CATEGORY_ENDPOINT = "https://api.spotify.com/v1/browse/categories"
@@ -36,7 +36,7 @@ class SpotifyWrapper:
     """Wrapper for the Spotify API."""
 
     def __init__(
-        self, bot: Red, config: Config, session: aiohttp.ClientSession, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, session: aiohttp.ClientSession, module: Union["Audio", Module]
     ):
         self.bot = bot
         self.config = config

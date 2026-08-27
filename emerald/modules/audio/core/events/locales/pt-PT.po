@@ -228,7 +228,7 @@ msgid "Bypass Slowmode"
 msgstr "Ignorar Modo Lentidão"
 
 #: redbot/cogs/audio/core/events/dpy.py:90
-msgid "This command will change the executable path of Java, this is useful if you have multiple installations of Java and the default one is causing issues. Please don't change this unless you are certain that the Java version you are specifying is supported by Red. The supported versions are currently Java {supported_java_versions}."
+msgid "This command will change the executable path of Java, this is useful if you have multiple installations of Java and the default one is causing issues. Please don't change this unless you are certain that the Java version you are specifying is supported by Emerald. The supported versions are currently Java {supported_java_versions}."
 msgstr ""
 
 #: redbot/cogs/audio/core/events/dpy.py:96
@@ -240,20 +240,20 @@ msgid "This command will disable the managed Lavalink node, if you toggle this c
 msgstr "Este comando desativará o nó Lavalink gerenciado, se você alternar este comando você deve especificar um nó Lavalink externo a se conectar, se você não fizer isso o Áudio irá parar de funcionar."
 
 #: redbot/cogs/audio/core/events/dpy.py:106
-msgid "This command is used to specify the IP which will be used by Red to connect to an external Lavalink node. "
-msgstr "Este comando é usado para especificar o IP que será usado pelo Red para conectar a um nó Lavalink externo. "
+msgid "This command is used to specify the IP which will be used by Emerald to connect to an external Lavalink node. "
+msgstr "Este comando é usado para especificar o IP que será usado pelo Emerald para conectar a um nó Lavalink externo. "
 
 #: redbot/cogs/audio/core/events/dpy.py:109
-msgid "This command is used to specify the authentication password used by Red to connect to an external Lavalink node."
-msgstr "Este comando é usado para especificar a senha de autenticação usada pelo Red para conectar a um nó externo Lavalink."
+msgid "This command is used to specify the authentication password used by Emerald to connect to an external Lavalink node."
+msgstr "Este comando é usado para especificar a senha de autenticação usada pelo Emerald para conectar a um nó externo Lavalink."
 
 #: redbot/cogs/audio/core/events/dpy.py:113
 msgid "This command is used toggle between secured and unsecured connections to an external Lavalink node."
 msgstr "Este comando é usado para alternar entre conexões seguras e não seguras para um nó Lavalink externo."
 
 #: redbot/cogs/audio/core/events/dpy.py:116
-msgid "This command is used to specify the connection port used by Red to connect to an external Lavalink node."
-msgstr "Este comando é usado para especificar a porta de conexão usada pelo Red para conectar a um nó de Lavalink externo."
+msgid "This command is used to specify the connection port used by Emerald to connect to an external Lavalink node."
+msgstr "Este comando é usado para especificar a porta de conexão usada pelo Emerald para conectar a um nó de Lavalink externo."
 
 #: redbot/cogs/audio/core/events/dpy.py:119
 msgid "This command specifies which network interface and IP the managed Lavalink node will bind to, by default this is 'localhost', only change this if you want the managed Lavalink node to bind to a specific IP/interface."

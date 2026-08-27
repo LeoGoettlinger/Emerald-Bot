@@ -15,12 +15,12 @@ import lavalink
 from red_commons.logging import getLogger
 
 from lavalink.rest_api import LoadResult, LoadType
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.commands import Cog, Context
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.dbtools import APSWConnectionWrapper
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.commands import Cog, Context
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.dbtools import APSWConnectionWrapper
 
 from ..audio_dataclasses import Query
 from ..errors import DatabaseError, SpotifyFetchError, TrackEnqueueError, YouTubeApiError
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
     from .. import Audio
 
 _ = Translator("Audio", Path(__file__))
-log = getLogger("red.cogs.Audio.api.AudioAPIInterface")
+log = getLogger("emerald.cogs.Audio.api.AudioAPIInterface")
 _TOP_100_US = "https://www.youtube.com/playlist?list=PL4fGSI1pDJn5rWitrRWFKdm-ulaFiIyoK"
 # TODO: Get random from global Cache
 
@@ -51,7 +51,7 @@ class AudioAPIInterface:
 
     def __init__(
         self,
-        bot: Red,
+        bot: Emerald,
         config: Config,
         session: aiohttp.ClientSession,
         conn: APSWConnectionWrapper,

@@ -1,8 +1,8 @@
 from typing import Union
 
 import discord
-from redbot.core import commands
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.i18n import Translator
 
 from .starboard_entry import StarboardEntry
 

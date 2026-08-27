@@ -6,10 +6,10 @@ from typing import Any, List, Optional, Union
 
 import discord
 from red_commons.logging import getLogger
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import escape
-from redbot.vendored.discord.ext import menus
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import escape
+from emerald.vendored.discord.ext import menus
 
 IMAGE_LINKS = re.compile(r"(http[s]?:\/\/[^\"\']*\.(?:png|jpg|jpeg|gif|png|webp))")
 
@@ -28,7 +28,7 @@ class EventType(Enum):
         return self.name.upper()
 
 
-log = getLogger("red.Trusty-cogs.welcome")
+log = getLogger("emerald.Trusty-cogs.welcome")
 _ = Translator("Welcome", __file__)
 
 
@@ -106,7 +106,7 @@ class StopButton(discord.ui.Button):
 
 class _NavigateButton(discord.ui.Button):
     # Borrowed from myself mainly
-    # https://github.com/Cog-Creators/Red-DiscordBot/blob/V3/develop/redbot/core/utils/views.py#L44
+    # https://github.com/Cog-Creators/Emerald-DiscordBot/blob/V3/develop/redbot/core/utils/views.py#L44
     def __init__(
         self, style: discord.ButtonStyle, emoji: Union[str, discord.PartialEmoji], direction: int
     ):

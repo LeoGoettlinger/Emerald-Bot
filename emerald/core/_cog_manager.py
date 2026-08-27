@@ -16,7 +16,7 @@ import discord
 
 from . import commands
 from .config import Config
-from .i18n import Translator, cog_i18n
+from .i18n import Translator, module_i18n
 from .data_manager import module_data_path, data_path
 
 from .utils.chat_formatting import box, pagify, humanize_list, inline
@@ -25,16 +25,25 @@ __all__ = ("ModuleManager", "ModuleManagerUI")
 
 _TEMP_PATHS: List[Path] = []
 
+MODULES_ENABLED_BY_DEFAULT = {
+    "admin",
+    "general",
+    "mod",
+    "modlog",
+    "mutes",
+    "warnings",
+}
+
 
 class NoSuchModule(ImportError):
-    """Thrown when a cog is missing.
+    """Thrown when a module is missing.
 
     Different from ImportError because some ImportErrors can happen inside modules.
     """
 
 
 class ModuleManager:
-    """Directory manager for Red's modules.
+    """Directory manager for Emerald's modules.
 
     This module allows you to load modules from multiple directories and even from
     outside the bot directory. You may also set a directory for downloader to
@@ -334,9 +343,9 @@ class ModuleManager:
 _ = Translator("ModuleManagerUI", __file__)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class ModuleManagerUI(commands.Cog):
-    """Commands to interface with Red's cog manager."""
+    """Commands to interface with Emerald's cog manager."""
 
     async def red_delete_data_for_user(self, **kwargs):
         """Nothing to delete (Core Config is handled in a bot method )"""
@@ -449,7 +458,7 @@ class ModuleManagerUI(commands.Cog):
                 ).format(path=inline(example_cog_path))
                 + box(example_dir_structure)
                 + _("\nPlease consult the Cog Manager UI documentation, if you're unsure: ")
-                + "https://docs.discord.red/en/stable/cog_guides/module_manager_ui.html"
+                + "https://docs.emerald.bot/en/stable/cog_guides/module_manager_ui.html"
             )
             view.message = await ctx.send(content, view=view)
             await view.wait()

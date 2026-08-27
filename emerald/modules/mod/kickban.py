@@ -5,22 +5,22 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple, Union
 
 import discord
-from redbot.core import commands, i18n, modlog
-from redbot.core.commands import RawUserIdConverter
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import (
+from emerald.core import commands, i18n, modlog
+from emerald.core.commands import RawUserIdConverter
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import (
     pagify,
     humanize_number,
     bold,
     humanize_list,
     format_perms_list,
 )
-from redbot.core.utils.mod import get_audit_reason
-from redbot.core.utils.views import ConfirmView
+from emerald.core.utils.mod import get_audit_reason
+from emerald.core.utils.views import ConfirmView
 from .abc import MixinMeta
 from .utils import is_allowed_by_hierarchy
 
-log = logging.getLogger("red.mod")
+log = logging.getLogger("emerald.mod")
 _ = i18n.Translator("Mod", __file__)
 
 
@@ -311,8 +311,8 @@ class KickBanMixin(MixinMeta):
         Examples:
         - `[p]kick 428675506947227648 wanted to be kicked.`
             This will kick the user with ID 428675506947227648 from the server.
-        - `[p]kick @Twentysix wanted to be kicked.`
-            This will kick Twentysix from the server.
+        - `[p]kick @User wanted to be kicked.`
+            This will kick User from the server.
 
         If a reason is specified, it will be the reason that shows up
         in the audit log.
@@ -403,8 +403,8 @@ class KickBanMixin(MixinMeta):
         Examples:
         - `[p]ban 428675506947227648 7 Continued to spam after told to stop.`
             This will ban the user with ID 428675506947227648 and it will delete 7 days worth of messages.
-        - `[p]ban @Twentysix 7 Continued to spam after told to stop.`
-            This will ban Twentysix and it will delete 7 days worth of messages.
+        - `[p]ban @User 7 Continued to spam after told to stop.`
+            This will ban User and it will delete 7 days worth of messages.
 
         A user ID should be provided if the user is not a member of this server.
         If days is not a number, it's treated as the first word of the reason.
@@ -620,10 +620,10 @@ class KickBanMixin(MixinMeta):
         `days` is the amount of days of messages to cleanup on tempban.
 
         Examples:
-        - `[p]tempban @Twentysix Because I say so`
-            This will ban Twentysix for the default amount of time set by an administrator.
-        - `[p]tempban @Twentysix 15m You need a timeout`
-            This will ban Twentysix for 15 minutes.
+        - `[p]tempban @User Because I say so`
+            This will ban User for the default amount of time set by an administrator.
+        - `[p]tempban @User 15m You need a timeout`
+            This will ban User for 15 minutes.
         - `[p]tempban 428675506947227648 1d2h15m 5 Evil person`
             This will ban the user with ID 428675506947227648 for 1 day 2 hours 15 minutes and will delete the last 5 days of their messages.
         """

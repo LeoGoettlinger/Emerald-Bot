@@ -552,7 +552,7 @@ if TYPE_CHECKING:
 else:
 
     class CommandConverter(dpy_commands.Converter):
-        """Converts a command name to the matching `redbot.core.commands.Command` object."""
+        """Converts a command name to the matching `emerald.core.commands.Command` object."""
 
         def __or__(self, rhs: Any) -> Any:
             return Union[self, rhs]
@@ -565,7 +565,7 @@ else:
             return command
 
     class CogConverter(dpy_commands.Converter):
-        """Converts a cog name to the matching `redbot.core.commands.Cog` object."""
+        """Converts a cog name to the matching `emerald.core.commands.Cog` object."""
 
         def __or__(self, rhs: Any) -> Any:
             return Union[self, rhs]

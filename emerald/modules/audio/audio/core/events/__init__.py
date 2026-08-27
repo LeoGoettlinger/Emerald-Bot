@@ -6,7 +6,7 @@ from .dpy import DpyEvents
 from .lavalink import LavalinkEvents
 from .red import RedEvents
 
-log = getLogger("red.modules.Audio.module.Events")
+log = getLogger("emerald.modules.Audio.module.Events")
 
 
 class Events(AudioEvents, DpyEvents, LavalinkEvents, RedEvents, metaclass=CompositeMetaClass):

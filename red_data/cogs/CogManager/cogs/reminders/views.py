@@ -8,8 +8,8 @@ import pytz
 import validators
 
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.i18n import Translator
 
 from .converters import TimeConverter
 

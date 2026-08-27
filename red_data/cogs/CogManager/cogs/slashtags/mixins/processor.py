@@ -30,7 +30,7 @@ from typing import List, Optional, Union
 
 import discord
 import TagScriptEngine as tse
-from redbot.core import commands
+from emerald.core import commands
 
 from ..abc import MixinMeta
 from ..blocks import HideBlock
@@ -42,7 +42,7 @@ from ..utils import dev_check
 PL = commands.PrivilegeLevel
 RS = commands.Requires
 
-log = logging.getLogger("red.phenom4n4n.slashtags.processor")
+log = logging.getLogger("emerald.phenom4n4n.slashtags.processor")
 
 
 class Processor(MixinMeta):

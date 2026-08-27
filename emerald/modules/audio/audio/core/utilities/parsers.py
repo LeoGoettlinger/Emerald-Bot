@@ -9,7 +9,7 @@ from red_commons.logging import getLogger
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Utilities.Parsing")
+log = getLogger("emerald.modules.Audio.module.Utilities.Parsing")
 
 STREAM_TITLE: Final[re.Pattern] = re.compile(rb"StreamTitle='([^']*)';")
 

@@ -116,7 +116,7 @@ class SimpleMenu(discord.ui.View):
         .. deprecated-removed:: 3.5.14 60
             Any behaviour enabled by the usage of this attribute should no longer be depended on.
             If you need this for something and cannot replace it with the other functionality,
-            create an issue on Red's issue tracker.
+            create an issue on Emerald's issue tracker.
 
     Examples
     --------

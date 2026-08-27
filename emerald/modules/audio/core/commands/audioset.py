@@ -10,13 +10,13 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from redbot.core import bank, commands
-from redbot.core.data_manager import cog_data_path
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box, humanize_number
-from redbot.core.utils.menus import menu, start_adding_reactions
-from redbot.core.utils.predicates import MessagePredicate, ReactionPredicate
-from redbot.core.utils.views import SetApiView
+from emerald.core import bank, commands
+from emerald.core.data_manager import module_data_path
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import box, humanize_number
+from emerald.core.utils.menus import menu, start_adding_reactions
+from emerald.core.utils.predicates import MessagePredicate, ReactionPredicate
+from emerald.core.utils.views import SetApiView
 
 from ...audio_dataclasses import LocalPath
 from ...converters import ScopeParser
@@ -25,7 +25,7 @@ from ...utils import CacheLevel, PlaylistScope, has_managed_server
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass, PlaylistConverter, __version__
 
-log = getLogger("red.cogs.Audio.cog.Commands.audioset")
+log = getLogger("emerald.cogs.Audio.cog.Commands.audioset")
 
 _ = Translator("Audio", Path(__file__))
 
@@ -797,14 +797,14 @@ class AudioSetCommands(MixinMeta, metaclass=CompositeMetaClass):
         """
 
         if not local_path:
-            await self.config.localpath.set(str(cog_data_path(raw_name="Audio")))
-            self.local_folder_current_path = cog_data_path(raw_name="Audio")
+            await self.config.localpath.set(str(module_data_path(raw_name="Audio")))
+            self.local_folder_current_path = module_data_path(raw_name="Audio")
             return await self.send_embed_msg(
                 ctx,
                 title=_("Setting Changed"),
                 description=_(
                     "The localtracks path location has been reset to {localpath}"
-                ).format(localpath=str(cog_data_path(raw_name="Audio").absolute())),
+                ).format(localpath=str(module_data_path(raw_name="Audio").absolute())),
             )
 
         info_msg = _(
@@ -1115,7 +1115,7 @@ class AudioSetCommands(MixinMeta, metaclass=CompositeMetaClass):
             + _("Lavalink Settings")
             + "---        \n"
             + _("Cog version:            [{version}]\n")
-            + _("Red-Lavalink:           [{lavalink_version}]\n")
+            + _("Emerald-Lavalink:           [{lavalink_version}]\n")
             + _("External server:        [{use_external_lavalink}]\n")
         ).format(
             version=__version__,
@@ -1172,7 +1172,7 @@ class AudioSetCommands(MixinMeta, metaclass=CompositeMetaClass):
     @has_managed_server()
     async def command_audioset_logs(self, ctx: commands.Context):
         """Sends the managed Lavalink node logs to your DMs."""
-        datapath = cog_data_path(raw_name="Audio")
+        datapath = module_data_path(raw_name="Audio")
         logs = datapath / "logs" / "spring.log"
         zip_name = None
         try:

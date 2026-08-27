@@ -104,7 +104,7 @@ msgstr ""
 msgid "Create custom commands.\n\n"
 "        If a type is not specified, a simple CC will be created.\n"
 "        CCs can be enhanced with arguments, see the guide\n"
-"        [here](https://docs.discord.red/en/stable/cog_customcom.html).\n"
+"        [here](https://docs.emerald.bot/en/stable/cog_customcom.html).\n"
 "        "
 msgstr ""
 

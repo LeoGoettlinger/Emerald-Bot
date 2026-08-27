@@ -1,4 +1,4 @@
-from redbot import _early_init
+from emerald import _early_init
 
 # this needs to be called as early as possible
 _early_init()
@@ -22,22 +22,22 @@ from typing import Any, Awaitable, Callable, NoReturn, Optional, Union
 import discord
 import rich
 
-import redbot.logging
-from redbot import __version__
-from redbot.core.bot import Red, ExitCodes, _NoOwnerSet
-from redbot.core._cli import interactive_config, confirm, parse_cli_flags, new_event_loop
-from redbot.setup import get_data_dir, get_name, save_config
-from redbot.core import data_manager, _drivers, _downloader
-from redbot.core._debuginfo import DebugInfo
-from redbot.core._sharedlibdeprecation import SharedLibImportWarner
+import emerald.logging
+from emerald import __version__
+from emerald.core.bot import Emerald, ExitCodes, _NoOwnerSet
+from emerald.core._cli import interactive_config, confirm, parse_cli_flags, new_event_loop
+from emerald.core.setup import get_data_dir, get_name, save_config
+from emerald.core import data_manager, _drivers, _downloader
+from emerald.core._debuginfo import DebugInfo
+from emerald.core._sharedlibdeprecation import SharedLibImportWarner
 
 
-log = logging.getLogger("red.main")
+log = logging.getLogger("emerald.main")
 
 #
-#               Red - Discord Bot v3
+#               Emerald - Discord Bot v3
 #
-#         Made by Twentysix, improved by many
+#         Made by the Emerald Team, improved by many
 #
 
 
@@ -51,7 +51,7 @@ def list_instances():
     if not data_manager.config_file.exists():
         print(
             "No instances have been configured! Configure one "
-            "using `redbot-setup` before trying to run the bot!"
+            "using `emerald-setup` before trying to run the bot!"
         )
         sys.exit(ExitCodes.CONFIGURATION_ERROR)
     else:
@@ -62,7 +62,7 @@ def list_instances():
         sys.exit(ExitCodes.SHUTDOWN)
 
 
-async def debug_info(red: Optional[Red] = None, *args: Any) -> None:
+async def debug_info(red: Optional[Emerald] = None, *args: Any) -> None:
     """Shows debug information useful for debugging."""
     print(await DebugInfo(red).get_cli_text())
 
@@ -160,7 +160,7 @@ async def _edit_owner(red, owner, no_prompt):
     elif not no_prompt and confirm("Would you like to change instance's owner?", default=False):
         print(
             "Remember:\n"
-            "ONLY the person who is hosting Red should be owner."
+            "ONLY the person who is hosting Emerald should be owner."
             " This has SERIOUS security implications."
             " The owner can access any data that is present on the host system.\n"
         )
@@ -245,7 +245,7 @@ def _copy_data(data):
 
 def early_exit_runner(
     cli_flags: Namespace,
-    func: Union[Callable[[], Awaitable[Any]], Callable[[Red, Namespace], Awaitable[Any]]],
+    func: Union[Callable[[], Awaitable[Any]], Callable[[Emerald, Namespace], Awaitable[Any]]],
 ) -> NoReturn:
     """
     This one exists to not log all the things like it's a full run of the bot.
@@ -259,7 +259,7 @@ def early_exit_runner(
             return
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
-        red = Red(cli_flags=cli_flags)
+        red = Emerald(cli_flags=cli_flags)
         driver_cls = _drivers.get_driver_class()
         loop.run_until_complete(driver_cls.initialize(**data_manager.storage_details()))
         loop.run_until_complete(func(red, cli_flags))
@@ -275,7 +275,7 @@ def early_exit_runner(
     sys.exit(ExitCodes.SHUTDOWN)
 
 
-async def run_bot(red: Red, cli_flags: Namespace) -> None:
+async def run_bot(red: Emerald, cli_flags: Namespace) -> None:
     """
     This runs the bot.
 
@@ -292,7 +292,7 @@ async def run_bot(red: Red, cli_flags: Namespace) -> None:
 
     await driver_cls.initialize(**data_manager.storage_details())
 
-    redbot.logging.init_logging(
+    emerald.logging.init_logging(
         level=cli_flags.logging_level,
         location=data_manager.core_data_path() / "logs",
         rich_logging=cli_flags.rich_logging,
@@ -361,9 +361,9 @@ async def run_bot(red: Red, cli_flags: Namespace) -> None:
     except discord.PrivilegedIntentsRequired:
         console = rich.get_console()
         console.print(
-            "Red requires all Privileged Intents to be enabled.\n"
+            "Emerald requires all Privileged Intents to be enabled.\n"
             "You can find out how to enable Privileged Intents with this guide:\n"
-            "https://docs.discord.red/en/stable/bot_application_guide.html#enabling-privileged-intents",
+            "https://docs.emerald.bot/en/stable/bot_application_guide.html#enabling-privileged-intents",
             style="red",
         )
         sys.exit(ExitCodes.CONFIGURATION_ERROR)
@@ -373,16 +373,16 @@ async def run_bot(red: Red, cli_flags: Namespace) -> None:
             "This can happen when your bot's application is owned by team"
             " as team members are NOT owners by default.\n\n"
             "Remember:\n"
-            "ONLY the person who is hosting Red should be owner."
+            "ONLY the person who is hosting Emerald should be owner."
             " This has SERIOUS security implications."
             " The owner can access any data that is present on the host system.\n"
             "With that out of the way, depending on who you want to be considered as owner,"
             " you can:\n"
-            "a) pass --team-members-are-owners when launching Red"
-            " - in this case Red will treat members of the bot application's team as owners,"
+            "a) pass --team-members-are-owners when launching Emerald"
+            " - in this case Emerald will treat members of the bot application's team as owners,"
             " if their team role is Owner, Admin, or Developer\n"
-            f"b) set owner manually with `redbot --edit {cli_flags.instance_name}`\n"
-            "c) pass owner ID(s) when launching Red with --owner"
+            f"b) set owner manually with `emerald --edit {cli_flags.instance_name}`\n"
+            "c) pass owner ID(s) when launching Emerald with --owner"
             " (and --co-owner if you need more than one) flag\n"
         )
         sys.exit(ExitCodes.CONFIGURATION_ERROR)
@@ -394,7 +394,7 @@ def handle_early_exit_flags(cli_flags: Namespace):
     if cli_flags.list_instances:
         list_instances()
     elif cli_flags.version:
-        print("Red V3")
+        print("Emerald Bot")
         print("Current Version: {}".format(__version__))
         sys.exit(ExitCodes.SHUTDOWN)
     elif cli_flags.debuginfo:
@@ -404,12 +404,12 @@ def handle_early_exit_flags(cli_flags: Namespace):
         sys.exit(ExitCodes.INVALID_CLI_USAGE)
 
 
-async def signal_shutdown_handler(red: Red, signal_type: signal.Signals) -> NoReturn:
+async def signal_shutdown_handler(red: Emerald, signal_type: signal.Signals) -> NoReturn:
     log.info("%s received. Quitting...", signal_type.name)
     sys.exit(ExitCodes.SHUTDOWN)
 
 
-async def shutdown_handler(red: Red, exit_code: int) -> None:
+async def shutdown_handler(red: Emerald, exit_code: int) -> None:
     red._shutdown_mode = exit_code
     try:
         if not red.is_closed():
@@ -434,7 +434,7 @@ def global_exception_handler(red, loop, context):
 
 def red_exception_handler(red, red_task: asyncio.Future):
     """
-    This is set as a done callback for Red
+    This is set as a done callback for Emerald
 
     must be used with functools.partial
 
@@ -475,7 +475,7 @@ def main():
 
         data_manager.load_basic_configuration(cli_flags.instance_name)
 
-        red = Red(cli_flags=cli_flags)
+        red = Emerald(cli_flags=cli_flags)
 
         if os.name != "nt":
             # None of this works on windows.
@@ -497,7 +497,7 @@ def main():
         loop.run_forever()
     except KeyboardInterrupt:
         # We still have to catch this here too. (*joy*)
-        log.warning("Please do not use Ctrl+C to Shutdown Red! (attempting to die gracefully...)")
+        log.warning("Please do not use Ctrl+C to Shutdown Emerald! (attempting to die gracefully...)")
         log.error("Received KeyboardInterrupt, treating as interrupt")
         if red is not None:
             loop.run_until_complete(signal_shutdown_handler(red, signal.SIGINT))

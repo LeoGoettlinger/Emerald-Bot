@@ -1,6 +1,6 @@
 from typing import Final
 
-# TODO: https://github.com/Module-Creators/Red-DiscordBot/pull/3195#issuecomment-567821701
+# TODO: https://github.com/Module-Creators/Emerald-DiscordBot/pull/3195#issuecomment-567821701
 # Thanks a lot Sinbad!
 
 __all__ = [

@@ -2,12 +2,12 @@
 
 Emerald Bot is built upon the outstanding work of many open-source developers. This file acknowledges the original authors and licenses of the projects that were used as foundations.
 
-## Red-DiscordBot
+## Emerald-DiscordBot
 
-- **Repository:** https://github.com/Cog-Creators/Red-DiscordBot
+- **Repository:** https://github.com/Cog-Creators/Emerald-DiscordBot
 - **Authors:** Cog Creators (Twentysix and contributors)
 - **License:** GNU General Public License v3 (GPLv3)
-- **Usage:** Emerald Bot's core framework, command system, config system, i18n, downloader, RPC, and bot lifecycle are derived from Red-DiscordBot v3.5.
+- **Usage:** Emerald Bot's core framework, command system, config system, i18n, downloader, RPC, and bot lifecycle are derived from Emerald-DiscordBot v3.5.
 
 ## Trusty-cogs
 

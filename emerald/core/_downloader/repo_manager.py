@@ -1026,7 +1026,7 @@ class RepoManager:
 
     @property
     def repos_folder(self) -> Path:
-        data_folder = data_manager.cog_data_path(self)
+        data_folder = data_manager.module_data_path(self)
         return data_folder / "repos"
 
     def does_repo_exist(self, name: str) -> bool:

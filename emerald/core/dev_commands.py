@@ -3,7 +3,7 @@ The original implementation of this cog was heavily based on
 RoboDanny's REPL cog which can be found here:
 https://github.com/Rapptz/RoboDanny/blob/f13e1c9a6a7205e50de6f91fa5326fc7113332d3/cogs/repl.py
 
-Copyright (c) 2017-present Cog Creators
+Copyright (c) 2017-present Emerald Team
 Copyright (c) 2016-2017 Rapptz
 
 The original copy was distributed under MIT License and this derivative work
@@ -30,7 +30,7 @@ import discord
 
 from . import commands
 from .commands import NoParseOptional as Optional
-from .i18n import Translator, cog_i18n
+from .i18n import Translator, module_i18n
 from .utils import chat_formatting
 from .utils.chat_formatting import pagify
 from .utils.predicates import MessagePredicate
@@ -308,7 +308,7 @@ class DevOutput:
 
         This function makes a few alterations to the traceback:
         - First `skip_frames` frames are skipped so that we don't show the frames
-          that are part of Red's code to the user
+          that are part of Emerald's code to the user
         - `FrameSummary` objects that we get from traceback module are updated
           with the string for the corresponding line of code as otherwise
           the generated traceback string wouldn't show user's code.
@@ -411,7 +411,7 @@ class DevOutput:
         return "".join(top_traceback_exc.format())
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Dev(commands.Cog):
     """Various development focused utilities."""
 
@@ -477,8 +477,8 @@ class Dev(commands.Cog):
             `aiohttp`  - the aiohttp library
             `asyncio`  - the asyncio library
             `discord`  - the discord.py library
-            `commands` - the redbot.core.commands module
-            `cf`       - the redbot.core.utils.chat_formatting module
+            `commands` - the emerald.core.commands module
+            `cf`       - the emerald.core.utils.chat_formatting module
         """
         env = self.get_environment(ctx)
         source = cleanup_code(code)
@@ -512,8 +512,8 @@ class Dev(commands.Cog):
             `aiohttp`  - the aiohttp library
             `asyncio`  - the asyncio library
             `discord`  - the discord.py library
-            `commands` - the redbot.core.commands module
-            `cf`       - the redbot.core.utils.chat_formatting module
+            `commands` - the emerald.core.commands module
+            `cf`       - the emerald.core.utils.chat_formatting module
         """
         env = self.get_environment(ctx)
         source = cleanup_code(body)
@@ -548,8 +548,8 @@ class Dev(commands.Cog):
             `aiohttp`  - the aiohttp library
             `asyncio`  - the asyncio library
             `discord`  - the discord.py library
-            `commands` - the redbot.core.commands module
-            `cf`       - the redbot.core.utils.chat_formatting module
+            `commands` - the emerald.core.commands module
+            `cf`       - the emerald.core.utils.chat_formatting module
         """
         if ctx.channel.id in self.sessions:
             if self.sessions[ctx.channel.id]:

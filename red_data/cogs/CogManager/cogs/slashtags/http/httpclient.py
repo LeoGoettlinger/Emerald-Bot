@@ -27,7 +27,7 @@ import logging
 
 import discord
 
-log = logging.getLogger("red.phenom4n4n.slashtags.http")
+log = logging.getLogger("emerald.phenom4n4n.slashtags.http")
 
 
 class Route(discord.http.Route):

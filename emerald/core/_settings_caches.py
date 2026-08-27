@@ -162,7 +162,7 @@ class IgnoreManager:
             discord.ForumChannel,
             discord.Thread,
             discord.Object,  # This is solely here for the purpose of User Installed Bots,
-            # See Red#6501 & ignored_channel_or_guild in redbot/core/bot.py for more details.
+            # See Emerald#6501 & ignored_channel_or_guild in emerald/core/bot.py for more details.
         ],
         check_category: bool = True,
     ) -> bool:
@@ -416,7 +416,7 @@ class WhitelistBlacklistManager:
                 )
 
 
-class DisabledCogCache:
+class DisabledModuleCache:
     def __init__(self, config: Config):
         self._config = config
         self._disable_map: Dict[str, Dict[int, bool]] = defaultdict(dict)

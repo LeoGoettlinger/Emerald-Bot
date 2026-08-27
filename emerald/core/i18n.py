@@ -22,7 +22,7 @@ from emerald.core._i18n import (
 )
 
 if TYPE_CHECKING:
-    from emerald.core.bot import Red
+    from emerald.core.bot import Emerald
 
 
 __all__ = (
@@ -36,10 +36,11 @@ __all__ = (
     "Translator",
     "get_babel_locale",
     "get_babel_regional_format",
+    "module_i18n",
     "cog_i18n",
 )
 
-log = logging.getLogger("red.i18n")
+log = logging.getLogger("emerald.i18n")
 
 WAITING_FOR_MSGID = 1
 IN_MSGID = 2
@@ -122,13 +123,13 @@ def set_contextual_regional_format(language_code: Optional[str], /) -> Optional[
     return _set_contextual_regional_format(language_code, verify_language_code=True)
 
 
-async def get_locale_from_guild(bot: Red, guild: Optional[discord.Guild]) -> str:
+async def get_locale_from_guild(bot: Emerald, guild: Optional[discord.Guild]) -> str:
     """
     Get locale set for the given guild.
 
     Parameters
     ----------
-    bot: Red
+    bot: Emerald
          The bot's instance.
     guild: Optional[discord.Guild]
          The guild contextual locale is set for.
@@ -142,13 +143,13 @@ async def get_locale_from_guild(bot: Red, guild: Optional[discord.Guild]) -> str
     return await bot._i18n_cache.get_locale(guild)
 
 
-async def get_regional_format_from_guild(bot: Red, guild: Optional[discord.Guild]) -> str:
+async def get_regional_format_from_guild(bot: Emerald, guild: Optional[discord.Guild]) -> str:
     """
     Get regional format for the given guild.
 
     Parameters
     ----------
-    bot: Red
+    bot: Emerald
          The bot's instance.
     guild: Optional[discord.Guild]
          The guild contextual locale is set for.
@@ -162,13 +163,13 @@ async def get_regional_format_from_guild(bot: Red, guild: Optional[discord.Guild
     return await bot._i18n_cache.get_regional_format(guild)
 
 
-async def set_contextual_locales_from_guild(bot: Red, guild: Optional[discord.Guild]) -> None:
+async def set_contextual_locales_from_guild(bot: Emerald, guild: Optional[discord.Guild]) -> None:
     """
     Set contextual locales (locale and regional format) for given guild context.
 
     Parameters
     ----------
-    bot: Red
+    bot: Emerald
          The bot's instance.
     guild: Optional[discord.Guild]
          The guild contextual locale is set for.
@@ -298,7 +299,7 @@ class Translator(Callable[[str], str]):
         locale = get_locale()
 
         if locale.lower() == "en-us":
-            # Red is written in en-US, no point in loading it
+            # Emerald is written in en-US, no point in loading it
             return
         if locale in self.translations:
             # Locales cannot be loaded twice as they have an entry in
@@ -386,7 +387,7 @@ from . import commands
 _TypeT = TypeVar("_TypeT", bound=type)
 
 
-def cog_i18n(translator: Translator) -> Callable[[_TypeT], _TypeT]:
+def module_i18n(translator: Translator) -> Callable[[_TypeT], _TypeT]:
     """Get a class decorator to link the translator to this cog."""
 
     def decorator(cog_class: _TypeT) -> _TypeT:
@@ -398,3 +399,5 @@ def cog_i18n(translator: Translator) -> Callable[[_TypeT], _TypeT]:
         return cog_class
 
     return decorator
+
+cog_i18n = module_i18n

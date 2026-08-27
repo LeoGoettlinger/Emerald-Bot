@@ -31,9 +31,9 @@ from copy import copy
 from typing import Dict, List, Union
 
 import discord
-from redbot.core import commands
-from redbot.core.utils.chat_formatting import box, pagify
-from redbot.core.utils.predicates import MessagePredicate
+from emerald.core import commands
+from emerald.core.utils.chat_formatting import box, pagify
+from emerald.core.utils.predicates import MessagePredicate
 from tabulate import tabulate
 
 from ..abc import MixinMeta
@@ -56,7 +56,7 @@ CHOICE_RE = re.compile(r".{1,100}:.{1,100}")
 
 CHOICE_LIMIT = 25
 
-log = logging.getLogger("red.phenom4n4n.slashtags.commands")
+log = logging.getLogger("emerald.phenom4n4n.slashtags.commands")
 
 
 def _sub(match: re.Match) -> str:

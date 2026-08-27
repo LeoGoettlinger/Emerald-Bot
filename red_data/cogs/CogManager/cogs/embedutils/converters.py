@@ -9,9 +9,9 @@ import discord
 import yaml
 
 from AAA3A_utils import Menu
-from redbot.core import commands, dev_commands
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import box
+from emerald.core import commands, dev_commands
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import box
 
 _: Translator = Translator("EmbedUtils", __file__)
 

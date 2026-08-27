@@ -26,7 +26,7 @@ import re
 from typing import TYPE_CHECKING
 
 from discord.utils import escape_mentions
-from redbot.core import commands
+from emerald.core import commands
 
 from .errors import SlashTagException
 from .objects import SlashTag

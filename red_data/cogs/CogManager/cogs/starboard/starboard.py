@@ -4,24 +4,24 @@ from typing import Dict, Optional, Union
 
 import discord
 from red_commons.logging import getLogger
-from redbot.core import Config, checks, commands
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import humanize_list, humanize_timedelta, pagify
-from redbot.core.utils.views import SimpleMenu
+from emerald.core import Config, checks, commands
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import humanize_list, humanize_timedelta, pagify
+from emerald.core.utils.views import SimpleMenu
 
 from .converters import RealEmoji, StarboardExists
 from .events import StarboardEvents
 from .starboard_entry import FakePayload, StarboardEntry
 
 _ = Translator("Starboard", __file__)
-log = getLogger("red.trusty-cogs.Starboard")
+log = getLogger("emerald.trusty-cogs.Starboard")
 
 TimeConverter = commands.converter.TimedeltaConverter(
     minimum=timedelta(days=7), allowed_units=["days", "weeks"], default_unit="days"
 )
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Starboard(StarboardEvents, commands.Cog):
     """
     Create a starboard to *pin* those special comments indefinitely

@@ -3,9 +3,9 @@ from re import findall
 
 import discord
 from discord.ext.commands.view import StringView  # DEP-WARN
-from redbot.core import commands, Config
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
+from emerald.core import commands, Config
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
 
 _ = Translator("Alias", __file__)
 

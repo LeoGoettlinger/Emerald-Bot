@@ -1,16 +1,16 @@
 # DECISIONS.md
 
-This document records the architectural decisions made during the transformation of Red-DiscordBot and external cogs into Emerald Bot.
+This document records the architectural decisions made during the transformation of Emerald-DiscordBot and external cogs into Emerald Bot.
 
 ## Per-Guild Settings Instead of Global
 
-**Decision:** All configurable settings use per-guild (or per-context) storage via Red's `Config` system rather than global singletons.
+**Decision:** All configurable settings use per-guild (or per-context) storage via Emerald's `Config` system rather than global singletons.
 
 **Rationale:**
 - Discord servers have vastly different cultures, rules, and requirements.
 - A global setting would force a one-size-fits-all approach that breaks in multi-server deployments.
 - Per-guild settings allow server admins full control without affecting other servers.
-- Red's driver-based Config system already supports this natively, making it the path of least resistance and greatest flexibility.
+- Emerald's driver-based Config system already supports this natively, making it the path of least resistance and greatest flexibility.
 
 ## Slash-Only Command Paradigm
 
@@ -19,7 +19,7 @@ This document records the architectural decisions made during the transformation
 **Rationale:**
 - Discord has been progressively deprecating and limiting message-based prefix commands (intents, verification levels, and API changes).
 - Slash commands provide better discoverability, type safety, autocomplete, and native permission integration.
-- Red-DiscordBot v3.5+ already includes the framework for slash commands; Emerald Bot fully embraces this evolution.
+- Emerald-DiscordBot v3.5+ already includes the framework for slash commands; Emerald Bot fully embraces this evolution.
 - This reduces future migration burden and aligns with Discord's stated platform direction.
 
 ## Module Merging Decisions

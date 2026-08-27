@@ -20,7 +20,7 @@ _driver_counts = {}
 _finalizers = []
 _locks = defaultdict(asyncio.Lock)
 
-log = logging.getLogger("redbot.json_driver")
+log = logging.getLogger("emerald.json_driver")
 
 
 def finalize_driver(cog_name):
@@ -69,7 +69,7 @@ class JsonDriver(BaseDriver):
         elif cog_name == "Core" and identifier == "0":
             self.data_path = data_manager.core_data_path()
         else:
-            self.data_path = data_manager.cog_data_path(raw_name=cog_name)
+            self.data_path = data_manager.module_data_path(raw_name=cog_name)
         self.data_path.mkdir(parents=True, exist_ok=True)
         self.data_path = self.data_path / self.file_name
         self._load_data()
@@ -176,7 +176,7 @@ class JsonDriver(BaseDriver):
     @classmethod
     async def aiter_cogs(cls) -> AsyncIterator[Tuple[str, str]]:
         yield "Core", "0"
-        for _dir in data_manager.cog_data_path().iterdir():
+        for _dir in data_manager.module_data_path().iterdir():
             fpath = _dir / "settings.json"
             if not fpath.exists():
                 continue

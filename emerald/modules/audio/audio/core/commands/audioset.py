@@ -25,7 +25,7 @@ from ...utils import CacheLevel, PlaylistScope, has_managed_server
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass, PlaylistConverter, __version__
 
-log = getLogger("red.modules.Audio.module.Commands.audioset")
+log = getLogger("emerald.modules.Audio.module.Commands.audioset")
 
 _ = Translator("Audio", Path(__file__))
 
@@ -1115,7 +1115,7 @@ class AudioSetCommands(MixinMeta, metaclass=CompositeMetaClass):
             + _("Lavalink Settings")
             + "---        \n"
             + _("Module version:            [{version}]\n")
-            + _("Red-Lavalink:           [{lavalink_version}]\n")
+            + _("Emerald-Lavalink:           [{lavalink_version}]\n")
             + _("External server:        [{use_external_lavalink}]\n")
         ).format(
             version=__version__,

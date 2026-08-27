@@ -16,7 +16,7 @@ from .i18n import Translator
 from .errors import BankPruneError
 
 if TYPE_CHECKING:
-    from .bot import Red
+    from .bot import Emerald
 
 _ = Translator("Bank API", __file__)
 
@@ -55,14 +55,14 @@ _SCHEMA_VERSION = 1
 _DEFAULT_GLOBAL = {
     "schema_version": 0,
     "is_global": False,
-    "bank_name": "Twentysix bank",
+    "bank_name": "Emerald bank",
     "currency": "credits",
     "default_balance": 100,
     "max_balance": _MAX_BALANCE,
 }
 
 _DEFAULT_GUILD = {
-    "bank_name": "Twentysix bank",
+    "bank_name": "Emerald bank",
     "currency": "credits",
     "default_balance": 100,
     "max_balance": _MAX_BALANCE,
@@ -74,7 +74,7 @@ _DEFAULT_USER = _DEFAULT_MEMBER
 
 _config: Config = None
 
-log = logging.getLogger("red.core.bank")
+log = logging.getLogger("emerald.core.bank")
 
 _data_deletion_lock = asyncio.Lock()
 
@@ -503,12 +503,12 @@ async def wipe_bank(guild: Optional[discord.Guild] = None) -> None:
         await _config.clear_all_members(guild)
 
 
-async def bank_prune(bot: Red, guild: discord.Guild = None, user_id: int = None) -> None:
+async def bank_prune(bot: Emerald, guild: discord.Guild = None, user_id: int = None) -> None:
     """Prune bank accounts from the bank.
 
     Parameters
     ----------
-    bot : Red
+    bot : Emerald
         The bot.
     guild : discord.Guild
         The guild to prune. This is required if the bank is set to local.
@@ -1032,7 +1032,7 @@ def cost(amount: int):
     You can intentionally refund by raising `AbortPurchase`
     (this error will be consumed and not show to users)
 
-    Other exceptions will propagate and will be handled by Red's (and/or
+    Other exceptions will propagate and will be handled by Emerald's (and/or
     any other configured) error handling.
 
     """

@@ -9,7 +9,7 @@ from emerald.core.i18n import Translator
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Events.red")
+log = getLogger("emerald.modules.Audio.module.Events.red")
 _ = Translator("Audio", Path(__file__))
 
 

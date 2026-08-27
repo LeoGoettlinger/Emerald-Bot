@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Callable, List, MutableMapping, Optional, Tupl
 from red_commons.logging import getLogger
 
 from emerald.core import Config
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module
 from emerald.core.i18n import Translator
 from emerald.core.utils import AsyncIter
@@ -59,14 +59,14 @@ if TYPE_CHECKING:
     from .. import Audio
 
 
-log = getLogger("red.modules.Audio.api.LocalDB")
+log = getLogger("emerald.modules.Audio.api.LocalDB")
 _ = Translator("Audio", Path(__file__))
 _SCHEMA_VERSION = 3
 
 
 class BaseWrapper:
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
     ):
         self.bot = bot
         self.config = config
@@ -232,7 +232,7 @@ class BaseWrapper:
 
 class YouTubeTableWrapper(BaseWrapper):
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
     ):
         super().__init__(bot, config, conn, module)
         self.statement.upsert = YOUTUBE_UPSERT
@@ -268,7 +268,7 @@ class YouTubeTableWrapper(BaseWrapper):
 
 class SpotifyTableWrapper(BaseWrapper):
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
     ):
         super().__init__(bot, config, conn, module)
         self.statement.upsert = SPOTIFY_UPSERT
@@ -304,7 +304,7 @@ class SpotifyTableWrapper(BaseWrapper):
 
 class LavalinkTableWrapper(BaseWrapper):
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
     ):
         super().__init__(bot, config, conn, module)
         self.statement.upsert = LAVALINK_UPSERT
@@ -362,7 +362,7 @@ class LocalCacheWrapper:
     """Wraps all table apis into 1 object representing the local cache"""
 
     def __init__(
-        self, bot: Red, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, conn: APSWConnectionWrapper, module: Union["Audio", Module]
     ):
         self.bot = bot
         self.config = config

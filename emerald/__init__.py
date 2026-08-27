@@ -299,7 +299,7 @@ def _ensure_no_colorama():
             import colorama
             import colorama.initialise
         except ModuleNotFoundError:
-            # colorama is not Red's primary dependency so it might not be present
+            # colorama is not Emerald's primary dependency so it might not be present
             return
 
         colorama.deinit()
@@ -335,7 +335,7 @@ _warnings.filterwarnings("default", category=DeprecationWarning)
 # TODO: Rearrange cli flags here and use the value instead of this monkeypatch
 if not any(_re.match("^-(-debug|d+|-verbose|v+)$", i) for i in _sys.argv):
     # DEP-WARN
-    # Individual warnings - tracked in https://github.com/Cog-Creators/Red-DiscordBot/issues/3529
+    # Individual warnings - tracked in https://github.com/Cog-Creators/Emerald-DiscordBot/issues/3529
     # DeprecationWarning: an integer is required (got type float).  Implicit conversion to integers using __int__ is deprecated, and may be removed in a future version of Python.
     _warnings.filterwarnings("ignore", category=DeprecationWarning, module="importlib", lineno=219)
     # DeprecationWarning: The loop argument is deprecated since Python 3.8, and scheduled for removal in Python 3.10

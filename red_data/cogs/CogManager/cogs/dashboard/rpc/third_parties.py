@@ -4,8 +4,8 @@ import types
 import typing
 
 import discord
-from redbot.core import commands
-from redbot.core.i18n import (
+from emerald.core import commands
+from emerald.core.i18n import (
     get_locale_from_guild,
     set_contextual_locale,
     set_contextual_regional_format,
@@ -17,7 +17,7 @@ from .pagination import Pagination
 from .utils import rpc_check
 
 if typing.TYPE_CHECKING:
-    from redbot.core.bot import Red
+    from emerald.core.bot import Emerald
 
 
 def dashboard_page(
@@ -113,7 +113,7 @@ def dashboard_page(
 
 class DashboardRPC_ThirdParties:
     def __init__(self, cog: commands.Cog) -> None:
-        self.bot: Red = cog.bot
+        self.bot: Emerald = cog.bot
         self.cog: commands.Cog = cog
 
         self.third_parties: dict[

@@ -1,8 +1,8 @@
 import typing
 
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
 
 _: Translator = Translator("ConsoleLogs", __file__)
 
@@ -16,7 +16,7 @@ def dashboard_page(*args, **kwargs):
 
 
 class DashboardIntegration:
-    bot: Red
+    bot: Emerald
     tracebacks = []
 
     @commands.Cog.listener()

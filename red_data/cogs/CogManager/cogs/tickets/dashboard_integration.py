@@ -1,9 +1,9 @@
 import typing
 from pathlib import Path
 
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
 
 
 def dashboard_page(*args, **kwargs):
@@ -20,7 +20,7 @@ LEADERBOARD_SOURCE_PATH: Path = Path(__file__).parent / "leaderboard.html"
 
 
 class DashboardIntegration:
-    bot: Red
+    bot: Emerald
 
     @commands.Cog.listener()
     async def on_dashboard_cog_add(self, dashboard_cog: commands.Cog) -> None:

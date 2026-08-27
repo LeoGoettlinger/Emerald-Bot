@@ -9,9 +9,9 @@ import discord
 from fernet import Fernet
 
 from AAA3A_utils import Cog, Settings
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
 
 from .rpc import DashboardRPC
 
@@ -46,7 +46,7 @@ class ThirdPartyConverter(commands.Converter):
         return argument
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Dashboard(Cog):
     """Interact with your bot through a web Dashboard!
 
@@ -56,7 +56,7 @@ class Dashboard(Cog):
 
     __authors__: list[str] = ["AAA3A", "Neuro Assassin"]
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(
@@ -190,7 +190,7 @@ class Dashboard(Cog):
         _settings: dict[str, dict[str, typing.Any]] = {
             "all_in_one": {
                 "converter": bool,
-                "description": "Run the webserver in the bot process, without having to open another window. You have to install Red-Web-Dashboard in your bot venv with Pip and reload the cog.",
+                "description": "Run the webserver in the bot process, without having to open another window. You have to install Emerald-Web-Dashboard in your bot venv with Pip and reload the cog.",
                 "hidden": True,
                 "no_slash": True,
             },
@@ -368,13 +368,13 @@ class Dashboard(Cog):
         if (dashboard_url := getattr(ctx.bot, "dashboard_url", None)) is None:
             raise commands.UserFeedbackCheckFailure(
                 _(
-                    "Red-Web-Dashboard is not installed. Check <https://red-web-dashboard.readthedocs.io>.",
+                    "Emerald-Web-Dashboard is not installed. Check <https://red-web-dashboard.readthedocs.io>.",
                 ),
             )
         if not dashboard_url[1] and ctx.author.id not in ctx.bot.owner_ids:
             raise commands.UserFeedbackCheckFailure(_("You can't access the Dashboard."))
         embed: discord.Embed = discord.Embed(
-            title=_("Red-Web-Dashboard"),
+            title=_("Emerald-Web-Dashboard"),
             color=await ctx.embed_color(),
         )
         url = dashboard_url[0]

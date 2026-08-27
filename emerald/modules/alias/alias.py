@@ -6,17 +6,17 @@ from string import Formatter
 from typing import List, Literal
 
 import discord
-from redbot.core import Config, commands
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import box, pagify
-from redbot.core.utils.menus import menu
+from emerald.core import Config, commands
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import box, pagify
+from emerald.core.utils.menus import menu
 
-from redbot.core.bot import Red
+from emerald.core.bot import Emerald
 from .alias_entry import AliasEntry, AliasCache, ArgParseError
 
 _ = Translator("Alias", __file__)
 
-log = logging.getLogger("red.cogs.alias")
+log = logging.getLogger("emerald.cogs.alias")
 
 
 class _TrackingFormatter(Formatter):
@@ -30,7 +30,7 @@ class _TrackingFormatter(Formatter):
         return super().get_value(key, args, kwargs)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Alias(commands.Cog):
     """Create aliases for commands.
 
@@ -42,7 +42,7 @@ class Alias(commands.Cog):
     and append them to the stored alias.
     """
 
-    def __init__(self, bot: Red):
+    def __init__(self, bot: Emerald):
         super().__init__()
         self.bot = bot
         self.config = Config.get_conf(self, 8927348724)

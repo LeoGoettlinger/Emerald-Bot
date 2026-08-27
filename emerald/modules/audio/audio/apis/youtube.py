@@ -7,7 +7,7 @@ import aiohttp
 from red_commons.logging import getLogger
 
 from emerald.core import Config
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.commands import Module
 from emerald.core.i18n import Translator
 
@@ -16,7 +16,7 @@ from ..errors import YouTubeApiError
 if TYPE_CHECKING:
     from .. import Audio
 
-log = getLogger("red.modules.Audio.api.YouTube")
+log = getLogger("emerald.modules.Audio.api.YouTube")
 _ = Translator("Audio", Path(__file__))
 SEARCH_ENDPOINT = "https://www.googleapis.com/youtube/v3/search"
 
@@ -25,7 +25,7 @@ class YouTubeWrapper:
     """Wrapper for the YouTube Data API."""
 
     def __init__(
-        self, bot: Red, config: Config, session: aiohttp.ClientSession, module: Union["Audio", Module]
+        self, bot: Emerald, config: Config, session: aiohttp.ClientSession, module: Union["Audio", Module]
     ):
         self.bot = bot
         self.config = config

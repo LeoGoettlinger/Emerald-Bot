@@ -57,7 +57,7 @@ __all__ = (
     "can_user_react_in",
 )
 
-log = logging.getLogger("red.core.utils")
+log = logging.getLogger("emerald.core.utils")
 
 _T = TypeVar("_T")
 _S = TypeVar("_S")

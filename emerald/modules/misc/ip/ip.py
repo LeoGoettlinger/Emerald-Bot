@@ -2,7 +2,7 @@ import aiohttp
 
 from AAA3A_utils import Module, Settings
 from emerald.core import Config, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 
 from .dashboard_integration import DashboardIntegration
@@ -21,7 +21,7 @@ _: Translator = Translator("Ip", __file__)
 class Ip(DashboardIntegration, Module):
     """A module to get the ip address  of the bot's host machine!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.config: Config = Config.get_conf(

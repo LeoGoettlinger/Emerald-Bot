@@ -3,10 +3,10 @@ from unittest.mock import patch
 
 import discord
 
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_list, inline
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_list, inline
 
 from .utils import rpc_check
 
@@ -14,8 +14,8 @@ _: Translator = Translator("Dashboard", __file__)
 
 
 class FakeContext:
-    def __init__(self, bot: Red) -> None:
-        self.bot: Red = bot
+    def __init__(self, bot: Emerald) -> None:
+        self.bot: Emerald = bot
         self.contents: list[str] = []
 
     async def send(self, message: str, **kwargs) -> None:
@@ -74,7 +74,7 @@ class FakeContext:
 
 class DashboardRPC_CogManagement:
     def __init__(self, cog: commands.Cog) -> None:
-        self.bot: Red = cog.bot
+        self.bot: Emerald = cog.bot
         self.cog: commands.Cog = cog
 
         # Cogs.

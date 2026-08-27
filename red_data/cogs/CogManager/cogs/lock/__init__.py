@@ -25,7 +25,7 @@ SOFTWARE.
 import json
 from pathlib import Path
 
-from redbot.core.bot import Red
+from emerald.core.bot import Emerald
 
 from .lock import Lock
 
@@ -33,5 +33,5 @@ with open(Path(__file__).parent / "info.json") as fp:
     __red_end_user_data_statement__ = json.load(fp)["end_user_data_statement"]
 
 
-async def setup(bot: Red) -> None:
+async def setup(bot: Emerald) -> None:
     await bot.add_cog(Lock(bot))

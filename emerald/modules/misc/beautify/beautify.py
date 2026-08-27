@@ -5,7 +5,7 @@ from typing import Optional
 
 import discord
 from emerald.core import app_commands, commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 
 from .errors import JSONDecodeError, NoData
 from .utils import decode_json, get_data, send_output
@@ -38,7 +38,7 @@ class Beautify(commands.Module):
     __author__ = "@vexingvexed"
     __version__ = "1.1.3"
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         self.bot = bot
 
     def format_help_for_context(self, ctx: commands.Context) -> str:

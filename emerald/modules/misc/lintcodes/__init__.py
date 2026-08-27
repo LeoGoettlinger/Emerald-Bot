@@ -35,7 +35,7 @@ del AAA3A_utils
 #         "The needed utils to run the module has a lower version than the one supported by this version of the module. Please execute the command `[p]pipinstall --upgrade git+https://github.com/AAA3A-AAA3A/AAA3A_utils.git`. A restart of the bot isn't necessary."
 #     )
 
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.utils import get_end_user_data_statement
 
 from .lintcodes import LintCodes
@@ -43,6 +43,6 @@ from .lintcodes import LintCodes
 __red_end_user_data_statement__ = get_end_user_data_statement(file=__file__)
 
 
-async def setup(bot: Red) -> None:
+async def setup(bot: Emerald) -> None:
     module = LintCodes(bot)
     await bot.add_module(module)

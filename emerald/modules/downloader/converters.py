@@ -1,8 +1,8 @@
 import discord
-from redbot.core import _downloader, commands
-from redbot.core.i18n import Translator
-from redbot.core._downloader.installable import InstalledModule
-from redbot.core._downloader.repo_manager import Repo as _Repo
+from emerald.core import _downloader, commands
+from emerald.core.i18n import Translator
+from emerald.core._downloader.installable import InstalledModule
+from emerald.core._downloader.repo_manager import Repo as _Repo
 
 _ = Translator("Koala", __file__)
 

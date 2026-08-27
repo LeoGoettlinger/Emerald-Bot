@@ -76,8 +76,25 @@ def ensure_emerald():
     except ImportError:
         return False
 
+
+def ensure_instance():
+    from emerald.core.data_manager import config_file, load_existing_config, basic_config_default
+    from emerald.core.setup import save_config
+    import tempfile
+    config_file.parent.mkdir(parents=True, exist_ok=True)
+    config = load_existing_config() or {}
+    if "emerald" not in config:
+        print("[main.py] Erstelle Emerald-Instanz 'emerald' ...", flush=True)
+        default_dirs = dict(basic_config_default)
+        default_dirs["DATA_PATH"] = os.path.join(BASE, "emerald_data")
+        default_dirs["STORAGE_TYPE"] = "JSON"
+        default_dirs["STORAGE_DETAILS"] = {}
+        save_config("emerald", default_dirs)
+
 if not ensure_emerald():
     fail("Emerald Bot konnte nicht installiert werden.")
+
+ensure_instance()
 
 # -------------------------------------------------
 # TagScript-Fix
@@ -101,36 +118,16 @@ def dashboard_thread():
         except Exception:
             pass
 
-    log("Warte 30s auf Bot/RPC...")
+    log("Warte 30s auf Bot...")
     time.sleep(30)
 
     try:
-        from reddash.app.app import FlaskApp
-        log("FlaskApp importiert.")
+        from emerald.dashboard.app import start_dashboard_thread
+        log("Emerald Dashboard importiert, starte...")
+        start_dashboard_thread()
     except Exception as e:
         log(f"Import-Fehler: {type(e).__name__}: {e}")
         return
-
-    async def _run_all():
-        try:
-            app = FlaskApp(
-                cog=None,
-                host="0.0.0.0",
-                port=DASH_PORT,
-                rpc_port=6133,
-                interval=15,
-                dev=False
-            )
-            log("FlaskApp erstellt, starte create_app...")
-            await app.create_app()
-            log("create_app erfolgreich, starte run_app...")
-            await app.run_app()
-        except Exception as e:
-            import traceback
-            log(f"FEHLER: {type(e).__name__}: {e}")
-            log(traceback.format_exc())
-
-    asyncio.run(_run_all())
 
 t = threading.Thread(target=dashboard_thread, daemon=True, name="dashboard")
 t.start()
@@ -148,7 +145,7 @@ def start_bot():
     params = getattr(emerald_main, "params", None)
     names = {p.name for p in params} if params else None
 
-    argv = ["emerald"]
+    argv = ["emerald", "emerald"]
     def add(arg_name, flag, value=None):
         if names is None or arg_name in names:
             argv.append(flag)
@@ -164,17 +161,8 @@ def start_bot():
     if names is None or "owner" in names:
         add("owner", "--owner", OWNER_ID)
 
-    if CLIENT_ID:
-        add("client_id", "--client-id", CLIENT_ID)
-
-    if DASH_CLIENT_ID:
-        add("dash-client-id", "--dash-client-id", DASH_CLIENT_ID)
-
-    if DASH_CLIENT_SECRET:
-        add("dash-client-secret", "--dash-client-secret", DASH_CLIENT_SECRET)
-
     if GLOBAL_ADMIN_ID:
-        add("global-admin-id", "--global-admin-id", GLOBAL_ADMIN_ID)
+        add("global_admin_id", "--global-admin-id", GLOBAL_ADMIN_ID)
 
     masked = ["***" if a == TOKEN else a for a in argv]
     print("[main.py] Starte Bot:", " ".join(masked), flush=True)

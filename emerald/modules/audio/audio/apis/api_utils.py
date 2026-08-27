@@ -9,14 +9,14 @@ import discord
 import lavalink
 from red_commons.logging import getLogger
 
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator
 from emerald.core.utils.chat_formatting import humanize_list
 
 from ..errors import InvalidPlaylistScope, MissingAuthor, MissingGuild
 from ..utils import PlaylistScope
 
-log = getLogger("red.modules.Audio.api.utils")
+log = getLogger("emerald.modules.Audio.api.utils")
 _ = Translator("Audio", Path(__file__))
 
 
@@ -116,7 +116,7 @@ def standardize_scope(scope: str) -> str:
 
 
 def prepare_config_scope(
-    bot: Red,
+    bot: Emerald,
     scope,
     author: Union[discord.abc.User, int] = None,
     guild: Union[discord.Guild, int] = None,

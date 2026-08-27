@@ -4,7 +4,7 @@ import discord
 
 from AAA3A_utils import Module, ModulesUtils, Menu
 from emerald.core import commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 from emerald.core.utils.chat_formatting import box, humanize_list, pagify
 from emerald.core.utils.tunnel import Tunnel
@@ -124,7 +124,7 @@ class Webhook(Module):
 
     __authors__: list[str] = ["PhenoM4n4n", "AAA3A"]
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self.links_cache: dict[int, discord.Webhook] = {}

@@ -10,10 +10,10 @@ from red_commons.logging import getLogger
 
 from lavalink import NodeNotFound, PlayerNotFound
 
-from redbot.core import commands
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.chat_formatting import bold, escape
+from emerald.core import commands
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.chat_formatting import bold, escape
 
 from ...audio_dataclasses import _PARTIALLY_SUPPORTED_MUSIC_EXT, Query
 from ...errors import QueryUnauthorized, SpotifyFetchError, TrackEnqueueError
@@ -21,7 +21,7 @@ from ...utils import Notifier
 from ..abc import MixinMeta
 from ..cog_utils import CompositeMetaClass
 
-log = getLogger("red.cogs.Audio.cog.Utilities.player")
+log = getLogger("emerald.cogs.Audio.cog.Utilities.player")
 _ = Translator("Audio", Path(__file__))
 
 

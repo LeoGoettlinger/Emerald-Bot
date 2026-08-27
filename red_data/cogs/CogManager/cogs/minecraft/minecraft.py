@@ -10,10 +10,10 @@ import typing_extensions
 from mcstatus import JavaServer
 
 from AAA3A_utils import Cog, Loop, Menu
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import box, pagify
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import box, pagify
 
 # Credits:
 # General repo credits.
@@ -60,11 +60,11 @@ class MCPlayer:
             )
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Minecraft(Cog):
     """A cog to display informations about Minecraft Java users and servers, and notify for each change of a server!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self._session: aiohttp.ClientSession | None = None

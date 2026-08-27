@@ -209,7 +209,6 @@ from discord.ext.commands import (
     SoundboardSoundConverter as SoundboardSoundConverter,
     SoundboardSoundNotFound as SoundboardSoundNotFound,
     BadTimestampArgument as BadTimestampArgument,
-    Timestamp as Timestamp,
 )
 
 __all__ = (

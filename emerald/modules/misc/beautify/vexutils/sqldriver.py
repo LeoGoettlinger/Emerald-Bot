@@ -5,7 +5,7 @@ import sqlite3
 from asyncio.events import AbstractEventLoop
 from typing import Optional
 
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.data_manager import module_data_path
 
 # (comparisons from red config, mainly to make me feel like i didn't waste an evening)
@@ -26,12 +26,12 @@ except ImportError:
 class PandasSQLiteDriver:
     """An asynchronous SQLite driver for Pandas dataframes."""
 
-    def __init__(self, bot: Red, module_name: str, filename: str, table: str = "main_df") -> None:
+    def __init__(self, bot: Emerald, module_name: str, filename: str, table: str = "main_df") -> None:
         """Get a driver object for interacting with a table in the given module's datapath.
 
         Parameters
         ----------
-        bot : Red
+        bot : Emerald
             Bot object
         module_name : str
             Full module name, LikeThis

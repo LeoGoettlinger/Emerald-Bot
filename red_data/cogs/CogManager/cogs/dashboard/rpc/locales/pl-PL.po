@@ -22,8 +22,8 @@ msgid "{name} Dashboard"
 msgstr "{name} Pulpit nawigacyjny"
 
 #: dashboard\rpc\__init__.py:113
-msgid "Hello, welcome to the **Red-DiscordBot Dashboard** for {name}! {name} is based off the popular bot **Red-DiscordBot**, an open source, multifunctional bot. It has *tons of features* including moderation, audio, economy, fun and more! Here, you can control and interact with {name}'s settings. **So what are you waiting for? Invite it now!**"
-msgstr "Witamy w **Red-DiscordBot Dashboard** dla {name}! {name} jest oparty na popularnym bocie **Red-DiscordBot**, otwartym, wielofunkcyjnym bocie. Posiada *mnóstwo funkcji*, w tym moderację, audio, ekonomię, zabawę i wiele więcej! Tutaj możesz kontrolować i wchodzić w interakcje z ustawieniami {name}. **Na co więc czekasz? Zaproś go teraz!**."
+msgid "Hello, welcome to the **Emerald-Bot Dashboard** for {name}! {name} is based off the popular bot **Emerald-Bot**, an open source, multifunctional bot. It has *tons of features* including moderation, audio, economy, fun and more! Here, you can control and interact with {name}'s settings. **So what are you waiting for? Invite it now!**"
+msgstr "Witamy w **Emerald-Bot Dashboard** dla {name}! {name} jest oparty na popularnym bocie **Emerald-Bot**, otwartym, wielofunkcyjnym bocie. Posiada *mnóstwo funkcji*, w tym moderację, audio, ekonomię, zabawę i wiele więcej! Tutaj możesz kontrolować i wchodzić w interakcje z ustawieniami {name}. **Na co więc czekasz? Zaproś go teraz!**."
 
 #: dashboard\rpc\__init__.py:125
 msgid "Interactive Dashboard to control and interact with {name}."

@@ -6,10 +6,10 @@ from urllib.parse import quote_plus
 
 import discord
 
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_list
 
 _: Translator = Translator("Events", __file__)
 
@@ -18,7 +18,7 @@ def _asdict_inner(obj, dict_factory=dict):
     if _is_dataclass_instance(obj):
         result = []
         for f in fields(obj):
-            if isinstance(getattr(obj, f.name), (Red, commands.Cog)):
+            if isinstance(getattr(obj, f.name), (Emerald, commands.Cog)):
                 continue
             value = _asdict_inner(getattr(obj, f.name), dict_factory)
             result.append((f.name, value))
@@ -67,7 +67,7 @@ class Point:
 
 @dataclass
 class Team:
-    bot: Red
+    bot: Emerald
     cog: commands.Cog
 
     guild_id: int

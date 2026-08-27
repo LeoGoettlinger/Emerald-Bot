@@ -19,7 +19,7 @@ from ...errors import DatabaseError, TrackEnqueueError
 from ..abc import MixinMeta
 from ..module_utils import _SCHEMA_VERSION, CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Tasks.startup")
+log = getLogger("emerald.modules.Audio.module.Tasks.startup")
 _ = Translator("Audio", Path(__file__))
 
 

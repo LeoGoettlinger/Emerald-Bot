@@ -28,9 +28,9 @@ from typing import List, Optional, Union
 
 import discord
 import TagScriptEngine as tse
-from redbot.core import Config, commands
-from redbot.core.bot import Red
-from redbot.core.utils.chat_formatting import box, pagify
+from emerald.core import Config, commands
+from emerald.core.bot import Emerald
+from emerald.core.utils.chat_formatting import box, pagify
 
 from .http import (
     ApplicationCommandType,
@@ -40,7 +40,7 @@ from .http import (
     SlashOptionType,
 )
 
-log = logging.getLogger("red.phenom4n4n.slashtags.objects")
+log = logging.getLogger("emerald.phenom4n4n.slashtags.objects")
 
 __all__ = (
     "SlashOption",
@@ -290,7 +290,7 @@ class SlashTag:
         self.cog = cog
         self.http: SlashHTTP = cog.http
         self.config: Config = cog.config
-        self.bot: Red = cog.bot
+        self.bot: Emerald = cog.bot
         self.tagscript = tagscript
 
         self.command = command

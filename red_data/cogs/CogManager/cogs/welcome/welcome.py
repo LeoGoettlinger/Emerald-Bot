@@ -4,9 +4,9 @@ from typing import Literal, Optional
 import discord
 from discord.ext import tasks
 from red_commons.logging import getLogger
-from redbot.core import Config, checks, commands
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import humanize_list
+from emerald.core import Config, checks, commands
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import humanize_list
 
 from .events import Events
 from .menus import IMAGE_LINKS, BaseMenu, EventType, WelcomePages
@@ -55,10 +55,10 @@ default_settings = {
 }
 
 _ = Translator("Welcome", __file__)
-log = getLogger("red.trusty-cogs.Welcome")
+log = getLogger("emerald.trusty-cogs.Welcome")
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Welcome(Events, commands.Cog):
     """Welcomes new members and goodbye those who leave to the guild
     in the default channel rewritten for V3 from
@@ -207,7 +207,7 @@ class Welcome(Events, commands.Cog):
         `<set_to>` What to set the allowed mentions to either `True` or `False`.
         `[allowed...]` must be either `everyone`, `users`, or `roles` and can include more than one.
 
-        Note: This will only function on Red 3.4.0 or higher.
+        Note: This will only function on Emerald 3.4.0 or higher.
         """
         if not allowed:
             await ctx.send(_("You must provide either `users`, `roles` or `everyone`."))
@@ -465,7 +465,7 @@ class Welcome(Events, commands.Cog):
         `<set_to>` What to set the allowed mentions to either `True` or `False`.
         `[allowed...]` must be either `everyone`, `users`, or `roles` and can include more than one.
 
-        Note: This will only function on Red 3.4.0 or higher.
+        Note: This will only function on Emerald 3.4.0 or higher.
         """
         if not allowed:
             await ctx.send(_("You must provide either `users`, `roles` or `everyone`."))

@@ -6,10 +6,10 @@ from expr import EvaluatorError, evaluate
 from expr.builtin import pi, tau
 
 from AAA3A_utils import Cog, CogsUtils, Settings
-from redbot.core import Config, app_commands, commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.chat_formatting import box
+from emerald.core import Config, app_commands, commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.chat_formatting import box
 
 from .view import CalculatorView
 
@@ -24,11 +24,11 @@ from .view import CalculatorView
 _: Translator = Translator("Calculator", __file__)
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class Calculator(Cog):
     """A cog to do calculations from Discord with buttons!"""
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         # blocks: typing.List[block.Block] = [

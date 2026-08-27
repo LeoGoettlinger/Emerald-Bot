@@ -6,11 +6,11 @@ from typing import Final
 import urllib.parse
 import aiohttp
 import discord
-from redbot.core import commands
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator, cog_i18n
-from redbot.core.utils.menus import menu
-from redbot.core.utils.chat_formatting import (
+from emerald.core import commands
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator, module_i18n
+from emerald.core.utils.menus import menu
+from emerald.core.utils.chat_formatting import (
     bold,
     escape,
     italics,
@@ -44,7 +44,7 @@ class RPSParser:
 MAX_ROLL: Final[int] = 2**63 - 1
 
 
-@cog_i18n(_)
+@module_i18n(_)
 class General(commands.Cog):
     """General commands."""
 
@@ -74,7 +74,7 @@ class General(commands.Cog):
     ]
     _ = T_
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__()
         self.bot = bot
         self.stopwatches = {}

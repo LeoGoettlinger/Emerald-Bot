@@ -88,7 +88,7 @@ __all__ = (
 
 #: The following names are reserved for various reasons
 RESERVED_COMMAND_NAMES = (
-    "cancel",  # reserved due to use in ``redbot.core.utils.MessagePredicate``
+    "cancel",  # reserved due to use in ``emerald.core.utils.MessagePredicate``
 )
 
 _ = Translator("commands.commands", __file__)
@@ -276,7 +276,7 @@ class CogCommandMixin:
 
 
 class Command(CogCommandMixin, DPYCommand):
-    """Command class for Red.
+    """Command class for Emerald.
 
     This should not be created directly, and instead via the decorator.
 
@@ -329,7 +329,7 @@ class Command(CogCommandMixin, DPYCommand):
     def _ensure_assignment_on_copy(self, other):
         super()._ensure_assignment_on_copy(other)
 
-        # Red specific
+        # Emerald specific
         other.requires = self.requires
         other.ignore_optional_for_conversion = self.ignore_optional_for_conversion
         return other
@@ -640,10 +640,10 @@ class Command(CogCommandMixin, DPYCommand):
         The on_command_error event is still dispatched
         for commands with a dedicated error handler.
 
-        Red's global error handler will ignore commands with a registered error handler.
+        Emerald's global error handler will ignore commands with a registered error handler.
 
         To have red handle specific errors with the default behavior,
-        call ``Red.on_command_error`` with ``unhandled_by_cog`` set to True.
+        call ``Emerald.on_command_error`` with ``unhandled_by_cog`` set to True.
 
         Due to how discord.py wraps exceptions, the exception you are expecting here
         is likely in ``error.original`` despite that the normal event handler for bot
@@ -696,7 +696,7 @@ class Command(CogCommandMixin, DPYCommand):
 
 
 class GroupMixin(discord.ext.commands.GroupMixin):
-    """Mixin for `Group` and `Red` classes.
+    """Mixin for `Group` and `Emerald` classes.
 
     This class inherits from :class:`discord.ext.commands.GroupMixin`.
     """
@@ -780,7 +780,7 @@ class CogGroupMixin:
 
 
 class Group(GroupMixin, Command, CogGroupMixin, DPYGroup):
-    """Group command class for Red.
+    """Group command class for Emerald.
 
     This class inherits from `Command`, with :class:`GroupMixin` and
     `discord.ext.commands.Group` mixed in.
@@ -1020,7 +1020,7 @@ class CogMixin(CogGroupMixin, CogCommandMixin):
 
 class Cog(CogMixin, DPYCog, metaclass=DPYCogMeta):
     """
-    Red's Cog base class
+    Emerald's Cog base class
 
     This includes a metaclass from discord.py
 
@@ -1052,14 +1052,14 @@ class Cog(CogMixin, DPYCog, metaclass=DPYCogMeta):
 
 class GroupCog(Cog, DPYGroupCog):
     """
-    Red's Cog base class with app commands group as the base.
+    Emerald's Cog base class with app commands group as the base.
 
     This class inherits from `Cog` and `discord.ext.commands.GroupCog`
     """
 
 
 class HybridCommand(Command, DPYHybridCommand[_CogT, _P, _T]):
-    """HybridCommand class for Red.
+    """HybridCommand class for Emerald.
 
     This should not be created directly, and instead via the decorator.
 
@@ -1072,14 +1072,14 @@ class HybridCommand(Command, DPYHybridCommand[_CogT, _P, _T]):
 
 
 class HybridGroup(Group, DPYHybridGroup[_CogT, _P, _T]):
-    """HybridGroup command class for Red.
+    """HybridGroup command class for Emerald.
 
     This should not be created directly, and instead via the decorator.
 
     This class inherits from `Group` and `discord.ext.commands.HybridGroup`.
 
     .. note::
-        Red's HybridGroups differ from `discord.ext.commands.HybridGroup`
+        Emerald's HybridGroups differ from `discord.ext.commands.HybridGroup`
         by setting `discord.ext.commands.Group.invoke_without_command` to be `False` by default.
         If `discord.ext.commands.HybridGroup.fallback` is provided then
         `discord.ext.commands.Group.invoke_without_command` is

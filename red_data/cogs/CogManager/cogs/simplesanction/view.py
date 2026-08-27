@@ -4,9 +4,9 @@ import typing
 import discord
 
 from AAA3A_utils import CogsUtils
-from redbot.core import commands
-from redbot.core.commands.converter import parse_timedelta
-from redbot.core.i18n import Translator
+from emerald.core import commands
+from emerald.core.commands.converter import parse_timedelta
+from emerald.core.i18n import Translator
 
 from .constants import ACTIONS_DICT
 

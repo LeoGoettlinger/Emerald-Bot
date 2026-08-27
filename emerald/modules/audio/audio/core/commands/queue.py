@@ -25,7 +25,7 @@ from emerald.core.utils.predicates import ReactionPredicate
 from ..abc import MixinMeta
 from ..module_utils import CompositeMetaClass
 
-log = getLogger("red.modules.Audio.module.Commands.queue")
+log = getLogger("emerald.modules.Audio.module.Commands.queue")
 _ = Translator("Audio", Path(__file__))
 
 

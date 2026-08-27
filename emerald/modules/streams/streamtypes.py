@@ -13,8 +13,8 @@ import aiohttp
 import discord
 from dateutil.parser import parse as parse_time
 
-from redbot.core.i18n import Translator
-from redbot.core.utils.chat_formatting import humanize_number
+from emerald.core.i18n import Translator
+from emerald.core.utils.chat_formatting import humanize_number
 
 from .errors import (
     APIError,
@@ -43,7 +43,7 @@ KICK_CHANNELS_ENDPOINT = KICK_BASE_URL + "channels"
 
 _ = Translator("Streams", __file__)
 
-log = logging.getLogger("red.core.cogs.Streams")
+log = logging.getLogger("emerald.core.cogs.Streams")
 
 
 def rnd(url):

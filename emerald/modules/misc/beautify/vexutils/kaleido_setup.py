@@ -4,7 +4,7 @@ try:
 
     import logging
 
-    log = logging.getLogger("red.vex-utils")
+    log = logging.getLogger("emerald.vex-utils")
 
     async def kaleido_setup() -> bool:
         """

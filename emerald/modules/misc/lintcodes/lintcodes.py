@@ -5,7 +5,7 @@ import aiohttp
 
 from AAA3A_utils import Module
 from emerald.core import commands
-from emerald.core.bot import Red
+from emerald.core.bot import Emerald
 from emerald.core.i18n import Translator, module_i18n
 from emerald.core.utils.chat_formatting import box
 
@@ -32,7 +32,7 @@ class LintCodes(Module):
 
     __authors__: list[str] = ["rtk-rnjn", "AAA3A"]
 
-    def __init__(self, bot: Red) -> None:
+    def __init__(self, bot: Emerald) -> None:
         super().__init__(bot=bot)
 
         self._session: aiohttp.ClientSession | None = None

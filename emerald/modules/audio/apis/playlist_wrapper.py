@@ -7,11 +7,11 @@ from typing import List, MutableMapping, Optional
 
 from red_commons.logging import getLogger
 
-from redbot.core import Config
-from redbot.core.bot import Red
-from redbot.core.i18n import Translator
-from redbot.core.utils import AsyncIter
-from redbot.core.utils.dbtools import APSWConnectionWrapper
+from emerald.core import Config
+from emerald.core.bot import Emerald
+from emerald.core.i18n import Translator
+from emerald.core.utils import AsyncIter
+from emerald.core.utils.dbtools import APSWConnectionWrapper
 
 from ..sql_statements import (
     HANDLE_DISCORD_DATA_DELETION_QUERY,
@@ -34,12 +34,12 @@ from ..sql_statements import (
 from ..utils import PlaylistScope
 from .api_utils import PlaylistFetchResult
 
-log = getLogger("red.cogs.Audio.api.Playlists")
+log = getLogger("emerald.cogs.Audio.api.Playlists")
 _ = Translator("Audio", Path(__file__))
 
 
 class PlaylistWrapper:
-    def __init__(self, bot: Red, config: Config, conn: APSWConnectionWrapper):
+    def __init__(self, bot: Emerald, config: Config, conn: APSWConnectionWrapper):
         self.bot = bot
         self.database = conn
         self.config = config
