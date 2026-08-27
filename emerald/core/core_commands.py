@@ -55,16 +55,13 @@ from . import (
 
 
 def _is_owner_or_global_admin():
-    """Check that allows bot owners anywhere, or GLOBAL_ADMIN_ID only in DMs."""
+    """Check that allows bot owners anywhere, or the owner in DMs."""
     async def predicate(ctx):
         if await ctx.bot.is_owner(ctx.author):
             return True
         if ctx.guild is not None:
             return False
-        global_admin_id = await ctx.bot._config.global_admin_id()
-        if global_admin_id is None:
-            return False
-        return ctx.author.id == global_admin_id
+        return await ctx.bot.is_owner(ctx.author)
     return commands.check(predicate)
 from ._diagnoser import IssueDiagnoser
 from .utils import AsyncIter, can_user_send_messages_in

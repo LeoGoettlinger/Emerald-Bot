@@ -27,10 +27,7 @@ def init_global_checks(bot):
             return True
         if ctx.interaction is not None:
             return True
-        global_admin_id = await ctx.bot._config.global_admin_id()
-        if global_admin_id is None:
-            return False
-        return ctx.author.id == global_admin_id
+        return await ctx.bot.is_owner(ctx.author)
 
     @bot.check
     async def module_enabled_in_guild(ctx: commands.Context) -> bool:

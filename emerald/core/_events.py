@@ -170,10 +170,10 @@ def init_events(bot, cli_flags):
         except Exception:
             pass
 
-        global_admin_id = await bot._config.global_admin_id()
-        if global_admin_id:
+        owner_ids = bot.owner_ids or {bot.owner_id}
+        for owner_id in owner_ids:
             try:
-                user = bot.get_user(global_admin_id)
+                user = bot.get_user(owner_id)
                 if user:
                     dm_commands = []
                     for cmd in bot.commands:
@@ -184,9 +184,9 @@ def init_events(bot, cli_flags):
                     dm_msg += "\n".join(dm_commands[:20])
                     dm_msg += "\n\nPrefix: `!`"
                     await user.send(dm_msg)
-                    log.info("Sent startup DM to global admin %s", global_admin_id)
+                    log.info("Sent startup DM to owner %s", owner_id)
             except Exception as exc:
-                log.error("Failed to send startup DM to global admin.", exc_info=exc)
+                log.error("Failed to send startup DM to owner.", exc_info=exc)
 
         try:
             latest = await fetch_version_task

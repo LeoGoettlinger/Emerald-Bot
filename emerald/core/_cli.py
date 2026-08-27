@@ -305,11 +305,6 @@ def parse_cli_flags(args):
         ),
     )
     parser.add_argument(
-        "--global-admin-id",
-        type=int,
-        help="Discord user ID with global admin access (for DM admin commands).",
-    )
-    parser.add_argument(
         "--message-cache-size",
         type=message_cache_size_int,
         default=1000,

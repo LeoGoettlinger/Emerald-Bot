@@ -168,7 +168,6 @@ class Emerald(
             enabled_slash_commands={},
             enabled_user_commands={},
             enabled_message_commands={},
-            global_admin_id=None,
         )
 
         self._config.register_guild(
@@ -1228,6 +1227,13 @@ class Emerald(
 
         packages = OrderedDict()
 
+        current_packages = await self._config.packages()
+        if not current_packages:
+            for module_name in MODULES_ENABLED_BY_DEFAULT:
+                packages[module_name] = module_name
+            async with self._config.packages() as curr:
+                curr.update(packages)
+
         last_system_info = await self._config.last_system_info()
 
         last_python_prefix = last_system_info["python_prefix"]
@@ -1280,10 +1286,6 @@ class Emerald(
             if self._cli_flags.unload_cogs:
                 for package in self._cli_flags.unload_cogs:
                     packages.pop(package, None)
-
-            available = await self._cog_mgr.available_modules()
-            for mod in available:
-                packages.setdefault(mod, mod)
 
         system_changed = False
         machine = platform.machine()

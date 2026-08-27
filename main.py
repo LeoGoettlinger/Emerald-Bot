@@ -32,7 +32,6 @@ OWNER_ID = os.environ.get("OWNER_ID", "")
 CLIENT_ID = os.environ.get("CLIENT_ID", "")
 DASH_CLIENT_ID = os.environ.get("DASH_CLIENT_ID", "")
 DASH_CLIENT_SECRET = os.environ.get("DASH_CLIENT_SECRET", "")
-GLOBAL_ADMIN_ID = os.environ.get("GLOBAL_ADMIN_ID", "")
 DASH_PORT = int(os.environ.get("DASH_PORT", "2504"))
 
 def add_local_paths():
@@ -160,9 +159,6 @@ def start_bot():
 
     if names is None or "owner" in names:
         add("owner", "--owner", OWNER_ID)
-
-    if GLOBAL_ADMIN_ID:
-        add("global_admin_id", "--global-admin-id", GLOBAL_ADMIN_ID)
 
     masked = ["***" if a == TOKEN else a for a in argv]
     print("[main.py] Starte Bot:", " ".join(masked), flush=True)

@@ -16,7 +16,7 @@ _ = Translator(__name__, __file__)
 
 
 def is_owner_or_global_admin():
-    """Check that allows bot owners anywhere, or GLOBAL_ADMIN_ID only in DMs."""
+    """Check that allows bot owners anywhere, or the owner in DMs."""
     from discord.ext.commands import check
 
     async def predicate(ctx):
@@ -24,10 +24,7 @@ def is_owner_or_global_admin():
             return True
         if ctx.guild is not None:
             return False
-        global_admin_id = await ctx.bot._config.global_admin_id()
-        if global_admin_id is None:
-            return False
-        return ctx.author.id == global_admin_id
+        return await ctx.bot.is_owner(ctx.author)
 
     return check(predicate)
 
