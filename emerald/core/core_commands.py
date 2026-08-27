@@ -52,6 +52,20 @@ from . import (
     modlog,
     _downloader,
 )
+
+
+def _is_owner_or_global_admin():
+    """Check that allows bot owners anywhere, or GLOBAL_ADMIN_ID only in DMs."""
+    async def predicate(ctx):
+        if await ctx.bot.is_owner(ctx.author):
+            return True
+        if ctx.guild is not None:
+            return False
+        global_admin_id = await ctx.bot._config.global_admin_id()
+        if global_admin_id is None:
+            return False
+        return ctx.author.id == global_admin_id
+    return commands.check(predicate)
 from ._diagnoser import IssueDiagnoser
 from .utils import AsyncIter, can_user_send_messages_in
 from .utils._internal_utils import fetch_latest_emerald_version
@@ -1959,11 +1973,12 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
     # TODO: Guild owner permissions for guild scope slash commands and syncing?
     @commands.group()
-    @commands.is_owner()
+    @_is_owner_or_global_admin()
     async def slash(self, ctx: commands.Context):
         """Base command for managing what application commands are able to be used on [botname]."""
 
     @slash.command(name="enable")
+    @_is_owner_or_global_admin()
     async def slash_enable(
         self,
         ctx: commands.Context,
@@ -2029,6 +2044,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         )
 
     @slash.command(name="disable")
+    @_is_owner_or_global_admin()
     async def slash_disable(
         self,
         ctx: commands.Context,
@@ -2085,6 +2101,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
     @slash.command(name="enablecog", require_var_positional=True)
     @commands.max_concurrency(1, wait=True)
+    @_is_owner_or_global_admin()
     async def slash_enablecog(self, ctx: commands.Context, *cog_names: str):
         """Marks all application commands in a cog as being enabled, allowing them to be added to the bot.
 
@@ -2201,6 +2218,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             await ctx.send(page)
 
     @slash.command(name="disablecog", require_var_positional=True)
+    @_is_owner_or_global_admin()
     async def slash_disablecog(self, ctx: commands.Context, *cog_names: str):
         """Marks all application commands in a cog as being disabled, preventing them from being added to the bot.
 
@@ -2260,6 +2278,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
             await ctx.send(page)
 
     @slash.command(name="list")
+    @_is_owner_or_global_admin()
     async def slash_list(self, ctx: commands.Context):
         """List the slash commands the bot can see, and whether or not they are enabled.
 
@@ -2381,6 +2400,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
 
     @slash.command(name="sync")
     @commands.cooldown(1, 60)
+    @_is_owner_or_global_admin()
     async def slash_sync(self, ctx: commands.Context, guild: discord.Guild = None):
         """Syncs the slash settings to discord.
 
@@ -2435,7 +2455,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         )
 
     @commands.command(name="shutdown")
-    @commands.is_owner()
+    @_is_owner_or_global_admin()
     async def _shutdown(self, ctx: commands.Context, silently: bool = False):
         """Shuts down the bot.
 
@@ -2458,7 +2478,7 @@ class Core(commands.commands._RuleDropper, commands.Cog, CoreLogic):
         await ctx.bot.shutdown()
 
     @commands.command(name="restart")
-    @commands.is_owner()
+    @_is_owner_or_global_admin()
     async def _restart(self, ctx: commands.Context, silently: bool = False):
         """Attempts to restart [botname].
 
