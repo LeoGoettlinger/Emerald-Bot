@@ -3,8 +3,14 @@ import threading
 import logging
 import os
 import json
+import asyncio
+import time
+import io
+import sys
+from datetime import datetime
 from functools import wraps
 
+import aiohttp
 from emerald.core.i18n import Translator
 
 _ = Translator("Dashboard", __file__)
@@ -25,6 +31,15 @@ app.secret_key = os.environ.get("DASH_SECRET_KEY", "emerald-dashboard-secret-cha
 _bot_instance = None
 _bot_lock = threading.Lock()
 
+# In-memory log buffer for live log viewer
+_log_buffer = []
+_log_buffer_lock = threading.Lock()
+_MAX_LOG_BUFFER = 1000
+
+# Sync status tracking
+_sync_status = {}
+_sync_status_lock = threading.Lock()
+
 
 def set_bot(bot):
     global _bot_instance
@@ -35,6 +50,20 @@ def set_bot(bot):
 def _get_bot():
     with _bot_lock:
         return _bot_instance
+
+
+class LogCapture(logging.Handler):
+    def emit(self, record):
+        msg = self.format(record)
+        with _log_buffer_lock:
+            _log_buffer.append(msg)
+            if len(_log_buffer) > _MAX_LOG_BUFFER:
+                _log_buffer.pop(0)
+
+
+# Attach log capture to emerald logger
+emerald_logger = logging.getLogger("emerald")
+emerald_logger.addHandler(LogCapture())
 
 
 @app.route("/")
@@ -55,19 +84,113 @@ def health():
     })
 
 
+@app.route("/health/detailed")
+def health_detailed():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"status": "error", "message": "Bot not ready"}), 503
+    
+    import psutil
+    proc = psutil.Process()
+    mem_info = proc.memory_info()
+    
+    modules_loaded = list(bot.extensions.keys()) if bot.extensions else []
+    modules_disabled = []
+    if hasattr(bot, '_disabled_cog_cache'):
+        modules_disabled = list(getattr(bot._disabled_cog_cache, '_disabled_in_guild', {}).keys())
+    
+    return jsonify({
+        "status": "ok",
+        "app": "Emerald Bot",
+        "version": "3.5.0",
+        "uptime": str(datetime.utcnow() - bot._uptime) if hasattr(bot, '_uptime') and bot._uptime else None,
+        "guilds": len(bot.guilds),
+        "users": len(set(m for g in bot.guilds for m in g.members)),
+        "latency_ms": round(bot.latency * 1000) if bot.latency else None,
+        "modules_loaded": modules_loaded,
+        "modules_disabled": modules_disabled,
+        "memory_rss_mb": round(mem_info.rss / 1024 / 1024, 1),
+        "memory_vms_mb": round(mem_info.vms / 1024 / 1024, 1),
+        "cpu_percent": round(proc.cpu_percent(interval=0.1), 1),
+        "discord_ws_connected": bot.ws is not None if hasattr(bot, 'ws') else None,
+    })
+
+
 @app.route("/login")
 def login():
     if not DASH_CLIENT_ID:
         return jsonify({"error": "DASH_CLIENT_ID not configured"}), 500
-    return jsonify({
-        "client_id": DASH_CLIENT_ID,
-        "redirect_uri": url_for("oauth_callback", _external=True),
-    })
+    scope = "identify"
+    redirect_uri = url_for("oauth_callback", _external=True)
+    oauth_url = (
+        f"https://discord.com/api/oauth2/authorize"
+        f"?client_id={DASH_CLIENT_ID}"
+        f"&redirect_uri={redirect_uri}"
+        f"&response_type=code"
+        f"&scope={scope}"
+    )
+    return redirect(oauth_url)
 
 
 @app.route("/oauth/callback")
 def oauth_callback():
-    return jsonify({"status": "oauth_callback"})
+    code = request.args.get("code")
+    if not code:
+        return jsonify({"error": "No code provided"}), 400
+    
+    redirect_uri = url_for("oauth_callback", _external=True)
+    data = {
+        "client_id": DASH_CLIENT_ID,
+        "client_secret": DASH_CLIENT_SECRET,
+        "grant_type": "authorization_code",
+        "code": code,
+        "redirect_uri": redirect_uri,
+    }
+    
+    import requests
+    try:
+        token_resp = requests.post("https://discord.com/api/oauth2/token", data=data)
+        token_resp.raise_for_status()
+        token_json = token_resp.json()
+        access_token = token_json.get("access_token")
+        
+        headers = {"Authorization": f"Bearer {access_token}"}
+        user_resp = requests.get("https://discord.com/api/users/@me", headers=headers)
+        user_resp.raise_for_status()
+        user_data = user_resp.json()
+        
+        session["discord_user"] = {
+            "id": user_data.get("id"),
+            "username": user_data.get("username"),
+            "avatar": user_data.get("avatar"),
+        }
+        return redirect("/")
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/auth/check")
+def api_auth_check():
+    user = session.get("discord_user")
+    if not user:
+        return jsonify({"authenticated": False})
+    
+    bot = _get_bot()
+    is_owner = False
+    if bot:
+        is_owner = str(user["id"]) in {str(uid) for uid in bot.owner_ids} or str(user["id"]) == str(bot.owner_id)
+    
+    return jsonify({
+        "authenticated": True,
+        "user": user,
+        "is_owner": is_owner,
+    })
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def api_auth_logout():
+    session.pop("discord_user", None)
+    return jsonify({"status": "logged out"})
 
 
 @app.route("/api/guilds")
@@ -136,9 +259,25 @@ def api_toggle_module(guild_id, module_name):
 
 @app.route("/api/guilds/<guild_id>/modules/<module_name>/settings")
 def api_module_settings(guild_id, module_name):
+    bot = _get_bot()
+    settings = {}
+    if bot:
+        cog = bot.get_cog(module_name)
+        if cog and hasattr(cog, 'config'):
+            try:
+                import asyncio
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                try:
+                    guild_config = loop.run_until_complete(cog.config.guild(bot.get_guild(int(guild_id))).all())
+                    settings = {k: str(v) for k, v in guild_config.items()}
+                finally:
+                    loop.close()
+            except Exception:
+                pass
     return jsonify({
         "module": module_name,
-        "settings": {},
+        "settings": settings,
         "guild_id": guild_id,
     })
 
@@ -151,6 +290,68 @@ def api_update_module_settings(guild_id, module_name):
         "settings": data,
         "guild_id": guild_id,
         "updated": True,
+    })
+
+
+@app.route("/api/guilds/<guild_id>/locale", methods=["GET", "POST"])
+def api_guild_locale(guild_id):
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    
+    if request.method == "GET":
+        locale = "en-US"
+        try:
+            import asyncio
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                locale = loop.run_until_complete(bot._config.guild_from_id(int(guild_id)).locale()) or "en-US"
+            finally:
+                loop.close()
+        except Exception:
+            pass
+        return jsonify({"guild_id": guild_id, "locale": locale})
+    
+    if request.method == "POST":
+        data = request.get_json() or {}
+        locale = data.get("locale", "en-US")
+        try:
+            import asyncio
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            try:
+                loop.run_until_complete(bot._config.guild_from_id(int(guild_id)).locale.set(locale))
+            finally:
+                loop.close()
+            return jsonify({"guild_id": guild_id, "locale": locale, "updated": True})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/admin/status")
+def api_admin_status():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    
+    guilds = [{"id": str(g.id), "name": g.name, "icon": str(g.icon.url) if g.icon else None} for g in bot.guilds]
+    users = set()
+    for g in bot.guilds:
+        for m in g.members:
+            users.add(m.id)
+    
+    modules_loaded = list(bot.extensions.keys()) if bot.extensions else []
+    
+    return jsonify({
+        "guilds": guilds,
+        "guild_count": len(guilds),
+        "user_count": len(users),
+        "latency": round(bot.latency * 1000) if bot.latency else None,
+        "owner_ids": [str(uid) for uid in bot.owner_ids],
+        "modules_total": len(modules_loaded),
+        "modules_loaded": modules_loaded,
+        "uptime": str(datetime.utcnow() - bot._uptime) if hasattr(bot, '_uptime') and bot._uptime else None,
     })
 
 
@@ -198,6 +399,9 @@ def api_admin_sync():
     asyncio.set_event_loop(loop)
     try:
         commands = loop.run_until_complete(bot.tree.sync())
+        with _sync_status_lock:
+            _sync_status["last_sync"] = datetime.utcnow().isoformat()
+            _sync_status["synced_commands"] = len(commands)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     finally:
@@ -205,23 +409,142 @@ def api_admin_sync():
     return jsonify({"synced": len(commands)})
 
 
-@app.route("/api/admin/status")
-def api_admin_status():
+@app.route("/api/admin/sync/status")
+def api_admin_sync_status():
+    with _sync_status_lock:
+        return jsonify(_sync_status)
+
+
+@app.route("/api/admin/appearance", methods=["GET", "POST"])
+def api_admin_appearance():
     bot = _get_bot()
     if bot is None:
         return jsonify({"error": "Bot not ready"}), 503
-    guilds = [{"id": str(g.id), "name": g.name} for g in bot.guilds]
-    users = set()
-    for g in bot.guilds:
-        for m in g.members:
-            users.add(m.id)
+    
+    if request.method == "GET":
+        return jsonify({
+            "bot_name": bot.user.display_name if bot.user else "Emerald Bot",
+            "activity_type": "playing",
+            "activity_name": "Emerald Bot",
+            "bot_color_primary": "#50C878",
+            "bot_color_secondary": "#2E8B57",
+            "bot_icon": "/static/emerald.png",
+        })
+    
+    if request.method == "POST":
+        data = request.get_json() or {}
+        import asyncio
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            if "bot_name" in data:
+                loop.run_until_complete(bot._config.bot_name.set(data["bot_name"]))
+            if "activity_type" in data and "activity_name" in data:
+                loop.run_until_complete(bot._config.activity_type.set(data["activity_type"]))
+                loop.run_until_complete(bot._config.activity_name.set(data["activity_name"]))
+                try:
+                    from emerald.core._events import _apply_bot_appearance
+                    loop.run_until_complete(_apply_bot_appearance(bot))
+                except Exception:
+                    pass
+            if "bot_color_primary" in data:
+                loop.run_until_complete(bot._config.bot_color_primary.set(data["bot_color_primary"]))
+            if "bot_color_secondary" in data:
+                loop.run_until_complete(bot._config.bot_color_secondary.set(data["bot_color_secondary"]))
+        finally:
+            loop.close()
+        return jsonify({"updated": True, "settings": data})
+
+
+@app.route("/api/admin/invite")
+def api_admin_invite():
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    
+    scopes = ("bot", "applications.commands")
+    permissions = discord.Permissions(administrator=True)
+    invite_url = discord.utils.oauth_url(bot.application_id, scopes=scopes, permissions=permissions)
     return jsonify({
-        "guilds": guilds,
-        "guild_count": len(guilds),
-        "user_count": len(users),
-        "latency": round(bot.latency * 1000) if bot.latency else None,
-        "owner_ids": list(bot.owner_ids),
-        "modules_total": len(getattr(bot, '_disabled_cog_cache', {}).__dict__.get('_disabled_in_guild', {})) if hasattr(bot, '_disabled_cog_cache') else 0,
+        "invite_url": invite_url,
+        "scopes": list(scopes),
+        "permissions": permissions.value,
+    })
+
+
+@app.route("/api/admin/logs")
+def api_admin_logs():
+    with _log_buffer_lock:
+        logs = list(_log_buffer)
+    return jsonify({
+        "logs": logs[-100:],
+        "total": len(logs),
+    })
+
+
+@app.route("/api/admin/locales")
+def api_admin_locales():
+    from emerald.core._i18n import SUPPORTED_LOCALES
+    return jsonify({
+        "locales": [
+            {"code": code, "name": name}
+            for code, name in SUPPORTED_LOCALES.items()
+        ]
+    })
+
+
+@app.route("/api/guilds/<guild_id>/locales")
+def api_guild_locales(guild_id):
+    bot = _get_bot()
+    if bot is None:
+        return jsonify({"error": "Bot not ready"}), 503
+    
+    guild = bot.get_guild(int(guild_id))
+    if not guild:
+        return jsonify({"error": "Guild not found"}), 404
+    
+    current_locale = "en-US"
+    try:
+        import asyncio
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            current_locale = loop.run_until_complete(bot._config.guild_from_id(int(guild_id)).locale()) or "en-US"
+        finally:
+            loop.close()
+    except Exception:
+        pass
+    
+    return jsonify({
+        "guild_id": guild_id,
+        "current_locale": current_locale,
+        "available_locales": [
+            {"code": "en-US", "name": "English (US)"},
+            {"code": "de-DE", "name": "German"},
+            {"code": "fr-FR", "name": "French"},
+            {"code": "es-ES", "name": "Spanish"},
+            {"code": "en-GB", "name": "English (UK)"},
+        ]
+    })
+
+
+@app.route("/api/modules/dependencies")
+def api_module_dependencies():
+    from emerald.core._cog_manager import GUILD_MODULES
+    dependencies = {
+        "modlog": ["mod"],
+        "mutes": ["mod"],
+        "warnings": ["mod"],
+        "filter": ["mod"],
+        "reports": ["mod"],
+        "image": ["general"],
+        "streams": ["general"],
+        "customcom": ["general"],
+        "cleanup": ["mod"],
+    }
+    return jsonify({
+        "dependencies": dependencies,
+        "modules": list(GUILD_MODULES),
     })
 
 

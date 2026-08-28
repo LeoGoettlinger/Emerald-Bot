@@ -53,6 +53,32 @@ ______         _           ______ _                       _  ______       _
 _ = Translator(__name__, __file__)
 
 
+async def _apply_bot_appearance(bot):
+    """Apply saved bot appearance settings on startup."""
+    bot_name = await bot._config.bot_name()
+    activity_type = await bot._config.activity_type()
+    activity_name = await bot._config.activity_name()
+    
+    if activity_type and activity_name:
+        try:
+            activity_type_map = {
+                "playing": discord.ActivityType.playing,
+                "streaming": discord.ActivityType.streaming,
+                "listening": discord.ActivityType.listening,
+                "watching": discord.ActivityType.watching,
+                "competing": discord.ActivityType.competing,
+                "custom": discord.ActivityType.custom,
+            }
+            atype = activity_type_map.get(activity_type, discord.ActivityType.playing)
+            if activity_type == "streaming":
+                activity = discord.Streaming(name=activity_name, url="https://www.twitch.tv/emeraldbot")
+            else:
+                activity = discord.Activity(name=activity_name, type=atype)
+            await bot.change_presence(activity=activity)
+        except Exception as exc:
+            log.error("Failed to set bot activity", exc_info=exc)
+
+
 def get_outdated_red_messages(pypi_version: str) -> Tuple[str, str]:
     outdated_red_message = _(
         "Your Emerald instance is out of date! {} is the current version, however you are using {}!"
@@ -169,6 +195,11 @@ def init_events(bot, cli_flags):
             set_bot(bot)
         except Exception:
             pass
+
+        try:
+            await _apply_bot_appearance(bot)
+        except Exception as exc:
+            log.error("Failed to apply bot appearance", exc_info=exc)
 
         owner_ids = bot.owner_ids or {bot.owner_id}
         for owner_id in owner_ids:

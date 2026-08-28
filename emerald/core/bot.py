@@ -168,6 +168,12 @@ class Emerald(
             enabled_slash_commands={},
             enabled_user_commands={},
             enabled_message_commands={},
+            bot_name="Emerald Bot",
+            bot_icon="/static/emerald.png",
+            bot_color_primary="#50C878",
+            bot_color_secondary="#2E8B57",
+            activity_type="playing",
+            activity_name="Emerald Bot",
         )
 
         self._config.register_guild(

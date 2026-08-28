@@ -49,6 +49,11 @@
             font-size: 0.8rem;
             font-weight: bold;
         }
+        .navbar .auth-section {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -72,10 +77,8 @@
         .section-header .icon {
             font-size: 1.5rem;
         }
-        .section-header.system { border-bottom-color: var(--system); }
         .section-header.guild { border-bottom-color: var(--guild); }
         .section-header.admin { border-bottom-color: var(--admin); }
-        .section-header.system .icon { color: var(--system); }
         .section-header.guild .icon { color: var(--guild); }
         .section-header.admin .icon { color: var(--admin); }
         .modules-grid {
@@ -231,98 +234,283 @@
             margin-top: 3rem;
         }
         .hidden { display: none !important; }
+        .guild-selector {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            min-width: 250px;
+        }
+        .log-viewer {
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #0f0;
+        }
+        .log-entry {
+            padding: 0.2rem 0;
+            border-bottom: 1px solid #111;
+        }
+        .log-time {
+            color: #888;
+        }
+        .log-level-info { color: #0f0; }
+        .log-level-warning { color: #ffaa00; }
+        .log-level-error { color: #ff5555; }
+        .log-level-critical { color: #ff0000; }
+        .invite-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            word-break: break-all;
+            font-family: monospace;
+            color: var(--emerald);
+        }
+        .tab-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .tab-nav button {
+            background: none;
+            border: none;
+            color: var(--muted);
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-nav button.active {
+            color: var(--emerald);
+            border-bottom-color: var(--emerald);
+        }
+        .tab-nav button:hover {
+            color: var(--text);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .color-preview {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <h1>💎 Emerald Bot</h1>
-        <span class="badge">Dashboard</span>
+        <div class="auth-section">
+            <span class="badge" id="user-badge">Guest</span>
+            <button class="btn" id="auth-button" onclick="authAction()">Login</button>
+        </div>
     </nav>
 
     <div class="container">
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="number" id="stat-servers">-</div>
-                <div class="label">Servers</div>
+        <div class="tab-nav">
+            <button class="active" onclick="showTab('modules')">🧩 Modules</button>
+            <button class="hidden" id="admin-tab" onclick="showTab('admin')">🔐 Admin</button>
+        </div>
+
+        <div id="tab-modules" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number" id="stat-servers">-</div>
+                    <div class="label">Servers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="stat-users">-</div>
+                    <div class="label">Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="stat-modules">-</div>
+                    <div class="label">Modules</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="stat-uptime">-</div>
+                    <div class="label">Uptime</div>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="number" id="stat-users">-</div>
-                <div class="label">Users</div>
-            </div>
-            <div class="stat-card">
-                <div class="number" id="stat-modules">-</div>
-                <div class="label">Modules</div>
-            </div>
-            <div class="stat-card">
-                <div class="number" id="stat-uptime">-</div>
-                <div class="label">Uptime</div>
+
+            <div class="section">
+                <div class="section-header guild">
+                    <span class="icon">🧩</span>
+                    <div>
+                        <h2>Guild Modules</h2>
+                        <p style="color: var(--muted); font-size: 0.85rem;">Toggle modules per guild. Disabled by default in new guilds.</p>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="color: var(--muted); margin-right: 0.5rem;">Select Guild:</label>
+                    <select class="guild-selector" id="guild-select" onchange="loadGuildModules(this.value)">
+                        <option value="">Loading...</option>
+                    </select>
+                    <button class="btn" style="margin-left: 1rem;" onclick="loadGuildModules(document.getElementById('guild-select').value)">Refresh</button>
+                </div>
+                <div class="modules-grid" id="guild-modules">
+                    <p style="color: var(--muted);">Loading...</p>
+                </div>
             </div>
         </div>
 
-        <div class="section">
-            <div class="section-header guild">
-                <span class="icon">🧩</span>
-                <div>
-                    <h2>Guild Modules</h2>
-                    <p style="color: var(--muted); font-size: 0.85rem;">Toggle modules per guild. Disabled by default in new guilds.</p>
+        <div id="tab-admin" class="tab-content">
+            <div class="section">
+                <div class="section-header admin">
+                    <span class="icon">🔐</span>
+                    <div>
+                        <h2>Owner Admin Panel</h2>
+                        <p style="color: var(--muted); font-size: 0.85rem;">Global controls - only visible to bot owner</p>
+                    </div>
                 </div>
-            </div>
-            <div class="modules-grid" id="guild-modules">
-                <p style="color: var(--muted);">Loading...</p>
-            </div>
-        </div>
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>⚡ Bot Control</h3>
+                        <div class="info-row">
+                            <span class="info-label">Status</span>
+                            <span class="info-value" id="admin-status">Running</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Latency</span>
+                            <span class="info-value" id="admin-latency">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Guilds</span>
+                            <span class="info-value" id="admin-guilds">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Users</span>
+                            <span class="info-value" id="admin-users">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Uptime</span>
+                            <span class="info-value" id="admin-uptime">-</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-warning" onclick="adminAction('restart')">🔄 Restart</button>
+                            <button class="btn btn-danger" onclick="adminAction('shutdown')">⏹️ Shutdown</button>
+                            <button class="btn" onclick="adminAction('sync')">🔄 Sync Slash</button>
+                        </div>
+                    </div>
 
-        <div class="section hidden" id="admin-section">
-            <div class="section-header admin">
-                <span class="icon">🔐</span>
-                <div>
-                    <h2>Owner Admin Panel</h2>
-                    <p style="color: var(--muted); font-size: 0.85rem;">Global controls - only visible to bot owner</p>
-                </div>
-            </div>
-            <div class="admin-grid">
-                <div class="admin-card">
-                    <h3>⚡ Bot Control</h3>
-                    <div class="info-row">
-                        <span class="info-label">Status</span>
-                        <span class="info-value" id="admin-status">Running</span>
+                    <div class="admin-card">
+                        <h3>🎨 Bot Appearance</h3>
+                        <div class="info-row">
+                            <span class="info-label">Name</span>
+                            <input type="text" id="bot-name" value="Emerald Bot" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.25rem 0.5rem;border-radius:4px;width:150px;">
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Primary Color</span>
+                            <input type="color" id="bot-color-primary" value="#50C878" style="width:50px;height:30px;border:none;background:none;cursor:pointer;">
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Secondary Color</span>
+                            <input type="color" id="bot-color-secondary" value="#2E8B57" style="width:50px;height:30px;border:none;background:none;cursor:pointer;">
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Activity Type</span>
+                            <select id="activity-type" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.25rem;">
+                                <option value="playing">Playing</option>
+                                <option value="streaming">Streaming</option>
+                                <option value="listening">Listening</option>
+                                <option value="watching">Watching</option>
+                                <option value="competing">Competing</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Activity Name</span>
+                            <input type="text" id="activity-name" value="Emerald Bot" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.25rem 0.5rem;border-radius:4px;width:150px;">
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn" onclick="saveAppearance()">💾 Save Appearance</button>
+                            <button class="btn btn-warning" onclick="resetAppearance()">🔄 Reset</button>
+                        </div>
+                        <div class="color-preview">
+                            <div class="color-swatch" id="color-primary-preview" style="background:#50C878;"></div>
+                            <div class="color-swatch" id="color-secondary-preview" style="background:#2E8B57;"></div>
+                        </div>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Latency</span>
-                        <span class="info-value" id="admin-latency">-</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Guilds</span>
-                        <span class="info-value" id="admin-guilds">-</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Users</span>
-                        <span class="info-value" id="admin-users">-</span>
-                    </div>
-                    <div class="btn-group">
-                        <button class="btn btn-warning" onclick="adminAction('restart')">🔄 Restart</button>
-                        <button class="btn btn-danger" onclick="adminAction('shutdown')">⏹️ Shutdown</button>
-                        <button class="btn" onclick="adminAction('sync')">🔄 Sync Slash</button>
-                    </div>
-                </div>
 
-                <div class="admin-card">
-                    <h3>📊 Module Overview</h3>
-                    <div class="info-row">
-                        <span class="info-label">Total Modules</span>
-                        <span class="info-value" id="admin-total-modules">-</span>
+                    <div class="admin-card">
+                        <h3>🔗 Invite Link</h3>
+                        <div class="invite-box" id="invite-url">Loading...</div>
+                        <div class="btn-group">
+                            <button class="btn" onclick="copyInvite()">📋 Copy</button>
+                            <button class="btn" onclick="refreshInvite()">🔄 Refresh</button>
+                        </div>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">System Modules</span>
-                        <span class="info-value" id="admin-system-modules">0</span>
+
+                    <div class="admin-card">
+                        <h3>📊 Module Overview</h3>
+                        <div class="info-row">
+                            <span class="info-label">Total Modules</span>
+                            <span class="info-value" id="admin-total-modules">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Modules Loaded</span>
+                            <span class="info-value" id="admin-modules-loaded">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sync Status</span>
+                            <span class="info-value" id="admin-sync-status">-</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn" onclick="loadSyncStatus()">🔄 Check Sync</button>
+                        </div>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Guild Modules</span>
-                        <span class="info-value" id="admin-guild-modules">0</span>
+
+                    <div class="admin-card">
+                        <h3>🏥 Health Check</h3>
+                        <div class="info-row">
+                            <span class="info-label">Status</span>
+                            <span class="info-value" id="health-status">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Memory (RSS)</span>
+                            <span class="info-value" id="health-memory">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">CPU</span>
+                            <span class="info-value" id="health-cpu">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Latency</span>
+                            <span class="info-value" id="health-latency">-</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn" onclick="loadHealth()">🔄 Refresh</button>
+                        </div>
                     </div>
-                    <p style="color: var(--muted); font-size: 0.8rem; margin-top: 1rem;">
-                        Use the Module Manager below to toggle modules per guild.
-                    </p>
+
+                    <div class="admin-card">
+                        <h3>📜 Live Logs</h3>
+                        <div class="log-viewer" id="log-viewer">
+                            <div class="log-entry"><span class="log-time">[--:--:--]</span> Loading logs...</div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn" onclick="loadLogs()">🔄 Refresh</button>
+                            <button class="btn btn-warning" onclick="clearLogs()">🗑️ Clear</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -333,7 +521,60 @@
     </div>
 
     <script>
+        let currentUser = null;
         let isOwner = false;
+        let logRefreshInterval = null;
+
+        async function checkAuth() {
+            try {
+                const resp = await fetch('/api/auth/check');
+                const data = await resp.json();
+                currentUser = data.user || null;
+                isOwner = data.is_owner || false;
+                updateAuthUI();
+            } catch (e) {
+                console.error('Auth check failed:', e);
+            }
+        }
+
+        function updateAuthUI() {
+            const authBtn = document.getElementById('auth-button');
+            const userBadge = document.getElementById('user-badge');
+            const adminTab = document.getElementById('admin-tab');
+
+            if (currentUser) {
+                userBadge.textContent = currentUser.username;
+                authBtn.textContent = 'Logout';
+                if (isOwner) {
+                    adminTab.classList.remove('hidden');
+                } else {
+                    adminTab.classList.add('hidden');
+                }
+            } else {
+                userBadge.textContent = 'Guest';
+                authBtn.textContent = 'Login';
+                adminTab.classList.add('hidden');
+            }
+        }
+
+        async function authAction() {
+            if (currentUser) {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                currentUser = null;
+                isOwner = false;
+                updateAuthUI();
+                location.reload();
+            } else {
+                window.location.href = '/login';
+            }
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-nav button').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
 
         async function loadGuilds() {
             const resp = await fetch('/api/guilds');
@@ -342,25 +583,9 @@
         }
 
         async function loadModules(guildId) {
+            if (!guildId) return { modules: [], total: 0 };
             const resp = await fetch(`/api/guilds/${guildId}/modules`);
             return await resp.json();
-        }
-
-        async function loadAdminStatus() {
-            try {
-                const resp = await fetch('/api/admin/status');
-                if (resp.status === 200) {
-                    const data = await resp.json();
-                    document.getElementById('admin-latency').textContent = data.latency ? data.latency + 'ms' : '-';
-                    document.getElementById('admin-guilds').textContent = data.guild_count;
-                    document.getElementById('admin-users').textContent = data.user_count;
-                    document.getElementById('admin-total-modules').textContent = data.modules_total;
-                    document.getElementById('admin-system-modules').textContent = '0';
-                    document.getElementById('admin-guild-modules').textContent = data.modules_total;
-                }
-            } catch (e) {
-                console.error('Failed to load admin status:', e);
-            }
         }
 
         function createModuleCard(mod) {
@@ -380,7 +605,8 @@
         }
 
         async function toggleModule(name, enabled) {
-            const guildId = document.querySelector('.guild-id')?.value || 'default';
+            const guildId = document.getElementById('guild-select').value;
+            if (!guildId) return;
             await fetch(`/api/guilds/${guildId}/modules/${name}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -388,35 +614,8 @@
             });
         }
 
-        async function adminAction(action) {
-            if (!confirm(`Are you sure you want to ${action}?`)) return;
-            
-            let endpoint = `/api/admin/${action}`;
-            if (action === 'sync') endpoint = '/api/admin/sync';
-            
-            try {
-                const resp = await fetch(endpoint, { method: 'POST' });
-                const data = await resp.json();
-                if (resp.ok) {
-                    alert(`${action.charAt(0).toUpperCase() + action.slice(1)} successful: ${JSON.stringify(data)}`);
-                    if (action === 'sync') {
-                        loadModules(document.querySelector('[data-guild-id]')?.value || 'default');
-                    }
-                } else {
-                    alert(`Error: ${data.error || 'Unknown error'}`);
-                }
-            } catch (e) {
-                alert(`Error: ${e.message}`);
-            }
-        }
-
-        async function init() {
-            const guilds = await loadGuilds();
-            document.getElementById('stat-servers').textContent = guilds.length;
-            document.getElementById('stat-users').textContent = '-';
-            document.getElementById('stat-uptime').textContent = '-';
-
-            const guildId = guilds.length > 0 ? guilds[0].id : 'default';
+        async function loadGuildModules(guildId) {
+            if (!guildId) return;
             const data = await loadModules(guildId);
             document.getElementById('stat-modules').textContent = data.total;
 
@@ -425,8 +624,173 @@
             for (const mod of data.modules) {
                 container.appendChild(createModuleCard(mod));
             }
+        }
 
-            await loadAdminStatus();
+        async function adminAction(action) {
+            if (!confirm(`Are you sure you want to ${action}?`)) return;
+            
+            try {
+                const resp = await fetch(`/api/admin/${action}`, { method: 'POST' });
+                const data = await resp.json();
+                if (resp.ok) {
+                    alert(`${action.charAt(0).toUpperCase() + action.slice(1)} successful: ${JSON.stringify(data)}`);
+                } else {
+                    alert(`Error: ${data.error || 'Unknown error'}`);
+                }
+            } catch (e) {
+                alert(`Error: ${e.message}`);
+            }
+        }
+
+        async function saveAppearance() {
+            const data = {
+                bot_name: document.getElementById('bot-name').value,
+                activity_type: document.getElementById('activity-type').value,
+                activity_name: document.getElementById('activity-name').value,
+                bot_color_primary: document.getElementById('bot-color-primary').value,
+                bot_color_secondary: document.getElementById('bot-color-secondary').value,
+            };
+            const resp = await fetch('/api/admin/appearance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            });
+            if (resp.ok) {
+                alert('Appearance saved!');
+                document.getElementById('color-primary-preview').style.background = data.bot_color_primary;
+                document.getElementById('color-secondary-preview').style.background = data.bot_color_secondary;
+            } else {
+                alert('Failed to save appearance');
+            }
+        }
+
+        async function resetAppearance() {
+            if (!confirm('Reset appearance to defaults?')) return;
+            const resp = await fetch('/api/admin/appearance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reset: true }),
+            });
+            if (resp.ok) {
+                alert('Appearance reset!');
+                location.reload();
+            }
+        }
+
+        async function loadInvite() {
+            try {
+                const resp = await fetch('/api/admin/invite');
+                const data = await resp.json();
+                if (resp.ok) {
+                    document.getElementById('invite-url').textContent = data.invite_url;
+                }
+            } catch (e) {
+                console.error('Failed to load invite:', e);
+            }
+        }
+
+        function copyInvite() {
+            const url = document.getElementById('invite-url').textContent;
+            navigator.clipboard.writeText(url).then(() => alert('Copied!'));
+        }
+
+        function refreshInvite() {
+            loadInvite();
+        }
+
+        async function loadAdminStatus() {
+            try {
+                const resp = await fetch('/api/admin/status');
+                if (resp.status === 200) {
+                    const data = await resp.json();
+                    document.getElementById('admin-latency').textContent = data.latency ? data.latency + 'ms' : '-';
+                    document.getElementById('admin-guilds').textContent = data.guild_count;
+                    document.getElementById('admin-users').textContent = data.user_count;
+                    document.getElementById('admin-total-modules').textContent = data.modules_total;
+                    document.getElementById('admin-modules-loaded').textContent = data.modules_total;
+                    document.getElementById('admin-uptime').textContent = data.uptime || '-';
+                }
+            } catch (e) {
+                console.error('Failed to load admin status:', e);
+            }
+        }
+
+        async function loadHealth() {
+            try {
+                const resp = await fetch('/api/health/detailed');
+                const data = await resp.json();
+                if (resp.ok) {
+                    document.getElementById('health-status').textContent = data.status;
+                    document.getElementById('health-memory').textContent = data.memory_rss_mb + ' MB';
+                    document.getElementById('health-cpu').textContent = data.cpu_percent + '%';
+                    document.getElementById('health-latency').textContent = data.latency_ms ? data.latency_ms + 'ms' : '-';
+                }
+            } catch (e) {
+                console.error('Failed to load health:', e);
+            }
+        }
+
+        async function loadSyncStatus() {
+            try {
+                const resp = await fetch('/api/admin/sync/status');
+                const data = await resp.json();
+                document.getElementById('admin-sync-status').textContent = data.last_sync || 'Never';
+            } catch (e) {
+                console.error('Failed to load sync status:', e);
+            }
+        }
+
+        async function loadLogs() {
+            try {
+                const resp = await fetch('/api/admin/logs');
+                const data = await resp.json();
+                const viewer = document.getElementById('log-viewer');
+                viewer.innerHTML = '';
+                for (const log of data.logs) {
+                    const entry = document.createElement('div');
+                    entry.className = 'log-entry';
+                    entry.innerHTML = log;
+                    viewer.appendChild(entry);
+                }
+                viewer.scrollTop = viewer.scrollHeight;
+            } catch (e) {
+                console.error('Failed to load logs:', e);
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('log-viewer').innerHTML = '<div class="log-entry"><span class="log-time">[--:--:--]</span> Logs cleared</div>';
+        }
+
+        async function init() {
+            await checkAuth();
+
+            const guilds = await loadGuilds();
+            document.getElementById('stat-servers').textContent = guilds.length;
+            document.getElementById('stat-users').textContent = '-';
+            document.getElementById('stat-uptime').textContent = '-';
+
+            const select = document.getElementById('guild-select');
+            select.innerHTML = '';
+            guilds.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.id;
+                opt.textContent = g.name;
+                select.appendChild(opt);
+            });
+
+            if (guilds.length > 0) {
+                await loadGuildModules(guilds[0].id);
+            }
+
+            if (isOwner) {
+                await loadAdminStatus();
+                await loadHealth();
+                await loadSyncStatus();
+                await loadInvite();
+                loadLogs();
+                logRefreshInterval = setInterval(loadLogs, 5000);
+            }
         }
 
         init();
