@@ -2,29 +2,6 @@
 
 **Prinzip:** Jedes Feature existiert in GENAU EINEM ULTIMATIV-Modul.
 
-**Zuweisungs-Logik:**
-- Sicherheits-Features → `security`
-- Moderations-Aktionen → `moderation`
-- Server-Konfiguration → `server_management`
-- Rollen-Verwaltung → `role_management`
-- Logging/Audit → `logging`
-- Unterhaltung/Spiele → `entertainment`
-- Utility/Tools → `utility`
-- Media/Bilder → `media`
-- Gaming/Tracker → `gaming`
-- Support/Tickets → `support`
-- Automation → `automation`
-- Analytics/Stats → `analytics`
-- Wirtschaft → `economy`
-- Kommunikation → `communication`
-- Integrationen → `integrations`
-- Anpassung → `customization`
-- Information → `information`
-- Backup → `backup`
-- Entwicklung → `developer_tools`
-- Social → `social`
-- Events → `events`
-
 ---
 
 ## Feature-Zuweisung
@@ -41,6 +18,11 @@
 | tempmute | Kern-Moderation |
 | voiceban | Kern-Moderation |
 | voicekick | Kern-Moderation |
+| filter | Kern-Moderation |
+| mod | Kern-Moderation |
+| mutes | Kern-Moderation |
+| warnings | Kern-Moderation |
+| antihonde | Kern-Moderation |
 
 ### security
 | Feature | Begründung |
@@ -53,8 +35,7 @@
 | honeypot | Sicherheits-Feature |
 | altdentifier | Sicherheits-Feature |
 | ip | Sicherheits-Feature |
-| antiraid | Sicherheits-Feature |
-| antibot | Sicherheits-Feature |
+| security | Sicherheits-Feature |
 
 ### server_management
 | Feature | Begründung |
@@ -69,6 +50,8 @@
 | serverdescription | Server-Konfiguration |
 | greeting | Server-Konfiguration |
 | goodbye | Server-Konfiguration |
+| transferchannel | Server-Konfiguration |
+| teams | Server-Konfiguration |
 
 ### role_management
 | Feature | Begründung |
@@ -79,10 +62,6 @@
 | roletools | Rollen-Feature |
 | roleutils | Rollen-Feature |
 | viewpermissions | Rollen-Feature |
-| addrole | Rollen-Feature |
-| removerole | Rollen-Feature |
-| createrole | Rollen-Feature |
-| deleterole | Rollen-Feature |
 
 ### logging
 | Feature | Begründung |
@@ -94,9 +73,6 @@
 | extendedmodlog | Logging-Feature |
 | cmdlog | Logging-Feature |
 | caseinsensitive | Logging-Feature |
-| edits | Logging-Feature |
-| deletes | Logging-Feature |
-| joins | Logging-Feature |
 
 ### entertainment
 | Feature | Begründung |
@@ -111,6 +87,23 @@
 | blackteagame | Unterhaltung-Feature |
 | acronymgame | Unterhaltung-Feature |
 | wordlegame | Unterhaltung-Feature |
+| mafiagame | Unterhaltung-Feature |
+| russianroulettegame | Unterhaltung-Feature |
+| splitorstealgame | Unterhaltung-Feature |
+| rolloutgame | Unterhaltung-Feature |
+| connect4 | Unterhaltung-Feature |
+| plaguegame | Unterhaltung-Feature |
+| typeracer | Unterhaltung-Feature |
+| ratings | Unterhaltung-Feature |
+| petpet | Unterhaltung-Feature |
+| bingo | Unterhaltung-Feature |
+| cah | Unterhaltung-Feature |
+| crabrave | Unterhaltung-Feature |
+| elements | Unterhaltung-Feature |
+| tarot | Unterhaltung-Feature |
+| roleplay | Unterhaltung-Feature |
+| onepiecebounties | Unterhaltung-Feature |
+| onepiecegame | Unterhaltung-Feature |
 
 ### utility
 | Feature | Begründung |
@@ -121,20 +114,25 @@
 | conversions | Utility-Feature |
 | encoding | Utility-Feature |
 | timestamp | Utility-Feature |
+| recipes | Utility-Feature |
+| passwordsgenerator | Utility-Feature |
+| phenutils | Utility-Feature |
+| fakeidentities | Utility-Feature |
+| cleverbot | Utility-Feature |
+| notsobot | Utility-Feature |
 
 ### media
 | Feature | Begründung |
 |---------|------------|
 | image | Media-Feature |
 | streams | Media-Feature |
-| starboard | Media-Feature |
-| linkquoter | Media-Feature |
 | audio | Media-Feature |
 | imagemaker | Media-Feature |
 | imgflip | Media-Feature |
 | apngfilter | Media-Feature |
 | addimage | Media-Feature |
 | reddit | Media-Feature |
+| autoping | Media-Feature |
 
 ### gaming
 | Feature | Begründung |
@@ -148,6 +146,7 @@
 | destiny | Gaming-Feature |
 | hockey | Gaming-Feature |
 | fivemstatus | Gaming-Feature |
+| kofitracker | Gaming-Feature |
 
 ### support
 | Feature | Begründung |
@@ -167,6 +166,7 @@
 | dropdownstexts | Automation-Feature |
 | lastmentions | Automation-Feature |
 | retrigger | Automation-Feature |
+| tags | Automation-Feature |
 
 ### analytics
 | Feature | Begründung |
@@ -180,6 +180,8 @@
 | stattrack | Analytics-Feature |
 | betteruptime | Analytics-Feature |
 | inviteblocklist | Analytics-Feature |
+| covidgraph | Analytics-Feature |
+| googletrends | Analytics-Feature |
 
 ### economy
 | Feature | Begründung |
@@ -213,6 +215,9 @@
 | discordmodals | Integrations-Feature |
 | gistshandler | Integrations-Feature |
 | getdocs | Integrations-Feature |
+| github | Integrations-Feature |
+| ghissues | Integrations-Feature |
+| pfpimgen | Integrations-Feature |
 
 ### customization
 | Feature | Begründung |
@@ -220,6 +225,8 @@
 | draw | Anpassung-Feature |
 | emojimixup | Anpassung-Feature |
 | hue | Anpassung-Feature |
+| editfile | Anpassung-Feature |
+| ctxvar | Anpassung-Feature |
 
 ### information
 | Feature | Begründung |
@@ -262,20 +269,6 @@
 | adventcalendar | Event-Feature |
 | buttonpoll | Event-Feature |
 | badges | Event-Feature |
-
----
-
-## Verifikation
-
-```bash
-# Jedes Feature soll in GENAU EINEM Modul vorkommen
-grep -r "antinuke" emerald/modules/ --include="*.py" -l → nur security/
-grep -r "automod" emerald/modules/ --include="*.py" -l → nur security/
-grep -r "onlyallow" emerald/modules/ --include="*.py" -l → nur security/
-grep -r "permissionslocker" emerald/modules/ --include="*.py" -l → nur security/
-grep -r "cmdlog" emerald/modules/ --include="*.py" -l → nur logging/
-grep -r "simplesanction" emerald/modules/ --include="*.py" -l → nur security/
-```
 
 ---
 
