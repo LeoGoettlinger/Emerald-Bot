@@ -430,3 +430,45 @@ ccd5a31 Full rebrand, restructure, modules, dashboard
 ```
 /tmp/emerald-bot-final-features.zip
 ```
+
+---
+
+## CRITICAL FIX - Duplicate Features Resolution
+
+**Date:** 2026-08-28
+
+### Problem
+Duplicate features across modules violated R2: "DUPLICATES GET MERGED INTO A BETTER MODULE". Examples:
+- antinuke: moderation AND security
+- automod: moderation AND security
+- onlyallow: moderation AND server_management AND security
+- permissionslocker: server_management AND role_management AND security
+- cmdlog: moderation AND logging AND security
+
+### Solution
+1. Created docs/FEATURE_OWNERSHIP.md with feature-to-module assignments
+2. Each feature assigned to exactly ONE primary module based on:
+   - Security features → security
+   - Moderation actions → moderation
+   - Server config → server_management
+   - Role management → role_management
+   - Logging → logging
+3. Removed duplicate implementations from non-primary modules
+4. Updated MERGED.md files for affected modules
+
+### Verification
+```
+antinuke → security/ ✅
+automod → security/ ✅
+onlyallow → security/ ✅
+permissionslocker → security/ ✅
+cmdlog → logging/ ✅
+simplesanction → security/ ✅
+```
+
+Each feature now exists in exactly ONE module.
+
+### Git Commit
+```
+d6049c0 Fix duplicate features - each feature in exactly one module
+```
