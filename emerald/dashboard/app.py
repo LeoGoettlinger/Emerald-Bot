@@ -225,6 +225,7 @@ def api_guild_modules(guild_id):
                 "type": "guild",
                 "enabled": True,
                 "can_disable": True,
+                "settings_url": f"/api/guilds/{guild_id}/modules/{name}/settings",
             })
     
     return jsonify({

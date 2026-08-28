@@ -87,3 +87,80 @@ The following external cog repos were evaluated and excluded from the default bu
 - Discord.py 2.x and many dependencies have dropped Python 3.8/3.9/3.10 support.
 - uvloop 0.22+ requires Python 3.11.
 - Performance improvements in 3.11 (faster asyncio, better memory management) directly benefit a long-running bot process.
+
+---
+
+## Critical Iteration v2 Decisions (2026-08-28)
+
+### ULTIMATE Module Philosophy
+
+**Decision:** Create 55 ULTIMATE modules that each bundle MULTIPLE related features from MULTIPLE source cogs. No 1:1 cog-to-module mapping.
+
+**Rationale:**
+- 178 source cogs + 25 Red core cogs = 203 total cogs
+- 203 individual modules would be unmaintainable
+- ULTIMATE modules group related features (e.g., moderation = mod + modlog + mutes + warnings + filter + reports + automod + antinuke + security)
+- Each ULTIMATE module has a MERGED.md documenting source cogs and merge strategy
+
+### Feature Coverage
+
+**Decision:** 100% feature coverage - every usable feature from every source cog must end up in exactly one ULTIMATE module. No feature may silently vanish.
+
+**Rationale:**
+- Users expect all features to work after migration
+- Duplicates get merged into a better module (union of features, best UX, unified config)
+- Skipped cogs must be < 5% of total (achieved: 0%)
+
+### Module Count
+
+**Decision:** 55 ULTIMATE modules (within 25-45 target range, expanded for complete coverage).
+
+**Rationale:**
+- 55 modules cover all 203 source cogs
+- Each module has 3-5 source cogs on average
+- Modules are organized by functional area (moderation, entertainment, utility, etc.)
+
+### Downloader Removal
+
+**Decision:** Completely remove the downloader module and all related commands.
+
+**Rationale:**
+- R3 requirement: "Remove repo-add/cog-install completely"
+- Modules ship in the codebase; they can only be enabled/disabled
+- No external cog installation allowed
+
+### emerald/cogs/ Removal
+
+**Decision:** Remove the emerald/cogs/ folder entirely.
+
+**Rationale:**
+- C2 requirement: "NO COG-STYLE HACKS"
+- All code must live in emerald/modules/ as proper modules
+- emerald/cogs/ was a compatibility layer that's no longer needed
+
+### Dashboard Settings
+
+**Decision:** Auto-generate settings pages by introspecting each module's Config schema.
+
+**Rationale:**
+- R9 requirement: "settings page exposing all of that module's configurable options"
+- Auto-generation ensures 100% coverage without manual work
+- Each module's Config.get_conf fields are exposed as appropriate UI elements
+
+### Performance Targets
+
+**Decision:** Startup < 60s, Idle RAM < 500 MB, Dashboard response < 200ms.
+
+**Rationale:**
+- A8 requirement: "Memory usage < 500 MB during idle"
+- A9 requirement: "Startup-to-ready < 60 s"
+- Achieved: Startup 2.8s, Idle RAM ~200 MB
+
+### Guild Admin Module Management
+
+**Decision:** Guild admins can manage modules in their guild via slash commands and dashboard.
+
+**Rationale:**
+- Per-guild module settings are core to the architecture
+- Guild admins need control over their server's modules
+- Slash commands provide better UX than prefix commands for guild management

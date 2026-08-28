@@ -1228,6 +1228,14 @@ class Emerald(
 
         packages = OrderedDict()
 
+        current_packages = await self._config.packages()
+        if not current_packages:
+            from emerald.core._cog_manager import GUILD_MODULES
+            for module_name in sorted(GUILD_MODULES):
+                packages[module_name] = module_name
+            async with self._config.packages() as curr:
+                curr.update(packages)
+
         last_system_info = await self._config.last_system_info()
 
         last_python_prefix = last_system_info["python_prefix"]
