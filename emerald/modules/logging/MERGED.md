@@ -23,3 +23,18 @@ logging.register_guild(
     enabled=True,
 )
 ```
+
+## Final Feature List (after deduplication)
+
+### Primary Features (logging owns these)
+- modlog
+- consolelogs
+- autotraceback
+- ctrlz
+- exportchannel
+- extendedmodlog
+- cmdlog (moved from moderation)
+- caseinsensitive
+
+### Removed Duplicates
+- cmdlog was in moderation → moved to logging

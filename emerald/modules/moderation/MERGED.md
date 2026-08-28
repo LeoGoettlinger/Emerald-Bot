@@ -30,3 +30,26 @@ moderation.register_guild(
     enabled=True,
 )
 ```
+
+## Final Feature List (after deduplication)
+
+### Primary Features (moderation owns these)
+- ban
+- kick
+- mute
+- warn
+- filter
+- slowmode
+- tempban
+- tempmute
+- voiceban
+- voicekick
+
+### Removed Duplicates (moved to security)
+- antinuke → security
+- automod → security
+- onlyallow → security
+- simplesanction → security
+
+### Removed Duplicates (moved to logging)
+- cmdlog → logging

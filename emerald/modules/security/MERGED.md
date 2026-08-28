@@ -27,3 +27,24 @@ security.register_guild(
     enabled=True,
 )
 ```
+
+## Final Feature List (after deduplication)
+
+### Primary Features (security owns these)
+- antinuke (moved from moderation)
+- automod (moved from moderation)
+- onlyallow (moved from moderation AND automation)
+- permissionslocker (moved from server_management AND role_management)
+- simplesanction (moved from moderation)
+- honeypot
+- altdentifier
+- ip
+- antiraid
+- antibot
+
+### Removed Duplicates
+- antinuke was in moderation → moved to security
+- automod was in moderation → moved to security
+- onlyallow was in moderation + automation → moved to security
+- permissionslocker was in server_management + role_management → moved to security
+- simplesanction was in moderation → moved to security
