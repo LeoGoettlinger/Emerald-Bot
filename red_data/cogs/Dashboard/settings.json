@@ -1,1 +1,0 @@
-{"205192943327321000143939875896557571750": {"GLOBAL": {"CONFIG_SCHEMA": 2, "webserver": {"core": {"secret_key": "Pck8FNnuOfSYi8ERrDth0Y9zzjvQr0pWovvLnmwOij4=", "jwt_secret_key": "g9MvC8QDKMO40bHHjYmfjJgjRgbC-XBb6N2s2_FO-RA=", "secret": "WAl90_fxRYfUq2ULbj2Wb9PBkB-zx6c8", "redirect_uri": "http://194.117.224.235:2504/callback"}}}}}

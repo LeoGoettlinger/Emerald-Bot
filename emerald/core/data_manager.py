@@ -32,7 +32,7 @@ _instance_name = None
 
 basic_config_default: Dict[str, Any] = {
     "DATA_PATH": None,
-    "COG_PATH_APPEND": "cogs",
+    "COG_PATH_APPEND": "modules",
     "CORE_PATH_APPEND": "core",
 }
 

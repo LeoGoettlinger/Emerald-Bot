@@ -9,7 +9,7 @@ from datetime import datetime
 
 print("[main.py] ALIVE - Emerald Bot starting", flush=True)
 
-BASE = "/home/container"
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 # -------------------------------------------------
 # .env laden
