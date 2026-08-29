@@ -11,8 +11,6 @@
 |---------|------------|
 | ban | Kern-Moderation |
 | kick | Kern-Moderation |
-| mute | Kern-Moderation |
-| warn | Kern-Moderation |
 | slowmode | Kern-Moderation |
 | tempban | Kern-Moderation |
 | tempmute | Kern-Moderation |
@@ -120,6 +118,9 @@
 | fakeidentities | Utility-Feature |
 | cleverbot | Utility-Feature |
 | notsobot | Utility-Feature |
+| forcemention | Utility-Feature |
+| rumblenotifier | Utility-Feature |
+| beautify | Utility-Feature |
 
 ### media
 | Feature | Begründung |
@@ -133,6 +134,8 @@
 | addimage | Media-Feature |
 | reddit | Media-Feature |
 | autoping | Media-Feature |
+| starboard | Media-Feature |
+| linkquoter | Media-Feature |
 
 ### gaming
 | Feature | Begründung |
@@ -167,6 +170,8 @@
 | lastmentions | Automation-Feature |
 | retrigger | Automation-Feature |
 | tags | Automation-Feature |
+| blocks | Automation-Feature |
+| mixins | Automation-Feature |
 
 ### analytics
 | Feature | Begründung |
