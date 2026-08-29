@@ -175,12 +175,24 @@ Emerald-Bot/
 
 **Gesamt:** 81 Slash-Befehle + 283 Prefix-Befehle = 364 Befehle
 
-### 3.2 Pro-Gilden-Verhalten
+### 3.2 Befehlsverhalten: Slash vs Prefix
 
-Jedes Modul unterstützt:
-- **Ein/Aus-Toggle:** Modul kann pro Gilde aktiviert/deaktiviert werden
-- **Sprache:** Pro Gilde einstellbar (de-DE, en-US, etc.)
-- **Einstellungen:** Pro Gilde gespeicherte Konfiguration
+**Slash-Befehle:**
+- Funktionieren in Gilden und DMs (wo zutreffend)
+- Werden bei Bot-Start mit Discord synchronisiert
+- Sind die empfohlene Methode für alle Benutzer
+
+**Prefix-Befehle (Standard-Präfix: `!`):**
+- **In Gilden:** Blockiert durch `slash_only_guilds` Check (nur Slash erlaubt)
+- **In DMs:** Nutzbar, aber beschränkt auf:
+  - Owner-only Befehle (via `dm_admin_only` Check): eval, debug, runcode, etc.
+  - Admin-Befehle (addrole, removerole, announce): Owner-only in DMs
+
+**Zusammenfassung:**
+| Befehlstyp | In Gilden | In DMs |
+|------------|-----------|--------|
+| Slash-Befehle | ✓ | ✓ (wo zutreffend) |
+| Prefix-Befehle | ✗ (blockiert) | Nur Owner |
 
 ### 3.3 Standard-Einstellungen
 
@@ -199,6 +211,8 @@ Jedes Modul unterstützt:
 ## 4. Komplettes Kommando-Verzeichnis
 
 ### 4.1 analytics (13 Slash, 9 Prefix)
+
+**Hinweis:** Das `analytics` Modul enthält den `ServerStats` Cog. Die gleichen Befehle sind auch im `serverstats` Modul vorhanden (doppelte Registrierung in der Codebase). Die Befehle werden hier nur einmal gelistet.
 
 **Slash-Befehle:**
 | Befehl | Beschreibung | Optionen |
@@ -295,21 +309,7 @@ Jedes Modul unterstützt:
 
 ### 4.9 serverstats (13 Slash, 6 Prefix)
 
-| Befehl | Beschreibung | Optionen |
-|--------|--------------|----------|
-| `/avatar` | Avatar | member |
-| `/emoji` | Emoji | emoji |
-| `/botstats` | Bot-Stats | - |
-| `/whois` | Benutzer-Info | user_id |
-| `/topmembers` | Top-Mitglieder | include_bots, guild |
-| `/getguild` | Gilden-Info | guild |
-| `/getguilds` | Mehrere Gilden | guilds |
-| `/nummembers` | Mitgliederanzahl | guild |
-| `/getroles` | Rollen | guild |
-| `/getreactions` | Reaktionen | message |
-| `/serverstats` | Server-Stats | - |
-| `/channelstats` | Kanal-Stats | channel |
-| `/guildemojis` | Gilden-Emojis | id_emojis, guild |
+**Hinweis:** Das `serverstats` Modul enthält den gleichen `ServerStats` Cog wie `analytics`. Die Befehle sind identisch mit Abschnitt 4.1. Dies ist eine doppelte Registrierung in der Codebase - die Befehle werden nur unter [4.1 analytics](#41-analytics-13-slash-9-prefix) gelistet.
 
 ### 4.10 utility (6 Slash, 47 Prefix)
 
@@ -322,7 +322,9 @@ Jedes Modul unterstützt:
 | `/encoding` | Codierung | - |
 | `/timestamp` | Zeitstempel | - |
 
-### 4.11 Weitere Module (nur Prefix-Befehle)
+### 4.11 Prefix-Befehle (nur DMs, Owner-only)
+
+**Wichtig:** Prefix-Befehle sind in Gilden blockiert (siehe Abschnitt 3.2). Sie funktionieren nur in DMs und sind meistens Owner-only.
 
 | Modul | Prefix-Befehle | Beschreibung |
 |-------|----------------|--------------|
@@ -374,22 +376,22 @@ Jedes Modul kann per `Config.get_conf()` seine eigenen Einstellungen speichern. 
 
 | Modul | Anzahl Keys | Wichtige Keys |
 |-------|-------------|---------------|
-| analytics | 3 | presence_tracking, stats_channel |
-| automation | 8 | buttons, dropdowns, retrigger |
-| cleanup | 1 | delete_delay |
-| communication | 2 | translate_api, weather_api |
-| economy | 5 | currency_name, starting_balance, max_balance, work_cooldown, slot_max |
-| entertainment | 60 | game_settings, payout_multipliers |
-| events | 1 | event_channel |
-| gaming | 26 | tracker_settings, api_keys |
-| information | 10 | dictionary_api, search_sources |
-| integrations | 5 | github_token, webhook_url |
-| misc | 2 | beautify_settings |
-| security | 11 | quarantine_role, whitelist, audit_log |
-| server_management | 4 | prefix, description, greeting |
-| social | 5 | compliment_cooldown |
-| support | 4 | ticket_category, ticket_message |
-| translate | 2 | api_key, default_target |
+| analytics | 3 | enabled, vote_reminder, all_invites |
+| automation | 8 | allow_multiple, modlog, ban_logs, kick_logs, add_role_logs |
+| cleanup | 1 | notify |
+| communication | 2 | reaction, text |
+| economy | 5 | stamp_colour, text_colour, textborder_colour, background_colour, box_colour |
+| entertainment | 60 | red_economy, prize, round_duration, card_czar_duration, round_credits |
+| events | 1 | enabled |
+| gaming | 26 | enabled, drop_requirement, post_standings, create_channels, create_threads |
+| information | 10 | penalty, theme, title, ignored, enabled |
+| integrations | 5 | clear_reactions_after, delete_message_after, menu_timeout, enable_slash, enable_context |
+| misc | 2 | enabled, subscribing |
+| security | 11 | enabled, ban_delete_message_days, user_dm, number_detected_member, number_detected_bot |
+| server_management | 4 | notify, channel_delete, first_message, author_dm |
+| social | 5 | max_reactions_per_member, min_custom_trigger_length, use_amounts_sum, allow_replies_trigger, always_allow_custom_trigger |
+| support | 4 | enabled, confirmation, delete_message, information_message |
+| translate | 2 | reaction, text |
 
 ### 5.2 Dashboard-Einstellungen-Seiten
 
@@ -404,7 +406,9 @@ Jedes Modul hat eine Einstellungsseite im Dashboard:
 
 ### 6.1 "!" DM-Befehle (Prefix-Befehle)
 
-Alle Prefix-Befehle (Standard-Präfix: `!`) sind DM-fähig und können vom Owner genutzt werden:
+**Wichtig:** Prefix-Befehle funktionieren NUR in DMs (in Gilden blockiert durch `slash_only_guilds`). Die meisten sind Owner-only.
+
+**Owner-Only Befehle (via `dm_admin_only` Check):**
 
 **Developer-Tools:**
 - `!eval <body>` - Python-Code ausführen
@@ -416,16 +420,18 @@ Alle Prefix-Befehle (Standard-Präfix: `!`) sind DM-fähig und können vom Owner
 - `!eshell <command>` - Shell-Befehl ausführen
 - `!bypasscooldowns` - Cooldowns umgehen
 
-**Server-Verwaltung:**
+**Server-Verwaltung (Admin-Modul, Owner-only in DMs):**
 - `!addrole <member> <role>` - Rolle hinzufügen
 - `!removerole <member> <role>` - Rolle entfernen
 - `!announce <message>` - Ankündigung senden
 
-**Moderation:**
+**Moderation (Mod-Modul, Owner-only in DMs):**
 - `!ban <member> [reason]` - Bannen
 - `!kick <member> [reason]` - Kicken
 - `!mute <member> [reason]` - Stumm schalten
 - `!warn <member> <reason>` - Verwarnen
+
+**Hinweis:** Dieselben Befehle sind als Slash-Befehle in Gilden für Guild-Admins verfügbar (mit Berechtigungsprüfung).
 
 ### 6.2 Start DM
 
@@ -469,32 +475,36 @@ Guild-Admins können über das Dashboard:
 
 ### 8.1 Endpunkte
 
-| Methode | Pfad | Auth | Beschreibung |
-|---------|------|------|--------------|
+**Sicherheitshinweis:** Die meisten Dashboard-Endpunkte haben keine explizite Authentifizierung im Code. Dies ist ein bekanntes Sicherheitsrisiko (siehe Abschnitt 14). In Produktion sollte das Dashboard hinter einem Reverse Proxy mit Auth geschützt werden.
+
+| Methode | Pfad | Auth (Code) | Beschreibung |
+|---------|------|-------------|--------------|
 | GET | `/` | public | Startseite |
 | GET | `/health` | public | Gesundheitsprüfung |
 | GET | `/health/detailed` | public | Detaillierte Gesundheit |
 | GET | `/login` | public | OAuth2-Login |
 | GET | `/oauth/callback` | oauth | OAuth2-Callback |
-| GET | `/api/auth/check` | owner | Auth-Status prüfen |
-| POST | `/api/auth/logout` | public | Logout |
-| GET | `/api/guilds` | public | Gilden auflisten |
-| GET | `/api/guilds/<id>/modules` | public | Module einer Gilde |
-| POST | `/api/guilds/<id>/modules/<name>` | public | Modul ein/aus |
-| GET | `/api/guilds/<id>/modules/<name>/settings` | public | Modul-Einstellungen |
-| POST | `/api/guilds/<id>/modules/<name>/settings` | public | Einstellungen speichern |
-| GET,POST | `/api/guilds/<id>/locale` | public | Gilden-Sprache |
-| GET | `/api/admin/status` | owner | Admin-Status |
-| POST | `/api/admin/shutdown` | public | Bot herunterfahren |
-| POST | `/api/admin/restart` | public | Bot neu starten |
-| POST | `/api/admin/sync` | public | Befehle synchronisieren |
-| GET | `/api/admin/sync/status` | public | Sync-Status |
-| GET,POST | `/api/admin/appearance` | public | Erscheinungsbild |
-| GET | `/api/admin/invite` | guild_admin | Bot-Einladung |
-| GET | `/api/admin/logs` | public | Logs anzeigen |
-| GET | `/api/admin/locales` | public | Verfügbare Sprachen |
-| GET | `/api/guilds/<id>/locales` | public | Gilden-Sprachen |
-| GET | `/api/modules/dependencies` | public | Modul-Abhängigkeiten |
+| GET | `/api/auth/check` | session | Auth-Status prüft Session |
+| POST | `/api/auth/logout` | public | Session löschen |
+| GET | `/api/guilds` | public* | Gilden auflisten |
+| GET | `/api/guilds/<id>/modules` | public* | Module einer Gilde |
+| POST | `/api/guilds/<id>/modules/<name>` | public* | Modul ein/aus |
+| GET | `/api/guilds/<id>/modules/<name>/settings` | public* | Modul-Einstellungen |
+| POST | `/api/guilds/<id>/modules/<name>/settings` | public* | Einstellungen speichern |
+| GET,POST | `/api/guilds/<id>/locale` | public* | Gilden-Sprache |
+| GET | `/api/admin/status` | public* | Admin-Status |
+| POST | `/api/admin/shutdown` | public* | Bot herunterfahren |
+| POST | `/api/admin/restart` | public* | Bot neu starten |
+| POST | `/api/admin/sync` | public* | Befehle synchronisieren |
+| GET | `/api/admin/sync/status` | public* | Sync-Status |
+| GET,POST | `/api/admin/appearance` | public* | Erscheinungsbild |
+| GET | `/api/admin/invite` | public* | Bot-Einladung (Admin-Rechte) |
+| GET | `/api/admin/logs` | public* | Logs anzeigen |
+| GET | `/api/admin/locales` | public* | Verfügbare Sprachen |
+| GET | `/api/guilds/<id>/locales` | public* | Gilden-Sprachen |
+| GET | `/api/modules/dependencies` | public* | Modul-Abhängigkeiten |
+
+\* *Keine explizite Auth-Prüfung im Code. Sollte in Produktion geschützt werden.*
 
 ### 8.2 UI-Funktionen
 
@@ -674,6 +684,8 @@ https://<deine-domain>/oauth/callback
 5. **Kein Multi-Instanz:** Eine `emerald_data/` pro Bot-Instanz
 6. **TagScript-Abhängigkeit:** Wird bei jedem Start neu installiert
 7. **Kein automatisches Update:** Module müssen manuell aktualisiert werden
+8. **Dashboard-Sicherheit:** Die meisten Dashboard-Endpunkte haben keine explizite Authentifizierung. Das Dashboard sollte in Produktion hinter einem Reverse Proxy mit OAuth2-Schutz betrieben werden.
+9. **Doppelte Cogs:** Einige Module (analytics/serverstats) enthalten identische Cogs, was zu doppelten Befehlsregistrierungen führen kann.
 
 ---
 
