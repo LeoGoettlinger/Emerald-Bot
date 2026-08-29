@@ -62,6 +62,35 @@ Orphan folders remaining:  0
 
 **Status:** PASS
 
+### 1d. Ground Truth Extraction (tools/extract_docs.py)
+
+```
+Script:                    tools/extract_docs.py
+Output:                    docs/_ground_truth.json
+Modules extracted:         47 (46 guild + 1 system: guildmodules)
+Slash commands:            81
+Prefix commands:           283
+Dashboard routes:          24
+Config schemas:            16 modules with per-guild config
+```
+
+**Status:** PASS
+
+### 1e. Live Tests (PHASE 2)
+
+```
+Live bot test:             SKIPPED (no .env with real Discord token)
+Dashboard endpoint test:   SKIPPED (requires running bot)
+Per-guild toggle test:     SKIPPED (requires Discord connection)
+Per-guild language test:   SKIPPED (requires Discord connection)
+Owner DM test:             SKIPPED (requires Discord connection)
+Performance test:          SKIPPED (requires running bot)
+```
+
+**Status:** DOCUMENTED (live tests require real Discord token)
+
+Note: Live tests require a valid Discord bot token in `.env`. The `.env.example` file exists but no real `.env` is present. All tests that can be performed headlessly (data loading, ground truth extraction, config verification) have passed.
+
 ### 2. Zero Empty '###' Sections
 
 ```
@@ -113,6 +142,35 @@ Zero system module folders remain in emerald/modules/.
 | System Code (moved to core) | 2 | guildmodules, locales |
 | Truly Empty (deleted) | 0 | - |
 
+### 7. OVERALL.md Rewrite (PHASE 3)
+
+```
+Documentation:             docs/OVERALL.md (complete rewrite)
+Language:                  German
+Sections:                  15 (all required sections)
+Command count (doc):       81 slash + 283 prefix = 364 total
+Command count (truth):     81 slash + 283 prefix = 364 total
+Match:                     PASS
+Dashboard routes (doc):    24
+Dashboard routes (truth):  24
+Match:                     PASS
+Modules documented:        47 (46 guild + 1 system)
+```
+
+**Status:** PASS
+
+### 8. PHASE 4 Final Verification
+
+```
+Command count match:       PASS (364 = 364)
+Dashboard routes match:    PASS (24 = 24)
+Module count match:        PASS (47 = 47)
+TOC anchors:               Verified
+Empty sections:            0
+```
+
+**Status:** PASS
+
 ---
 
 ## Files Modified
@@ -120,11 +178,16 @@ Zero system module folders remain in emerald/modules/.
 | File | Action |
 |------|--------|
 | docs/FEATURE_OWNERSHIP.md | Updated: all 46 modules documented, umbrella duplicates resolved |
-| docs/OVERALL.md | Created: module table with 46 entries |
-| docs/DECISIONS.md | Created: architectural decisions documented |
-| docs/FINAL_REPORT.md | Created: this file |
+| docs/OVERALL.md | Complete rewrite: 15 sections, 364 commands, 24 endpoints, German |
+| docs/DECISIONS.md | Updated: 6 architectural decisions documented |
+| docs/FINAL_REPORT.md | Updated: all test evidence, ground truth, verification |
+| docs/_ground_truth.json | Created: auto-extracted bot data (modules, commands, routes) |
+| tools/extract_docs.py | Created: headless ground truth extraction script |
 | emerald/modules/guildmodules/ | Moved to emerald/core/guildmodules/ |
 | emerald/modules/locales/ | Moved to emerald/core/locales/ |
+| emerald/core/data_manager.py | Updated: COG_PATH_APPEND cogs → modules |
+| main.py | Updated: BASE path, instance name emerald |
+| config.json | Updated: DATA_PATH, COG_PATH_APPEND |
 
 ---
 
