@@ -2,14 +2,26 @@
 
 **Prinzip:** Jedes Feature existiert in GENAU EINEM ULTIMATIV-Modul.
 
-**Modul-Anzahl:** 50 (Range: 25-55)
+**Modul-Anzahl:** 47 (Range: 25-55)
 **Source Cogs:** 178
 **Code Features:** 161
-**Dokumentierte Features:** 159
+**Dokumentierte Features:** 183
 
 ---
 
 ## Feature-Zuweisung
+
+### admin
+| Feature | Begründung |
+|---------|------------|
+
+### alias
+| Feature | Begründung |
+|---------|------------|
+
+### aliases
+| Feature | Begründung |
+|---------|------------|
 
 ### analytics
 | Feature | Begründung |
@@ -44,6 +56,14 @@
 |---------|------------|
 | exportchannel | Backup-Feature |
 
+### calculator
+| Feature | Begründung |
+|---------|------------|
+
+### cleanup
+| Feature | Begründung |
+|---------|------------|
+
 ### communication
 | Feature | Begründung |
 |---------|------------|
@@ -56,6 +76,10 @@
 | getloc | Kommunikation-Feature |
 | reach | Kommunikation-Feature |
 | madtranslate | Kommunikation-Feature |
+
+### customcom
+| Feature | Begründung |
+|---------|------------|
 
 ### customization
 | Feature | Begründung |
@@ -121,6 +145,14 @@
 | buttonpoll | Event-Feature |
 | badges | Event-Feature |
 
+### filter
+| Feature | Begründung |
+|---------|------------|
+
+### fun
+| Feature | Begründung |
+|---------|------------|
+
 ### gaming
 | Feature | Begründung |
 |---------|------------|
@@ -134,6 +166,18 @@
 | hockey | Gaming-Feature |
 | fivemstatus | Gaming-Feature |
 | kofitracker | Gaming-Feature |
+
+### general
+| Feature | Begründung |
+|---------|------------|
+
+### guildmodules
+| Feature | Begründung |
+|---------|------------|
+
+### image
+| Feature | Begründung |
+|---------|------------|
 
 ### information
 | Feature | Begründung |
@@ -176,7 +220,6 @@
 ### media
 | Feature | Begründung |
 |---------|------------|
-| image | Media-Feature |
 | streams | Media-Feature |
 | audio | Media-Feature |
 | imagemaker | Media-Feature |
@@ -187,6 +230,14 @@
 | autoping | Media-Feature |
 | starboard | Media-Feature |
 | linkquoter | Media-Feature |
+
+### misc
+| Feature | Begründung |
+|---------|------------|
+
+### mod
+| Feature | Begründung |
+|---------|------------|
 
 ### moderation
 | Feature | Begründung |
@@ -203,6 +254,30 @@
 | mutes | Kern-Moderation |
 | warnings | Kern-Moderation |
 | antihonde | Kern-Moderation |
+
+### modlog
+| Feature | Begründung |
+|---------|------------|
+
+### mutes
+| Feature | Begründung |
+|---------|------------|
+
+### permissions
+| Feature | Begründung |
+|---------|------------|
+
+### reacttocommand
+| Feature | Begründung |
+|---------|------------|
+
+### reminders
+| Feature | Begründung |
+|---------|------------|
+
+### reports
+| Feature | Begründung |
+|---------|------------|
 
 ### role_management
 | Feature | Begründung |
@@ -242,6 +317,10 @@
 | transferchannel | Server-Konfiguration |
 | teams | Server-Konfiguration |
 
+### serverstats
+| Feature | Begründung |
+|---------|------------|
+
 ### social
 | Feature | Begründung |
 |---------|------------|
@@ -251,6 +330,10 @@
 | mock | Social-Feature |
 | personalreact | Social-Feature |
 
+### streams
+| Feature | Begründung |
+|---------|------------|
+
 ### support
 | Feature | Begründung |
 |---------|------------|
@@ -259,6 +342,22 @@
 | reports | Support-Feature |
 | cmdchannel | Support-Feature |
 | clearchannel | Support-Feature |
+
+### tags
+| Feature | Begründung |
+|---------|------------|
+
+### translate
+| Feature | Begründung |
+|---------|------------|
+
+### trivia
+| Feature | Begründung |
+|---------|------------|
+
+### uptime
+| Feature | Begründung |
+|---------|------------|
 
 ### utility
 | Feature | Begründung |
@@ -278,6 +377,10 @@
 | forcemention | Utility-Feature |
 | rumblenotifier | Utility-Feature |
 | beautify | Utility-Feature |
+
+### warnings
+| Feature | Begründung |
+|---------|------------|
 
 ---
 
