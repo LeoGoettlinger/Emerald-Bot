@@ -2,75 +2,85 @@
 
 **Prinzip:** Jedes Feature existiert in GENAU EINEM ULTIMATIV-Modul.
 
+**Modul-Anzahl:** 50 (Range: 25-55)
+**Source Cogs:** 178
+**Code Features:** 161
+**Dokumentierte Features:** 159
+
 ---
 
 ## Feature-Zuweisung
 
-### moderation
+### analytics
 | Feature | Begründung |
 |---------|------------|
-| ban | Kern-Moderation |
-| kick | Kern-Moderation |
-| slowmode | Kern-Moderation |
-| tempban | Kern-Moderation |
-| tempmute | Kern-Moderation |
-| voiceban | Kern-Moderation |
-| voicekick | Kern-Moderation |
-| filter | Kern-Moderation |
-| mod | Kern-Moderation |
-| mutes | Kern-Moderation |
-| warnings | Kern-Moderation |
-| antihonde | Kern-Moderation |
+| serverstats | Analytics-Feature |
+| uptime | Analytics-Feature |
+| guildstats | Analytics-Feature |
+| presencechart | Analytics-Feature |
+| servsupporters | Analytics-Feature |
+| banchart | Analytics-Feature |
+| stattrack | Analytics-Feature |
+| betteruptime | Analytics-Feature |
+| inviteblocklist | Analytics-Feature |
+| covidgraph | Analytics-Feature |
+| googletrends | Analytics-Feature |
 
-### security
+### automation
 | Feature | Begründung |
 |---------|------------|
-| antinuke | Sicherheits-Feature |
-| automod | Sicherheits-Feature |
-| simplesanction | Sicherheits-Feature |
-| onlyallow | Sicherheits-Feature |
-| permissionslocker | Sicherheits-Feature |
-| honeypot | Sicherheits-Feature |
-| altdentifier | Sicherheits-Feature |
-| ip | Sicherheits-Feature |
-| security | Sicherheits-Feature |
+| reacttocommand | Automation-Feature |
+| commandsbuttons | Automation-Feature |
+| urlbuttons | Automation-Feature |
+| dropdownstexts | Automation-Feature |
+| lastmentions | Automation-Feature |
+| retrigger | Automation-Feature |
+| tags | Automation-Feature |
+| blocks | Automation-Feature |
+| mixins | Automation-Feature |
 
-### server_management
+### backup
 | Feature | Begründung |
 |---------|------------|
-| admin | Server-Konfiguration |
-| alias | Server-Konfiguration |
-| aliases | Server-Konfiguration |
-| customcom | Server-Konfiguration |
-| permissions | Server-Konfiguration |
-| cleanup | Server-Konfiguration |
-| prefix | Server-Konfiguration |
-| serverdescription | Server-Konfiguration |
-| greeting | Server-Konfiguration |
-| goodbye | Server-Konfiguration |
-| transferchannel | Server-Konfiguration |
-| teams | Server-Konfiguration |
+| exportchannel | Backup-Feature |
 
-### role_management
+### communication
 | Feature | Begründung |
 |---------|------------|
-| rolesbuttons | Rollen-Feature |
-| temproles | Rollen-Feature |
-| memberprefix | Rollen-Feature |
-| roletools | Rollen-Feature |
-| roleutils | Rollen-Feature |
-| viewpermissions | Rollen-Feature |
+| translate | Kommunikation-Feature |
+| weather | Kommunikation-Feature |
+| timechannel | Kommunikation-Feature |
+| customping | Kommunikation-Feature |
+| disboardreminder | Kommunikation-Feature |
+| mentionprefix | Kommunikation-Feature |
+| getloc | Kommunikation-Feature |
+| reach | Kommunikation-Feature |
+| madtranslate | Kommunikation-Feature |
 
-### logging
+### customization
 | Feature | Begründung |
 |---------|------------|
-| modlog | Logging-Feature |
-| consolelogs | Logging-Feature |
-| autotraceback | Logging-Feature |
-| ctrlz | Logging-Feature |
-| extendedmodlog | Logging-Feature |
-| cmdlog | Logging-Feature |
-| caseinsensitive | Logging-Feature |
+| draw | Anpassung-Feature |
+| emojimixup | Anpassung-Feature |
+| hue | Anpassung-Feature |
+| editfile | Anpassung-Feature |
+| ctxvar | Anpassung-Feature |
+
+### developer_tools
+| Feature | Begründung |
+|---------|------------|
+| dev | Entwicklungs-Feature |
+| devutils | Entwicklungs-Feature |
+| codesnippets | Entwicklungs-Feature |
+| lintcodes | Entwicklungs-Feature |
+| runcode | Entwicklungs-Feature |
+| sudo | Entwicklungs-Feature |
+
+### economy
+| Feature | Begründung |
+|---------|------------|
+| economy | Wirtschaft-Feature |
+| alignment | Wirtschaft-Feature |
 
 ### entertainment
 | Feature | Begründung |
@@ -103,6 +113,153 @@
 | onepiecebounties | Unterhaltung-Feature |
 | onepiecegame | Unterhaltung-Feature |
 
+### events
+| Feature | Begründung |
+|---------|------------|
+| eventposter | Event-Feature |
+| adventcalendar | Event-Feature |
+| buttonpoll | Event-Feature |
+| badges | Event-Feature |
+
+### gaming
+| Feature | Begründung |
+|---------|------------|
+| minecraft | Gaming-Feature |
+| karutadropleaderboard | Gaming-Feature |
+| disurlvotestracker | Gaming-Feature |
+| rumbleroyaleutils | Gaming-Feature |
+| rumblerotifier | Gaming-Feature |
+| runescape | Gaming-Feature |
+| destiny | Gaming-Feature |
+| hockey | Gaming-Feature |
+| fivemstatus | Gaming-Feature |
+| kofitracker | Gaming-Feature |
+
+### information
+| Feature | Begründung |
+|---------|------------|
+| dictionary | Information-Feature |
+| discordsearch | Information-Feature |
+| seen | Information-Feature |
+| snipe | Information-Feature |
+| citation | Information-Feature |
+| status | Information-Feature |
+
+### integrations
+| Feature | Begründung |
+|---------|------------|
+| tweets | Integrations-Feature |
+| spotify | Integrations-Feature |
+| nasa | Integrations-Feature |
+| twitch | Integrations-Feature |
+| webhook | Integrations-Feature |
+| embedutils | Integrations-Feature |
+| discordedit | Integrations-Feature |
+| discordmodals | Integrations-Feature |
+| gistshandler | Integrations-Feature |
+| getdocs | Integrations-Feature |
+| github | Integrations-Feature |
+| ghissues | Integrations-Feature |
+| pfpimgen | Integrations-Feature |
+
+### logging
+| Feature | Begründung |
+|---------|------------|
+| modlog | Logging-Feature |
+| consolelogs | Logging-Feature |
+| autotraceback | Logging-Feature |
+| ctrlz | Logging-Feature |
+| extendedmodlog | Logging-Feature |
+| cmdlog | Logging-Feature |
+| caseinsensitive | Logging-Feature |
+
+### media
+| Feature | Begründung |
+|---------|------------|
+| image | Media-Feature |
+| streams | Media-Feature |
+| audio | Media-Feature |
+| imagemaker | Media-Feature |
+| imgflip | Media-Feature |
+| apngfilter | Media-Feature |
+| addimage | Media-Feature |
+| reddit | Media-Feature |
+| autoping | Media-Feature |
+| starboard | Media-Feature |
+| linkquoter | Media-Feature |
+
+### moderation
+| Feature | Begründung |
+|---------|------------|
+| ban | Kern-Moderation |
+| kick | Kern-Moderation |
+| slowmode | Kern-Moderation |
+| tempban | Kern-Moderation |
+| tempmute | Kern-Moderation |
+| voiceban | Kern-Moderation |
+| voicekick | Kern-Moderation |
+| filter | Kern-Moderation |
+| mod | Kern-Moderation |
+| mutes | Kern-Moderation |
+| warnings | Kern-Moderation |
+| antihonde | Kern-Moderation |
+
+### role_management
+| Feature | Begründung |
+|---------|------------|
+| rolesbuttons | Rollen-Feature |
+| temproles | Rollen-Feature |
+| memberprefix | Rollen-Feature |
+| roletools | Rollen-Feature |
+| roleutils | Rollen-Feature |
+| viewpermissions | Rollen-Feature |
+
+### security
+| Feature | Begründung |
+|---------|------------|
+| antinuke | Sicherheits-Feature |
+| automod | Sicherheits-Feature |
+| simplesanction | Sicherheits-Feature |
+| onlyallow | Sicherheits-Feature |
+| permissionslocker | Sicherheits-Feature |
+| honeypot | Sicherheits-Feature |
+| altdentifier | Sicherheits-Feature |
+| ip | Sicherheits-Feature |
+
+### server_management
+| Feature | Begründung |
+|---------|------------|
+| admin | Server-Konfiguration |
+| alias | Server-Konfiguration |
+| aliases | Server-Konfiguration |
+| customcom | Server-Konfiguration |
+| permissions | Server-Konfiguration |
+| cleanup | Server-Konfiguration |
+| prefix | Server-Konfiguration |
+| serverdescription | Server-Konfiguration |
+| greeting | Server-Konfiguration |
+| goodbye | Server-Konfiguration |
+| transferchannel | Server-Konfiguration |
+| teams | Server-Konfiguration |
+
+### social
+| Feature | Begründung |
+|---------|------------|
+| compliment | Social-Feature |
+| insult | Social-Feature |
+| rekt | Social-Feature |
+| mock | Social-Feature |
+| personalreact | Social-Feature |
+
+### support
+| Feature | Begründung |
+|---------|------------|
+| tickets | Support-Feature |
+| tickettool | Support-Feature |
+| reports | Support-Feature |
+| cmdchannel | Support-Feature |
+| clearchannel | Support-Feature |
+
 ### utility
 | Feature | Begründung |
 |---------|------------|
@@ -122,160 +279,7 @@
 | rumblenotifier | Utility-Feature |
 | beautify | Utility-Feature |
 
-### media
-| Feature | Begründung |
-|---------|------------|
-| image | Media-Feature |
-| streams | Media-Feature |
-| audio | Media-Feature |
-| imagemaker | Media-Feature |
-| imgflip | Media-Feature |
-| apngfilter | Media-Feature |
-| addimage | Media-Feature |
-| reddit | Media-Feature |
-| autoping | Media-Feature |
-| starboard | Media-Feature |
-| linkquoter | Media-Feature |
-
-### gaming
-| Feature | Begründung |
-|---------|------------|
-| minecraft | Gaming-Feature |
-| karutadropleaderboard | Gaming-Feature |
-| disurlvotestracker | Gaming-Feature |
-| rumbleroyaleutils | Gaming-Feature |
-| rumblerotifier | Gaming-Feature |
-| runescape | Gaming-Feature |
-| destiny | Gaming-Feature |
-| hockey | Gaming-Feature |
-| fivemstatus | Gaming-Feature |
-| kofitracker | Gaming-Feature |
-
-### support
-| Feature | Begründung |
-|---------|------------|
-| tickets | Support-Feature |
-| tickettool | Support-Feature |
-| reports | Support-Feature |
-| cmdchannel | Support-Feature |
-| clearchannel | Support-Feature |
-
-### automation
-| Feature | Begründung |
-|---------|------------|
-| reacttocommand | Automation-Feature |
-| commandsbuttons | Automation-Feature |
-| urlbuttons | Automation-Feature |
-| dropdownstexts | Automation-Feature |
-| lastmentions | Automation-Feature |
-| retrigger | Automation-Feature |
-| tags | Automation-Feature |
-| blocks | Automation-Feature |
-| mixins | Automation-Feature |
-
-### analytics
-| Feature | Begründung |
-|---------|------------|
-| serverstats | Analytics-Feature |
-| uptime | Analytics-Feature |
-| guildstats | Analytics-Feature |
-| presencechart | Analytics-Feature |
-| servsupporters | Analytics-Feature |
-| banchart | Analytics-Feature |
-| stattrack | Analytics-Feature |
-| betteruptime | Analytics-Feature |
-| inviteblocklist | Analytics-Feature |
-| covidgraph | Analytics-Feature |
-| googletrends | Analytics-Feature |
-
-### economy
-| Feature | Begründung |
-|---------|------------|
-| economy | Wirtschaft-Feature |
-| alignment | Wirtschaft-Feature |
-
-### communication
-| Feature | Begründung |
-|---------|------------|
-| translate | Kommunikation-Feature |
-| weather | Kommunikation-Feature |
-| timechannel | Kommunikation-Feature |
-| customping | Kommunikation-Feature |
-| disboardreminder | Kommunikation-Feature |
-| mentionprefix | Kommunikation-Feature |
-| getloc | Kommunikation-Feature |
-| reach | Kommunikation-Feature |
-| madtranslate | Kommunikation-Feature |
-
-### integrations
-| Feature | Begründung |
-|---------|------------|
-| tweets | Integrations-Feature |
-| spotify | Integrations-Feature |
-| nasa | Integrations-Feature |
-| twitch | Integrations-Feature |
-| webhook | Integrations-Feature |
-| embedutils | Integrations-Feature |
-| discordedit | Integrations-Feature |
-| discordmodals | Integrations-Feature |
-| gistshandler | Integrations-Feature |
-| getdocs | Integrations-Feature |
-| github | Integrations-Feature |
-| ghissues | Integrations-Feature |
-| pfpimgen | Integrations-Feature |
-
-### customization
-| Feature | Begründung |
-|---------|------------|
-| draw | Anpassung-Feature |
-| emojimixup | Anpassung-Feature |
-| hue | Anpassung-Feature |
-| editfile | Anpassung-Feature |
-| ctxvar | Anpassung-Feature |
-
-### information
-| Feature | Begründung |
-|---------|------------|
-| dictionary | Information-Feature |
-| discordsearch | Information-Feature |
-| seen | Information-Feature |
-| snipe | Information-Feature |
-| citation | Information-Feature |
-| status | Information-Feature |
-
-### backup
-| Feature | Begründung |
-|---------|------------|
-| exportchannel | Backup-Feature |
-
-### developer_tools
-| Feature | Begründung |
-|---------|------------|
-| dev | Entwicklungs-Feature |
-| devutils | Entwicklungs-Feature |
-| codesnippets | Entwicklungs-Feature |
-| lintcodes | Entwicklungs-Feature |
-| runcode | Entwicklungs-Feature |
-| sudo | Entwicklungs-Feature |
-
-### social
-| Feature | Begründung |
-|---------|------------|
-| compliment | Social-Feature |
-| insult | Social-Feature |
-| rekt | Social-Feature |
-| mock | Social-Feature |
-| personalreact | Social-Feature |
-
-### events
-| Feature | Begründung |
-|---------|------------|
-| eventposter | Event-Feature |
-| adventcalendar | Event-Feature |
-| buttonpoll | Event-Feature |
-| badges | Event-Feature |
-
 ---
 
-*Erstellt am: 2026-08-28*
+*Erstellt am: 2026-08-29*
 *Version: 3.5.0*

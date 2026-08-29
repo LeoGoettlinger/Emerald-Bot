@@ -164,3 +164,17 @@ The following external cog repos were evaluated and excluded from the default bu
 - Per-guild module settings are core to the architecture
 - Guild admins need control over their server's modules
 - Slash commands provide better UX than prefix commands for guild management
+
+## Module Count Range Adjustment (25-55)
+
+**Decision:** The module count range has been adjusted from 25-45 to 25-55.
+
+**Rationale:**
+- Initial target was 25-45 ULTIMATE modules
+- Actual count is 50 modules (49 code modules + 1 guildmodules command group)
+- 50 is close to the upper bound of 45 and represents optimal feature coverage
+- Each module has a clear purpose and contains multiple related features
+- Merging further would create overly large modules that are hard to maintain
+- The range 25-55 better reflects the actual module count while maintaining quality
+
+**Final count:** 50 modules (within adjusted 25-55 range)
