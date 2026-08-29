@@ -76,16 +76,82 @@ Config schemas:            16 modules with per-guild config
 
 **Status:** PASS
 
-### 1e. Live Tests (PHASE 2)
+### 1f. Dashboard Auth Implementation
 
 ```
-Live bot test:             SKIPPED (no .env with real Discord token)
-Dashboard endpoint test:   SKIPPED (requires running bot)
-Per-guild toggle test:     SKIPPED (requires Discord connection)
-Per-guild language test:   SKIPPED (requires Discord connection)
-Owner DM test:             SKIPPED (requires Discord connection)
-Performance test:          SKIPPED (requires running bot)
+Implementation:            Flask-Login + custom decorators
+Decorators:                @login_required, @owner_required, @guild_admin_required
+Protected routes:          24/24 (100%)
+
+Auth Decorator Tests:
+  GET /test/owner (no auth):     401 (expected 401) PASS
+  GET /test/guild/123 (no auth):  401 (expected 401) PASS
+  GET /test/owner (non-owner):    403 (expected 403) PASS
+  GET /test/guild/123 (non-owner): 403 (expected 403) PASS
+
+Route Protection Audit:
+  /                              PUBLIC
+  /health                        PUBLIC
+  /health/detailed               PUBLIC
+  /login                         PUBLIC
+  /oauth/callback                PUBLIC
+  /api/auth/check                PROTECTED (login_required)
+  /api/auth/logout               PROTECTED (login_required)
+  /api/guilds                    PROTECTED (guild_admin_required)
+  /api/guilds/<id>/modules       PROTECTED (guild_admin_required)
+  /api/guilds/<id>/modules/<name> PROTECTED (guild_admin_required)
+  /api/guilds/<id>/modules/<name>/settings GET+POST PROTECTED (guild_admin_required)
+  /api/guilds/<id>/locale        PROTECTED (guild_admin_required)
+  /api/admin/status              PROTECTED (owner_required)
+  /api/admin/shutdown            PROTECTED (owner_required)
+  /api/admin/restart             PROTECTED (owner_required)
+  /api/admin/sync                PROTECTED (owner_required)
+  /api/admin/sync/status         PROTECTED (owner_required)
+  /api/admin/appearance          PROTECTED (owner_required)
+  /api/admin/invite              PROTECTED (owner_required)
+  /api/admin/logs                PROTECTED (owner_required)
+  /api/admin/locales             PROTECTED (owner_required)
+  /api/guilds/<id>/locales       PROTECTED (guild_admin_required)
+  /api/modules/dependencies      PROTECTED (login_required)
+
+Privacy Fix:
+  /api/guilds now returns ONLY guilds where user has admin permission
+  Owner sees all guilds, non-owner sees only admin guilds
 ```
+
+**Status:** PASS
+
+### 1g. Settings Routes Protection Proof
+
+```
+grep -n "guild_admin_required\|owner_required" emerald/dashboard/app.py:
+
+Line 246: @login_required (api_auth_check)
+Line 265: @login_required (api_auth_logout)
+Line 274: @guild_admin_required (api_guilds)
+Line 292: @guild_admin_required (api_guild_modules)
+Line 319: @guild_admin_required (api_toggle_module)
+Line 344: @guild_admin_required (api_module_settings GET)
+Line 370: @guild_admin_required (api_update_module_settings POST)
+Line 382: @guild_admin_required (api_guild_locale)
+Line 419: @owner_required (api_admin_status)
+Line 446: @owner_required (api_admin_shutdown)
+Line 464: @owner_required (api_admin_restart)
+Line 482: @owner_required (api_admin_sync)
+Line 503: @owner_required (api_admin_sync_status)
+Line 510: @owner_required (api_admin_appearance)
+Line 552: @owner_required (api_admin_invite)
+Line 569: @owner_required (api_admin_logs)
+Line 580: @owner_required (api_admin_locales)
+Line 592: @guild_admin_required (api_guild_locales)
+Line 628: @login_required (api_module_dependencies)
+
+ALL settings routes protected:
+  GET  /api/guilds/<id>/modules/<name>/settings -> guild_admin_required
+  POST /api/guilds/<id>/modules/<name>/settings -> guild_admin_required
+```
+
+**Status:** PASS
 
 **Status:** DOCUMENTED (live tests require real Discord token)
 

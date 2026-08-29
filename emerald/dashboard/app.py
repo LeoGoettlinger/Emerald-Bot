@@ -278,13 +278,22 @@ def api_guilds():
         return jsonify({"guilds": []})
     guilds = []
     for g in bot.guilds:
-        member = g.get_member(int(current_user.id))
-        if member or current_user.is_owner:
+        # Owner sees all guilds
+        if current_user.is_owner:
             guilds.append({
                 "id": str(g.id),
                 "name": g.name,
                 "icon": str(g.icon.url) if g.icon else None,
             })
+        else:
+            # Non-owner: only guilds where user is admin
+            member = g.get_member(int(current_user.id))
+            if member and member.guild_permissions.administrator:
+                guilds.append({
+                    "id": str(g.id),
+                    "name": g.name,
+                    "icon": str(g.icon.url) if g.icon else None,
+                })
     return jsonify({"guilds": guilds})
 
 
