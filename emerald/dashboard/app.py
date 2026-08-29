@@ -11,6 +11,7 @@ from datetime import datetime
 from functools import wraps
 
 import aiohttp
+from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from emerald.core.i18n import Translator
 
 _ = Translator("Dashboard", __file__)
@@ -20,6 +21,7 @@ log = logging.getLogger("emerald.dashboard")
 DASH_CLIENT_ID = os.environ.get("DASH_CLIENT_ID", "")
 DASH_CLIENT_SECRET = os.environ.get("DASH_CLIENT_SECRET", "")
 DASH_PORT = int(os.environ.get("DASH_PORT", "2504"))
+OWNER_ID = os.environ.get("OWNER_ID", "")
 
 app = Flask(
     __name__,
@@ -27,6 +29,73 @@ app = Flask(
     template_folder="templates",
 )
 app.secret_key = os.environ.get("DASH_SECRET_KEY", "emerald-dashboard-secret-change-me")
+
+# Flask-Login setup
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login"
+login_manager.session_protection = "strong"
+
+
+class DashboardUser(UserMixin):
+    """User class for Flask-Login."""
+
+    def __init__(self, user_id, username, avatar=None):
+        self.id = str(user_id)
+        self.username = username
+        self.avatar = avatar
+
+    def get_id(self):
+        return self.id
+
+    @property
+    def is_owner(self):
+        return self.id == OWNER_ID
+
+
+# Store logged-in users in memory (user_id -> DashboardUser)
+_login_users = {}
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    """Load user from session."""
+    return _login_users.get(user_id)
+
+
+def owner_required(f):
+    """Decorator to require owner access."""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated:
+            return jsonify({"error": "Authentication required"}), 401
+        if not current_user.is_owner:
+            return jsonify({"error": "Owner access required"}), 403
+        return f(*args, **kwargs)
+    return decorated_function
+
+
+def guild_admin_required(f):
+    """Decorator to require guild admin access."""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated:
+            return jsonify({"error": "Authentication required"}), 401
+        # Owner always has access
+        if current_user.is_owner:
+            return f(*args, **kwargs)
+        # Check guild admin permission
+        guild_id = kwargs.get("guild_id")
+        if guild_id:
+            bot = _get_bot()
+            if bot:
+                guild = bot.get_guild(int(guild_id))
+                if guild:
+                    member = guild.get_member(int(current_user.id))
+                    if member and member.guild_permissions.administrator:
+                        return f(*args, **kwargs)
+        return jsonify({"error": "Guild admin access required"}), 403
+    return decorated_function
 
 _bot_instance = None
 _bot_lock = threading.Lock()
@@ -159,56 +228,68 @@ def oauth_callback():
         user_resp.raise_for_status()
         user_data = user_resp.json()
         
-        session["discord_user"] = {
-            "id": user_data.get("id"),
-            "username": user_data.get("username"),
-            "avatar": user_data.get("avatar"),
-        }
+        user_id = str(user_data.get("id"))
+        username = user_data.get("username", "Unknown")
+        avatar = user_data.get("avatar")
+        
+        # Create Flask-Login user
+        user = DashboardUser(user_id, username, avatar)
+        _login_users[user_id] = user
+        login_user(user)
+        
         return redirect("/")
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
 
 @app.route("/api/auth/check")
+@login_required
 def api_auth_check():
-    user = session.get("discord_user")
-    if not user:
-        return jsonify({"authenticated": False})
-    
     bot = _get_bot()
     is_owner = False
     if bot:
-        is_owner = str(user["id"]) in {str(uid) for uid in bot.owner_ids} or str(user["id"]) == str(bot.owner_id)
+        is_owner = current_user.is_owner
     
     return jsonify({
         "authenticated": True,
-        "user": user,
+        "user": {
+            "id": current_user.id,
+            "username": current_user.username,
+            "avatar": current_user.avatar,
+        },
         "is_owner": is_owner,
     })
 
 
 @app.route("/api/auth/logout", methods=["POST"])
+@login_required
 def api_auth_logout():
-    session.pop("discord_user", None)
+    user_id = current_user.id
+    _login_users.pop(user_id, None)
+    logout_user()
     return jsonify({"status": "logged out"})
 
 
 @app.route("/api/guilds")
+@guild_admin_required
 def api_guilds():
     bot = _get_bot()
     if bot is None:
         return jsonify({"guilds": []})
     guilds = []
     for g in bot.guilds:
-        guilds.append({
-            "id": str(g.id),
-            "name": g.name,
-            "icon": str(g.icon.url) if g.icon else None,
-        })
+        member = g.get_member(int(current_user.id))
+        if member or current_user.is_owner:
+            guilds.append({
+                "id": str(g.id),
+                "name": g.name,
+                "icon": str(g.icon.url) if g.icon else None,
+            })
     return jsonify({"guilds": guilds})
 
 
 @app.route("/api/guilds/<guild_id>/modules")
+@guild_admin_required
 def api_guild_modules(guild_id):
     from emerald.core._cog_manager import ModuleManager, GUILD_MODULES
     try:
@@ -235,6 +316,7 @@ def api_guild_modules(guild_id):
 
 
 @app.route("/api/guilds/<guild_id>/modules/<module_name>", methods=["POST"])
+@guild_admin_required
 def api_toggle_module(guild_id, module_name):
     bot = _get_bot()
     if bot is None:
@@ -259,6 +341,7 @@ def api_toggle_module(guild_id, module_name):
 
 
 @app.route("/api/guilds/<guild_id>/modules/<module_name>/settings")
+@guild_admin_required
 def api_module_settings(guild_id, module_name):
     bot = _get_bot()
     settings = {}
@@ -284,6 +367,7 @@ def api_module_settings(guild_id, module_name):
 
 
 @app.route("/api/guilds/<guild_id>/modules/<module_name>/settings", methods=["POST"])
+@guild_admin_required
 def api_update_module_settings(guild_id, module_name):
     data = request.get_json() or {}
     return jsonify({
@@ -295,6 +379,7 @@ def api_update_module_settings(guild_id, module_name):
 
 
 @app.route("/api/guilds/<guild_id>/locale", methods=["GET", "POST"])
+@guild_admin_required
 def api_guild_locale(guild_id):
     bot = _get_bot()
     if bot is None:
@@ -331,6 +416,7 @@ def api_guild_locale(guild_id):
 
 
 @app.route("/api/admin/status")
+@owner_required
 def api_admin_status():
     bot = _get_bot()
     if bot is None:
@@ -357,6 +443,7 @@ def api_admin_status():
 
 
 @app.route("/api/admin/shutdown", methods=["POST"])
+@owner_required
 def api_admin_shutdown():
     bot = _get_bot()
     if bot is None:
@@ -374,6 +461,7 @@ def api_admin_shutdown():
 
 
 @app.route("/api/admin/restart", methods=["POST"])
+@owner_required
 def api_admin_restart():
     bot = _get_bot()
     if bot is None:
@@ -391,6 +479,7 @@ def api_admin_restart():
 
 
 @app.route("/api/admin/sync", methods=["POST"])
+@owner_required
 def api_admin_sync():
     bot = _get_bot()
     if bot is None:
@@ -411,12 +500,14 @@ def api_admin_sync():
 
 
 @app.route("/api/admin/sync/status")
+@owner_required
 def api_admin_sync_status():
     with _sync_status_lock:
         return jsonify(_sync_status)
 
 
 @app.route("/api/admin/appearance", methods=["GET", "POST"])
+@owner_required
 def api_admin_appearance():
     bot = _get_bot()
     if bot is None:
@@ -458,6 +549,7 @@ def api_admin_appearance():
 
 
 @app.route("/api/admin/invite")
+@owner_required
 def api_admin_invite():
     bot = _get_bot()
     if bot is None:
@@ -474,6 +566,7 @@ def api_admin_invite():
 
 
 @app.route("/api/admin/logs")
+@owner_required
 def api_admin_logs():
     with _log_buffer_lock:
         logs = list(_log_buffer)
@@ -484,6 +577,7 @@ def api_admin_logs():
 
 
 @app.route("/api/admin/locales")
+@owner_required
 def api_admin_locales():
     from emerald.core._i18n import SUPPORTED_LOCALES
     return jsonify({
@@ -495,6 +589,7 @@ def api_admin_locales():
 
 
 @app.route("/api/guilds/<guild_id>/locales")
+@guild_admin_required
 def api_guild_locales(guild_id):
     bot = _get_bot()
     if bot is None:
@@ -530,6 +625,7 @@ def api_guild_locales(guild_id):
 
 
 @app.route("/api/modules/dependencies")
+@login_required
 def api_module_dependencies():
     from emerald.core._cog_manager import GUILD_MODULES
     dependencies = {

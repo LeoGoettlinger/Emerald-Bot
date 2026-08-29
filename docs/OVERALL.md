@@ -475,36 +475,32 @@ Guild-Admins können über das Dashboard:
 
 ### 8.1 Endpunkte
 
-**Sicherheitshinweis:** Die meisten Dashboard-Endpunkte haben keine explizite Authentifizierung im Code. Dies ist ein bekanntes Sicherheitsrisiko (siehe Abschnitt 14). In Produktion sollte das Dashboard hinter einem Reverse Proxy mit Auth geschützt werden.
-
-| Methode | Pfad | Auth (Code) | Beschreibung |
-|---------|------|-------------|--------------|
+| Methode | Pfad | Auth | Beschreibung |
+|---------|------|------|--------------|
 | GET | `/` | public | Startseite |
 | GET | `/health` | public | Gesundheitsprüfung |
 | GET | `/health/detailed` | public | Detaillierte Gesundheit |
 | GET | `/login` | public | OAuth2-Login |
-| GET | `/oauth/callback` | oauth | OAuth2-Callback |
-| GET | `/api/auth/check` | session | Auth-Status prüft Session |
-| POST | `/api/auth/logout` | public | Session löschen |
-| GET | `/api/guilds` | public* | Gilden auflisten |
-| GET | `/api/guilds/<id>/modules` | public* | Module einer Gilde |
-| POST | `/api/guilds/<id>/modules/<name>` | public* | Modul ein/aus |
-| GET | `/api/guilds/<id>/modules/<name>/settings` | public* | Modul-Einstellungen |
-| POST | `/api/guilds/<id>/modules/<name>/settings` | public* | Einstellungen speichern |
-| GET,POST | `/api/guilds/<id>/locale` | public* | Gilden-Sprache |
-| GET | `/api/admin/status` | public* | Admin-Status |
-| POST | `/api/admin/shutdown` | public* | Bot herunterfahren |
-| POST | `/api/admin/restart` | public* | Bot neu starten |
-| POST | `/api/admin/sync` | public* | Befehle synchronisieren |
-| GET | `/api/admin/sync/status` | public* | Sync-Status |
-| GET,POST | `/api/admin/appearance` | public* | Erscheinungsbild |
-| GET | `/api/admin/invite` | public* | Bot-Einladung (Admin-Rechte) |
-| GET | `/api/admin/logs` | public* | Logs anzeigen |
-| GET | `/api/admin/locales` | public* | Verfügbare Sprachen |
-| GET | `/api/guilds/<id>/locales` | public* | Gilden-Sprachen |
-| GET | `/api/modules/dependencies` | public* | Modul-Abhängigkeiten |
-
-\* *Keine explizite Auth-Prüfung im Code. Sollte in Produktion geschützt werden.*
+| GET | `/oauth/callback` | public | OAuth2-Callback |
+| GET | `/api/auth/check` | logged_in | Auth-Status prüfen |
+| POST | `/api/auth/logout` | logged_in | Session löschen |
+| GET | `/api/guilds` | guild_admin | Gilden auflisten |
+| GET | `/api/guilds/<id>/modules` | guild_admin | Module einer Gilde |
+| POST | `/api/guilds/<id>/modules/<name>` | guild_admin | Modul ein/aus |
+| GET | `/api/guilds/<id>/modules/<name>/settings` | guild_admin | Modul-Einstellungen |
+| POST | `/api/guilds/<id>/modules/<name>/settings` | guild_admin | Einstellungen speichern |
+| GET,POST | `/api/guilds/<id>/locale` | guild_admin | Gilden-Sprache |
+| GET | `/api/admin/status` | owner | Admin-Status |
+| POST | `/api/admin/shutdown` | owner | Bot herunterfahren |
+| POST | `/api/admin/restart` | owner | Bot neu starten |
+| POST | `/api/admin/sync` | owner | Befehle synchronisieren |
+| GET | `/api/admin/sync/status` | owner | Sync-Status |
+| GET,POST | `/api/admin/appearance` | owner | Erscheinungsbild |
+| GET | `/api/admin/invite` | owner | Bot-Einladung (Admin-Rechte) |
+| GET | `/api/admin/logs` | owner | Logs anzeigen |
+| GET | `/api/admin/locales` | owner | Verfügbare Sprachen |
+| GET | `/api/guilds/<id>/locales` | guild_admin | Gilden-Sprachen |
+| GET | `/api/modules/dependencies` | logged_in | Modul-Abhängigkeiten |
 
 ### 8.2 UI-Funktionen
 
@@ -684,7 +680,10 @@ https://<deine-domain>/oauth/callback
 5. **Kein Multi-Instanz:** Eine `emerald_data/` pro Bot-Instanz
 6. **TagScript-Abhängigkeit:** Wird bei jedem Start neu installiert
 7. **Kein automatisches Update:** Module müssen manuell aktualisiert werden
-8. **Dashboard-Sicherheit:** Die meisten Dashboard-Endpunkte haben keine explizite Authentifizierung. Das Dashboard sollte in Produktion hinter einem Reverse Proxy mit OAuth2-Schutz betrieben werden.
+8. **Dashboard-Authentifizierung:** Alle API-Endpunkte sind jetzt mit Flask-Login geschützt. Öffentliche Endpunkte: `/health`, `/login`, `/oauth/callback`. |
+| logged_in: `/api/auth/*`, `/api/modules/dependencies` |
+| guild_admin: `/api/guilds/<id>/*` |
+| owner: `/api/admin/*` |
 9. **Doppelte Cogs:** Einige Module (analytics/serverstats) enthalten identische Cogs, was zu doppelten Befehlsregistrierungen führen kann.
 
 ---
