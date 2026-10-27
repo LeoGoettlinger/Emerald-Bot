@@ -1,0 +1,10 @@
+{
+    "name": "Birthdays",
+    "description": "Birthday tracking with announcements and role rewards",
+    "author": ["Emerald Bot Team"],
+    "short": "Birthday system with announcements and role rewards",
+    "tags": ["birthdays"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

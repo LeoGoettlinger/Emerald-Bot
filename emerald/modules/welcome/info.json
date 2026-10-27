@@ -1,0 +1,10 @@
+{
+    "name": "Welcome",
+    "description": "Welcome and goodbye message system with customizable embeds and auto-roles",
+    "author": ["Emerald Bot Team"],
+    "short": "Welcome/goodbye system with embeds and auto-roles",
+    "tags": ["welcome", "moderation"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

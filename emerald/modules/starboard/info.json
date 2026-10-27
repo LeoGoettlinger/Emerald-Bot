@@ -1,0 +1,10 @@
+{
+    "name": "Starboard",
+    "description": "Starboard for highlighting popular messages with configurable thresholds",
+    "author": ["Emerald Bot Team"],
+    "short": "Starboard with configurable thresholds and embeds",
+    "tags": ["starboard", "engagement"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

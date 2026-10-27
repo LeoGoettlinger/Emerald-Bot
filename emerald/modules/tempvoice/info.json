@@ -1,0 +1,10 @@
+{
+    "name": "TempVoice",
+    "description": "Temporary voice channels with auto-creation and management",
+    "author": ["Emerald Bot Team"],
+    "short": "Automatic temporary voice channels",
+    "tags": ["voice", "utility"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

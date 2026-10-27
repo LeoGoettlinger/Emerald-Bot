@@ -1,0 +1,10 @@
+{
+    "name": "Suggestions",
+    "description": "Suggestion system with voting, status tracking, and dashboard integration",
+    "author": ["Emerald Bot Team"],
+    "short": "Suggestion system inspired by Nova Bot and GalaxyBot",
+    "tags": ["suggestions"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

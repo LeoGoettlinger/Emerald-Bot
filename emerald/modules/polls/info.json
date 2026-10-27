@@ -1,0 +1,10 @@
+{
+    "name": "Polls",
+    "description": "Advanced poll system with multiple options, durations, and voting",
+    "author": ["Emerald Bot Team"],
+    "short": "Poll system with buttons and reaction-based voting",
+    "tags": ["polls"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

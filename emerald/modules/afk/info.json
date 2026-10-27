@@ -1,0 +1,10 @@
+{
+    "name": "AFK",
+    "description": "AFK system with auto-responses, nickname management, and DMs",
+    "author": ["Emerald Bot Team"],
+    "short": "AFK system with auto-replies and nickname changes",
+    "tags": ["afk"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

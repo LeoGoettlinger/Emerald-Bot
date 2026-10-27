@@ -1,0 +1,10 @@
+{
+    "name": "Leveling",
+    "description": "XP and leveling system with role rewards, leaderboards, and voice chat XP",
+    "author": ["Emerald Bot Team"],
+    "short": "Leveling system with XP, role rewards, and leaderboards",
+    "tags": ["leveling", "economy", "xp"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

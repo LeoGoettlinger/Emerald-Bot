@@ -3,797 +3,407 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emerald Bot - Dashboard</title>
-    <style>
-        :root {
-            --emerald: #50C878;
-            --emerald-dark: #2E8B57;
-            --emerald-light: #90EE90;
-            --bg: #0a0f0d;
-            --card: #111916;
-            --card-hover: #1a2420;
-            --text: #e0e0e0;
-            --muted: #9ca3af;
-            --border: #1f2e28;
-            --system: #50C878;
-            --guild: #4a9eff;
-            --danger: #ff5555;
-            --warning: #ffaa00;
-            --admin: #ff6b6b;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-        }
-        .navbar {
-            background: linear-gradient(135deg, #0a1f15 0%, #0f2920 100%);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .navbar h1 {
-            font-size: 1.5rem;
-            color: var(--emerald);
-            letter-spacing: 1px;
-        }
-        .navbar .badge {
-            background: var(--emerald);
-            color: #000;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-        .navbar .auth-section {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        .section {
-            margin-bottom: 3rem;
-        }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--border);
-        }
-        .section-header h2 {
-            font-size: 1.25rem;
-            color: var(--text);
-        }
-        .section-header .icon {
-            font-size: 1.5rem;
-        }
-        .section-header.guild { border-bottom-color: var(--guild); }
-        .section-header.admin { border-bottom-color: var(--admin); }
-        .section-header.guild .icon { color: var(--guild); }
-        .section-header.admin .icon { color: var(--admin); }
-        .modules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-        .module-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.2s;
-        }
-        .module-card:hover {
-            background: var(--card-hover);
-            transform: translateY(-2px);
-            border-color: var(--emerald-dark);
-        }
-        .module-card.guild { border-left: 3px solid var(--guild); }
-        .module-info h3 {
-            font-size: 1rem;
-            margin-bottom: 0.25rem;
-            text-transform: capitalize;
-        }
-        .module-info p {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-        .toggle {
-            position: relative;
-            width: 48px;
-            height: 24px;
-        }
-        .toggle input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        .toggle-slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #333;
-            transition: 0.3s;
-            border-radius: 24px;
-        }
-        .toggle-slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background-color: white;
-            transition: 0.3s;
-            border-radius: 50%;
-        }
-        .toggle input:checked + .toggle-slider {
-            background-color: var(--emerald);
-        }
-        .toggle input:checked + .toggle-slider:before {
-            transform: translateX(24px);
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-        .stat-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        .stat-card .number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--emerald);
-        }
-        .stat-card .label {
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin-top: 0.5rem;
-        }
-        .admin-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        .admin-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--admin);
-            border-radius: 12px;
-            padding: 1.5rem;
-        }
-        .admin-card h3 {
-            color: var(--admin);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: var(--emerald);
-            color: #000;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.9rem;
-        }
-        .btn:hover { background: var(--emerald-dark); color: #fff; }
-        .btn-danger {
-            background: var(--danger);
-            color: #fff;
-        }
-        .btn-danger:hover { background: #cc4444; }
-        .btn-warning {
-            background: var(--warning);
-            color: #000;
-        }
-        .btn-warning:hover { background: #cc8800; }
-        .btn-group {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .info-row:last-child { border-bottom: none; }
-        .info-label { color: var(--muted); }
-        .info-value { color: var(--text); font-weight: 500; }
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--muted);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border);
-            margin-top: 3rem;
-        }
-        .hidden { display: none !important; }
-        .guild-selector {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            color: var(--text);
-            font-size: 1rem;
-            min-width: 250px;
-        }
-        .log-viewer {
-            background: #000;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
-            height: 400px;
-            overflow-y: auto;
-            font-family: 'Courier New', monospace;
-            font-size: 0.85rem;
-            color: #0f0;
-        }
-        .log-entry {
-            padding: 0.2rem 0;
-            border-bottom: 1px solid #111;
-        }
-        .log-time {
-            color: #888;
-        }
-        .log-level-info { color: #0f0; }
-        .log-level-warning { color: #ffaa00; }
-        .log-level-error { color: #ff5555; }
-        .log-level-critical { color: #ff0000; }
-        .invite-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
-            word-break: break-all;
-            font-family: monospace;
-            color: var(--emerald);
-        }
-        .tab-nav {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .tab-nav button {
-            background: none;
-            border: none;
-            color: var(--muted);
-            padding: 0.75rem 1rem;
-            cursor: pointer;
-            font-size: 1rem;
-            border-bottom: 2px solid transparent;
-            transition: all 0.2s;
-        }
-        .tab-nav button.active {
-            color: var(--emerald);
-            border-bottom-color: var(--emerald);
-        }
-        .tab-nav button:hover {
-            color: var(--text);
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .color-preview {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        .color-swatch {
-            width: 60px;
-            height: 60px;
-            border-radius: 8px;
-            border: 2px solid var(--border);
-        }
-    </style>
+    <title>Emerald Bot Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 </head>
 <body>
-    <nav class="navbar">
-        <h1>💎 Emerald Bot</h1>
-        <div class="auth-section">
-            <span class="badge" id="user-badge">Guest</span>
-            <button class="btn" id="auth-button" onclick="authAction()">Login</button>
-        </div>
-    </nav>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-gem"></i>
+                    <span>Emerald</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item" data-page="guilds">
+                        <i class="fas fa-server"></i>
+                        <span>Servers</span>
+                    </div>
+                    <div class="nav-item" data-page="modules">
+                        <i class="fas fa-cubes"></i>
+                        <span>Modules</span>
+                    </div>
+                    <div class="nav-item" data-page="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </div>
+                    <div class="nav-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </div>
+                    <div class="nav-item" data-page="logs">
+                        <i class="fas fa-terminal"></i>
+                        <span>Bot Logs</span>
+                    </div>
+                </div>
+                <div class="nav-divider"></div>
+                <div class="nav-section">
+                    <div class="nav-item" data-page="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </div>
+                    <div class="nav-item" data-page="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help</span>
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="bot-status" id="botStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </aside>
 
-    <div class="container">
-        <div class="tab-nav">
-            <button class="active" onclick="showTab('modules')">🧩 Modules</button>
-            <button class="hidden" id="admin-tab" onclick="showTab('admin')">🔐 Admin</button>
-        </div>
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                    <p class="page-subtitle" id="pageSubtitle">Overview of your Emerald Bot</p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn btn-ghost" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="btn btn-ghost" id="notificationsBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge badge-red" id="notificationBadge" style="display: none;">3</span>
+                        </button>
+                        <div class="user-menu" id="userMenu">
+                            <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="User Avatar" class="user-avatar">
+                            <span class="user-name">Loading...</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
 
-        <div id="tab-modules" class="tab-content active">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="number" id="stat-servers">-</div>
-                    <div class="label">Servers</div>
-                </div>
-                <div class="stat-card">
-                    <div class="number" id="stat-users">-</div>
-                    <div class="label">Users</div>
-                </div>
-                <div class="stat-card">
-                    <div class="number" id="stat-modules">-</div>
-                    <div class="label">Modules</div>
-                </div>
-                <div class="stat-card">
-                    <div class="number" id="stat-uptime">-</div>
-                    <div class="label">Uptime</div>
+            <div class="content">
+                <!-- Dashboard Page -->
+                <div class="page active" id="dashboard-page">
+                    <!-- Status Cards -->
+                    <div class="grid grid-cols-4 gap-6 mb-6" id="statusCards">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <span class="card-title">Bot Status</span>
+                                    <i class="fas fa-robot card-icon" style="color: var(--success);"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="stat-value" id="botStatusText">Offline</div>
+                                    <div class="stat-label">Currently</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <span class="card-title">Servers</span>
+                                    <i class="fas fa-server card-icon" style="color: var(--primary);"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="stat-value" id="serverCount">0</div>
+                                    <div class="stat-label">Connected</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <span class="card-title">Users</span>
+                                    <i class="fas fa-users card-icon" style="color: var(--info);"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="stat-value" id="userCount">0</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="card-header">
+                                    <span class="card-title">Modules</span>
+                                    <i class="fas fa-cubes card-icon" style="color: var(--warning);"></i>
+                                </div>
+                                <div class="card-content">
+                                    <div class="stat-value" id="moduleCount">0</div>
+                                    <div class="stat-label">Active</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="grid grid-cols-2 gap-6 mb-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Server Growth</span>
+                                <span class="card-subtitle">Last 30 days</span>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="serverGrowthChart" height="200"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Message Activity</span>
+                                <span class="card-subtitle">24 hours</span>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="messageActivityChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Recent Activity -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Quick Actions</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button class="btn btn-primary btn-sm">
+                                        <i class="fas fa-terminal"></i> Execute Command
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm">
+                                        <i class="fas fa-sync-alt"></i> Reload Modules
+                                    </button>
+                                    <button class="btn btn-danger btn-sm">
+                                        <i class="fas fa-ban"></i> Ban User
+                                    </button>
+                                    <button class="btn btn-success btn-sm">
+                                        <i class="fas fa-plus"></i> Kick User
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Recent Activity</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-list" id="activityList">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-text">Bot connected successfully</div>
+                                            <div class="activity-time">2 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-cube" style="color: var(--primary);"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <div class="activity-text">Leveling module loaded</div>
+                                            <div class="activity-time">3 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-cog" style="color: var(--muted);"></i>
+                        </div>
+                        <div class="activity-content">
+                                            <div class="activity-text">Configuration updated</div>
+                                            <div class="activity-time">5 minutes ago</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="section">
-                <div class="section-header guild">
-                    <span class="icon">🧩</span>
-                    <div>
-                        <h2>Guild Modules</h2>
-                        <p style="color: var(--muted); font-size: 0.85rem;">Toggle modules per guild. Disabled by default in new guilds.</p>
+            <!-- Guilds Page -->
+            <div class="page" id="guilds-page">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Your Servers</span>
+                        <button class="btn btn-ghost btn-sm">
+                            <i class="fas fa-plus"></i> Add Server
+                        </button>
                     </div>
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <label style="color: var(--muted); margin-right: 0.5rem;">Select Guild:</label>
-                    <select class="guild-selector" id="guild-select" onchange="loadGuildModules(this.value)">
-                        <option value="">Loading...</option>
-                    </select>
-                    <button class="btn" style="margin-left: 1rem;" onclick="loadGuildModules(document.getElementById('guild-select').value)">Refresh</button>
-                </div>
-                <div class="modules-grid" id="guild-modules">
-                    <p style="color: var(--muted);">Loading...</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="tab-admin" class="tab-content">
-            <div class="section">
-                <div class="section-header admin">
-                    <span class="icon">🔐</span>
-                    <div>
-                        <h2>Owner Admin Panel</h2>
-                        <p style="color: var(--muted); font-size: 0.85rem;">Global controls - only visible to bot owner</p>
-                    </div>
-                </div>
-                <div class="admin-grid">
-                    <div class="admin-card">
-                        <h3>⚡ Bot Control</h3>
-                        <div class="info-row">
-                            <span class="info-label">Status</span>
-                            <span class="info-value" id="admin-status">Running</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Latency</span>
-                            <span class="info-value" id="admin-latency">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Guilds</span>
-                            <span class="info-value" id="admin-guilds">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Users</span>
-                            <span class="info-value" id="admin-users">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Uptime</span>
-                            <span class="info-value" id="admin-uptime">-</span>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn btn-warning" onclick="adminAction('restart')">🔄 Restart</button>
-                            <button class="btn btn-danger" onclick="adminAction('shutdown')">⏹️ Shutdown</button>
-                            <button class="btn" onclick="adminAction('sync')">🔄 Sync Slash</button>
-                        </div>
-                    </div>
-
-                    <div class="admin-card">
-                        <h3>🎨 Bot Appearance</h3>
-                        <div class="info-row">
-                            <span class="info-label">Name</span>
-                            <input type="text" id="bot-name" value="Emerald Bot" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.25rem 0.5rem;border-radius:4px;width:150px;">
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Primary Color</span>
-                            <input type="color" id="bot-color-primary" value="#50C878" style="width:50px;height:30px;border:none;background:none;cursor:pointer;">
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Secondary Color</span>
-                            <input type="color" id="bot-color-secondary" value="#2E8B57" style="width:50px;height:30px;border:none;background:none;cursor:pointer;">
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Activity Type</span>
-                            <select id="activity-type" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.25rem;">
-                                <option value="playing">Playing</option>
-                                <option value="streaming">Streaming</option>
-                                <option value="listening">Listening</option>
-                                <option value="watching">Watching</option>
-                                <option value="competing">Competing</option>
-                                <option value="custom">Custom</option>
-                            </select>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Activity Name</span>
-                            <input type="text" id="activity-name" value="Emerald Bot" style="background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.25rem 0.5rem;border-radius:4px;width:150px;">
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn" onclick="saveAppearance()">💾 Save Appearance</button>
-                            <button class="btn btn-warning" onclick="resetAppearance()">🔄 Reset</button>
-                        </div>
-                        <div class="color-preview">
-                            <div class="color-swatch" id="color-primary-preview" style="background:#50C878;"></div>
-                            <div class="color-swatch" id="color-secondary-preview" style="background:#2E8B57;"></div>
-                        </div>
-                    </div>
-
-                    <div class="admin-card">
-                        <h3>🔗 Invite Link</h3>
-                        <div class="invite-box" id="invite-url">Loading...</div>
-                        <div class="btn-group">
-                            <button class="btn" onclick="copyInvite()">📋 Copy</button>
-                            <button class="btn" onclick="refreshInvite()">🔄 Refresh</button>
-                        </div>
-                    </div>
-
-                    <div class="admin-card">
-                        <h3>📊 Module Overview</h3>
-                        <div class="info-row">
-                            <span class="info-label">Total Modules</span>
-                            <span class="info-value" id="admin-total-modules">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Modules Loaded</span>
-                            <span class="info-value" id="admin-modules-loaded">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Sync Status</span>
-                            <span class="info-value" id="admin-sync-status">-</span>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn" onclick="loadSyncStatus()">🔄 Check Sync</button>
-                        </div>
-                    </div>
-
-                    <div class="admin-card">
-                        <h3>🏥 Health Check</h3>
-                        <div class="info-row">
-                            <span class="info-label">Status</span>
-                            <span class="info-value" id="health-status">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Memory (RSS)</span>
-                            <span class="info-value" id="health-memory">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">CPU</span>
-                            <span class="info-value" id="health-cpu">-</span>
-                        </div>
-                        <div class="info-row">
-                            <span class="info-label">Latency</span>
-                            <span class="info-value" id="health-latency">-</span>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn" onclick="loadHealth()">🔄 Refresh</button>
-                        </div>
-                    </div>
-
-                    <div class="admin-card">
-                        <h3>📜 Live Logs</h3>
-                        <div class="log-viewer" id="log-viewer">
-                            <div class="log-entry"><span class="log-time">[--:--:--]</span> Loading logs...</div>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn" onclick="loadLogs()">🔄 Refresh</button>
-                            <button class="btn btn-warning" onclick="clearLogs()">🗑️ Clear</button>
+                    <div class="card-body">
+                        <div class="guild-list" id="guildList">
+                            <div class="guild-item">
+                                <div class="guild-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div class="guild-info">
+                                    <div class="guild-name">Loading servers...</div>
+                                    <div class="guild-members">0 members</div>
+                                </div>
+                                <div class="guild-status">
+                                    <span class="badge badge-primary">Connected</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Modules Page -->
+            <div class="page" id="modules-page">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Module Management</span>
+                        <span class="card-subtitle">Manage your bot modules and configurations</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="module-list" id="moduleList">
+                            <!-- Modules will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page" id="analytics-page">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Command Usage</span>
+                            <span class="card-subtitle">Last 24 hours</span>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="commandUsageChart" height="200"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Top Modules</span>
+                            <span class="card-subtitle">Usage statistics</span>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="topModulesChart" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings-page">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Bot Settings</span>
+                        <span class="card-subtitle">Configure your Emerald Bot</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="settingsForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Bot Prefix</label>
+                                    <input type="text" class="form-input" id="botPrefix" value="$">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Presence Status</label>
+                                    <input type="text" class="form-input" id="botStatus" value="Playing with emeralds">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Log Level</label>
+                                    <select class="form-select" id="logLevel">
+                                        <option>DEBUG</option>
+                                        <option selected>INFO</option>
+                                        <option>WARNING</option>
+                                        <option>ERROR</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Command Timeout (seconds)</label>
+                                    <input type="number" class="form-input" id="commandTimeout" value="30">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Page -->
+            <div class="page" id="logs-page">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Bot Logs</span>
+                        <button class="btn btn-ghost btn-sm" id="clearLogsBtn">
+                            <i class="fas fa-trash"></i> Clear Logs
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="log-container" id="logContainer">
+                            <div class="log-line">
+                                <span class="log-time">[2024-01-15 10:30:00]</span>
+                                <span class="log-level log-info">[INFO]</span>
+                                <span class="log-message">Bot connected successfully</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profile-page">
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="card">
+                        <div class="card-body" style="text-align: center;">
+                            <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" class="profile-avatar">
+                            <h2 class="profile-name">Emerald User</h2>
+                            <p class="profile-role">Bot Owner</p>
+                        </div>
+                    </div>
+                    <div class="card col-span-2">
+                        <div class="card-header">
+                            <span class="card-title">Account Information</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-input" value="emerald_user">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" value="user@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Plan</label>
+                                    <select class="form-select">
+                                        <option selected>Free</option>
+                                        <option>Premium</option>
+                                        <option>Enterprise</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">API Key</label>
+                                    <input type="text" class="form-input" readonly value="sk_live_••••••••">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+            </div>
+        </main>
     </div>
 
-    <div class="footer">
-        <p>Emerald Bot v3.5.0 | <a href="/health" style="color: var(--emerald)">Health</a></p>
-    </div>
-
-    <script>
-        let currentUser = null;
-        let isOwner = false;
-        let logRefreshInterval = null;
-
-        async function checkAuth() {
-            try {
-                const resp = await fetch('/api/auth/check');
-                const data = await resp.json();
-                currentUser = data.user || null;
-                isOwner = data.is_owner || false;
-                updateAuthUI();
-            } catch (e) {
-                console.error('Auth check failed:', e);
-            }
-        }
-
-        function updateAuthUI() {
-            const authBtn = document.getElementById('auth-button');
-            const userBadge = document.getElementById('user-badge');
-            const adminTab = document.getElementById('admin-tab');
-
-            if (currentUser) {
-                userBadge.textContent = currentUser.username;
-                authBtn.textContent = 'Logout';
-                if (isOwner) {
-                    adminTab.classList.remove('hidden');
-                } else {
-                    adminTab.classList.add('hidden');
-                }
-            } else {
-                userBadge.textContent = 'Guest';
-                authBtn.textContent = 'Login';
-                adminTab.classList.add('hidden');
-            }
-        }
-
-        async function authAction() {
-            if (currentUser) {
-                await fetch('/api/auth/logout', { method: 'POST' });
-                currentUser = null;
-                isOwner = false;
-                updateAuthUI();
-                location.reload();
-            } else {
-                window.location.href = '/login';
-            }
-        }
-
-        function showTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-nav button').forEach(el => el.classList.remove('active'));
-            document.getElementById('tab-' + tabName).classList.add('active');
-            event.target.classList.add('active');
-        }
-
-        async function loadGuilds() {
-            const resp = await fetch('/api/guilds');
-            const data = await resp.json();
-            return data.guilds || [];
-        }
-
-        async function loadModules(guildId) {
-            if (!guildId) return { modules: [], total: 0 };
-            const resp = await fetch(`/api/guilds/${guildId}/modules`);
-            return await resp.json();
-        }
-
-        function createModuleCard(mod) {
-            const card = document.createElement('div');
-            card.className = `module-card ${mod.type}`;
-            card.innerHTML = `
-                <div class="module-info">
-                    <h3>${mod.name}</h3>
-                    <p>${mod.type === 'system' ? 'System' : 'Guild'} Module</p>
-                </div>
-                <label class="toggle">
-                    <input type="checkbox" ${mod.enabled ? 'checked' : ''} ${mod.can_disable ? '' : 'disabled'} onchange="toggleModule('${mod.name}', this.checked)">
-                    <span class="toggle-slider"></span>
-                </label>
-            `;
-            return card;
-        }
-
-        async function toggleModule(name, enabled) {
-            const guildId = document.getElementById('guild-select').value;
-            if (!guildId) return;
-            await fetch(`/api/guilds/${guildId}/modules/${name}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ enabled }),
-            });
-        }
-
-        async function loadGuildModules(guildId) {
-            if (!guildId) return;
-            const data = await loadModules(guildId);
-            document.getElementById('stat-modules').textContent = data.total;
-
-            const container = document.getElementById('guild-modules');
-            container.innerHTML = '';
-            for (const mod of data.modules) {
-                container.appendChild(createModuleCard(mod));
-            }
-        }
-
-        async function adminAction(action) {
-            if (!confirm(`Are you sure you want to ${action}?`)) return;
-            
-            try {
-                const resp = await fetch(`/api/admin/${action}`, { method: 'POST' });
-                const data = await resp.json();
-                if (resp.ok) {
-                    alert(`${action.charAt(0).toUpperCase() + action.slice(1)} successful: ${JSON.stringify(data)}`);
-                } else {
-                    alert(`Error: ${data.error || 'Unknown error'}`);
-                }
-            } catch (e) {
-                alert(`Error: ${e.message}`);
-            }
-        }
-
-        async function saveAppearance() {
-            const data = {
-                bot_name: document.getElementById('bot-name').value,
-                activity_type: document.getElementById('activity-type').value,
-                activity_name: document.getElementById('activity-name').value,
-                bot_color_primary: document.getElementById('bot-color-primary').value,
-                bot_color_secondary: document.getElementById('bot-color-secondary').value,
-            };
-            const resp = await fetch('/api/admin/appearance', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            });
-            if (resp.ok) {
-                alert('Appearance saved!');
-                document.getElementById('color-primary-preview').style.background = data.bot_color_primary;
-                document.getElementById('color-secondary-preview').style.background = data.bot_color_secondary;
-            } else {
-                alert('Failed to save appearance');
-            }
-        }
-
-        async function resetAppearance() {
-            if (!confirm('Reset appearance to defaults?')) return;
-            const resp = await fetch('/api/admin/appearance', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ reset: true }),
-            });
-            if (resp.ok) {
-                alert('Appearance reset!');
-                location.reload();
-            }
-        }
-
-        async function loadInvite() {
-            try {
-                const resp = await fetch('/api/admin/invite');
-                const data = await resp.json();
-                if (resp.ok) {
-                    document.getElementById('invite-url').textContent = data.invite_url;
-                }
-            } catch (e) {
-                console.error('Failed to load invite:', e);
-            }
-        }
-
-        function copyInvite() {
-            const url = document.getElementById('invite-url').textContent;
-            navigator.clipboard.writeText(url).then(() => alert('Copied!'));
-        }
-
-        function refreshInvite() {
-            loadInvite();
-        }
-
-        async function loadAdminStatus() {
-            try {
-                const resp = await fetch('/api/admin/status');
-                if (resp.status === 200) {
-                    const data = await resp.json();
-                    document.getElementById('admin-latency').textContent = data.latency ? data.latency + 'ms' : '-';
-                    document.getElementById('admin-guilds').textContent = data.guild_count;
-                    document.getElementById('admin-users').textContent = data.user_count;
-                    document.getElementById('admin-total-modules').textContent = data.modules_total;
-                    document.getElementById('admin-modules-loaded').textContent = data.modules_total;
-                    document.getElementById('admin-uptime').textContent = data.uptime || '-';
-                }
-            } catch (e) {
-                console.error('Failed to load admin status:', e);
-            }
-        }
-
-        async function loadHealth() {
-            try {
-                const resp = await fetch('/api/health/detailed');
-                const data = await resp.json();
-                if (resp.ok) {
-                    document.getElementById('health-status').textContent = data.status;
-                    document.getElementById('health-memory').textContent = data.memory_rss_mb + ' MB';
-                    document.getElementById('health-cpu').textContent = data.cpu_percent + '%';
-                    document.getElementById('health-latency').textContent = data.latency_ms ? data.latency_ms + 'ms' : '-';
-                }
-            } catch (e) {
-                console.error('Failed to load health:', e);
-            }
-        }
-
-        async function loadSyncStatus() {
-            try {
-                const resp = await fetch('/api/admin/sync/status');
-                const data = await resp.json();
-                document.getElementById('admin-sync-status').textContent = data.last_sync || 'Never';
-            } catch (e) {
-                console.error('Failed to load sync status:', e);
-            }
-        }
-
-        async function loadLogs() {
-            try {
-                const resp = await fetch('/api/admin/logs');
-                const data = await resp.json();
-                const viewer = document.getElementById('log-viewer');
-                viewer.innerHTML = '';
-                for (const log of data.logs) {
-                    const entry = document.createElement('div');
-                    entry.className = 'log-entry';
-                    entry.innerHTML = log;
-                    viewer.appendChild(entry);
-                }
-                viewer.scrollTop = viewer.scrollHeight;
-            } catch (e) {
-                console.error('Failed to load logs:', e);
-            }
-        }
-
-        function clearLogs() {
-            document.getElementById('log-viewer').innerHTML = '<div class="log-entry"><span class="log-time">[--:--:--]</span> Logs cleared</div>';
-        }
-
-        async function init() {
-            await checkAuth();
-
-            const guilds = await loadGuilds();
-            document.getElementById('stat-servers').textContent = guilds.length;
-            document.getElementById('stat-users').textContent = '-';
-            document.getElementById('stat-uptime').textContent = '-';
-
-            const select = document.getElementById('guild-select');
-            select.innerHTML = '';
-            guilds.forEach(g => {
-                const opt = document.createElement('option');
-                opt.value = g.id;
-                opt.textContent = g.name;
-                select.appendChild(opt);
-            });
-
-            if (guilds.length > 0) {
-                await loadGuildModules(guilds[0].id);
-            }
-
-            if (isOwner) {
-                await loadAdminStatus();
-                await loadHealth();
-                await loadSyncStatus();
-                await loadInvite();
-                loadLogs();
-                logRefreshInterval = setInterval(loadLogs, 5000);
-            }
-        }
-
-        init();
-    </script>
+    <script src="/static/js/main.js"></script>
 </body>
 </html>

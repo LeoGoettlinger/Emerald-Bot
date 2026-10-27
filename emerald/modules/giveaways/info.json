@@ -1,0 +1,10 @@
+{
+    "name": "Giveaways",
+    "description": "Advanced giveaway system with timers, multiple winners, and entry requirements",
+    "author": ["Emerald Bot Team"],
+    "short": "Giveaway system with timers and multiple winners",
+    "tags": ["giveaways", "engagement"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}

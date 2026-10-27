@@ -1,0 +1,10 @@
+{
+    "name": "Custom Commands",
+    "description": "Create custom commands with variables, embeds, and rich content",
+    "author": ["Emerald Bot Team"],
+    "short": "Custom commands with variables and embeds",
+    "tags": ["customcom", "commands"],
+    "min_emerald_version": [3, 0, 0],
+    "required_cogs": {},
+    "bot_version": "3.5.0"
+}
